@@ -107,6 +107,7 @@ test('every data-backed public route stays behind the gate and loads only with a
   ];
   const pageErrors = [];
   const optionalAssets = [];
+  await page.setViewportSize({ width: 320, height: 900 });
   page.on('pageerror', error => pageErrors.push(`${page.url()}: ${error.message}`));
   page.on('request', request => {
     if (/fonts\.googleapis\.com|fonts\.gstatic\.com|googletagmanager\.com|chart\.umd|api\.qrserver\.com/.test(request.url())) optionalAssets.push(request.url());
@@ -121,6 +122,7 @@ test('every data-backed public route stays behind the gate and loads only with a
     await expect(page.locator('#site-password-gate')).toBeVisible();
     expect(requests.some(request => request.path === '/api/public-data'), `${route} requested data before login`).toBe(false);
     expect(optionalAssets, `${route} requested optional assets before login`).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), route).toBe(0);
   }
 
   await page.evaluate(token => {
