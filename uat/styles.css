@@ -660,7 +660,7 @@ body.access-locked,body.modal-open { overflow:hidden; }
   .session-explorer-action { padding:10px; }
 
   .language-toggle,.menu-toggle,.leaderboard-tab,.calendar-head button,.recent-nav button,.profile-section-nav a,.latest-session-link,.back-link,.how-to-read,.category-ranking-open,.session-player-open { min-height:44px; }
-  .menu-toggle { min-width:44px; }
+  .menu-toggle { min-width:44px; letter-spacing:0; }
 
   .supplement-directory + * { min-width:0; }
   .supplement-directory { padding-left:16px; padding-right:16px; }
