@@ -18,6 +18,9 @@ const JSON_HEADERS = { ...CORS_HEADERS, 'Content-Type': 'application/json; chars
 const memberPreflightHeaders = { ...CORS_HEADERS, 'Access-Control-Allow-Headers': 'Content-Type, Authorization, If-None-Match', 'Access-Control-Max-Age': '300' };
 const activePlayerStatuses = new Set(['ST-001', 'Active', '有効']);
 const securityEnabled = (environment, env) => environment === 'uat' || env.SECURE_PROD === 'true';
+const memberRevalidationEnabled = (environment, env) => environment === 'uat' ||
+  (environment === 'prod' && env.MEMBER_DATA_REVALIDATION_PROD === 'true' &&
+    securityEnabled(environment, env) && privateReflectionsEnabled(environment, env));
 
 function dataResponse(values, includeInactivePlayers) {
   const players = includeInactivePlayers ? values[1] : values[1].filter(player => activePlayerStatuses.has(player.status));
@@ -70,24 +73,27 @@ function buildSummary(entityType, record) {
 }
 
 export default { async fetch(request, env) {
-  if (new URL(request.url).pathname.startsWith('/api/reflections/')) {
-    const environment = new URL(request.url).searchParams.get('environment') || 'prod';
+  const url = new URL(request.url);
+  const requestedEnvironment = url.searchParams.get('environment') || 'prod';
+  if (url.pathname.startsWith('/api/reflections/')) {
+    const environment = requestedEnvironment;
     if (!['uat', 'prod'].includes(environment)) return json({ ok: false, error: 'Invalid environment' }, 400);
     return handlePrivateReflections(request, env, environment);
   }
   if (request.method === 'OPTIONS') {
-    const headers = new URL(request.url).pathname === '/api/public-data' ? memberPreflightHeaders : CORS_HEADERS;
+    const headers = url.pathname === '/api/public-data' && memberRevalidationEnabled(requestedEnvironment, env)
+      ? memberPreflightHeaders : CORS_HEADERS;
     return new Response(null, { status: 204, headers });
   }
   try {
-    const url = new URL(request.url); const repo = repository(env); const environment = validateEnvironment(url.searchParams.get('environment') || 'prod');
+    const repo = repository(env); const environment = validateEnvironment(requestedEnvironment);
     const privateMode = privateReflectionsEnabled(environment, env);
     if (url.pathname === '/api/login' && request.method === 'POST') { const body = await request.json(); const role = body.role || 'site'; return json({ ok: true, token: await login(role, body.password, env), role }); }
     if (url.pathname === '/api/session' && request.method === 'GET') { const actor = await session(request, env); return json({ ok: true, role: actor.role, expires: actor.expires }); }
     if (url.pathname === '/api/public-data' && request.method === 'GET') {
       const secured = securityEnabled(environment, env);
       if (secured) await session(request, env);
-      if (secured && privateMode && (environment === 'uat' || env.MEMBER_DATA_REVALIDATION_PROD === 'true')) {
+      if (memberRevalidationEnabled(environment, env)) {
         return revalidateMemberData(request, repo, environment);
       }
       return json(await readData(repo, environment, !secured, privateMode));
