@@ -206,6 +206,10 @@ Values are also bilingual: `'女性 / Female'` → `['Female','女性']`, etc.
 
 ## Session Context
 
+### Bandwidth-Only Production Release (2026-12-04)
+- User explicitly approved promoting the bandwidth improvements with “go prod.” The release applies only the bandwidth changes tested at UAT `6946c6f` (Actions `47246978787`) on top of production `4f14a13`; no full UAT merge, older opponent-history changes, notebook changes, or data synchronization. For the Player HTML conflict, use the bandwidth asset changes with a fresh stylesheet version; retain production's opponent preparation behavior in JS/CSS.
+- Gated member pages load optional assets after sign-in, use local Japanese font fallback, and fetch lazy 160 px WebP thumbnails plus a 480 px profile image. The Worker reuses unchanged ordinary member data through a session-scoped validator and encrypted same-tab cache. Admin and notebook routes remain uncached. The shared Worker code is already deployed as `3b3cb5ea-b047-424e-bbd0-592548d6706b`; enable only `MEMBER_DATA_REVALIDATION_PROD=true` once the approved frontend is live.
+
 ### Opponent Preparation Code-Only Production Request (2026-11-09)
 - User explicitly requested pushing and deploying the tested opponent-preparation **code only** to PROD. Do not copy, synchronize, import, rewrite or inspect UAT/PROD datasets, notebooks, accounts or credentials; do not deploy the shared Worker or change its secrets. This approval is for this release only.
 - Before promotion, `origin/main..uat` contained only frontend, tests and documentation. UAT behavior `b00b96f` passed Actions `42570672143` (76 browser tests and 23 live checks); all private documents/responses were synthetic and intercepted. The follow-up test-only change makes opponent-preparation smoke checks choose the correct environment/session key and adds synthetic PROD-vs-UAT session-isolation coverage. No application behavior changes in that follow-up.

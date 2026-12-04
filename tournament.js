@@ -93,7 +93,7 @@
     }
   };
   const tournamentGuide = key => window.LKHowToRead.details(tournamentGuides[key]?.[language] || tournamentGuides[key]?.en, language, 'tournament-data-guide');
-  const profileImage = playerId => window.lkProfileImage ? window.lkProfileImage(playerId) : 'img/NoProfilePic.jpg';
+  const profileImage = id => window.lkProfileImage(id, 160);
   const participantLabel = count => `${t('participant')}${count !== 1 && language === 'en' ? 's' : ''}`;
 
   const lookupValue = (table, value) => {
@@ -268,7 +268,7 @@
                   const player = pMap.get(p.playerId);
                   const name = fullName(player) || p.playerName;
                   return `<a href="player.html?id=${p.playerId}" class="tc-avatar" title="${escapeHtml(name)}">
-                    <img src="${profileImage(p.playerId)}" alt="${escapeHtml(name)}" />
+                    ${window.lkPortrait(p.playerId, name)}
                   </a>`;
                 }).join('')}
               </div>
