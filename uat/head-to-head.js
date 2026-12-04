@@ -16,7 +16,6 @@
   const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' })[character]);
   const idFor = person => person?.playerId || person?.externalOpponentId || '';
   const nameFor = (person, language) => !person ? '' : language === 'en' && person.englishName ? `${person.displayName} (${person.englishName})` : person.displayName || idFor(person);
-  const profileImage = playerId => window.lkProfileImage ? window.lkProfileImage(playerId) : `img/${playerId}.jpg`;
   const initials = person => (person?.displayName || '?').replace(/[\s()（）]/g, '').slice(0, 2);
   const scoreFor = (match, playerId) => match.player1Id === playerId
     ? { own:Number(match.player1Sets) || 0, other:Number(match.player2Sets) || 0 }
@@ -66,7 +65,7 @@
     const dialog = ensureDialog();
     const sourceCard = (label, stats) => `<article><small>${label}</small><b>${stats.wins}-${stats.losses}</b><span>${stats.setsWon}-${stats.setsLost} ${labels.sets} · ${stats.setDiff > 0 ? '+' : ''}${stats.setDiff}</span><em>${stats.close.length ? `${stats.closeWins}-${stats.close.length - stats.closeWins} ${labels.closeMatches}` : labels.noMatches}</em></article>`;
     const portrait = person => idFor(person).startsWith('LK-')
-      ? `<img src="${escapeHtml(profileImage(idFor(person)))}" alt="${escapeHtml(nameFor(person, language))}">`
+      ? window.lkPortrait(idFor(person), nameFor(person, language))
       : `<i class="opponent-monogram" aria-hidden="true">${escapeHtml(initials(person))}</i>`;
     const eventNames = new Map((data.tournaments || []).map(tournament => [tournament.tournamentId, tournament.name || tournament.nameJa || tournament.tournamentId]));
     const timeline = model.records.map(match => {

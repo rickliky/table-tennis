@@ -13,3 +13,4 @@ compatibility_date = "2026-09-16"
 # PRIVATE_REFLECTION_PROD=true before an explicitly approved production release.
 # Optional PRIVATE_REFLECTION_ORIGINS is a comma-separated local-test allowlist;
 # the production Pages origin is allowed without exposing wildcard CORS.
+# MEMBER_DATA_REVALIDATION_PROD stays unset until approved for production.
