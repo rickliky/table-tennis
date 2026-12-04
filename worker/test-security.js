@@ -146,6 +146,8 @@ try {
   const prodDefault = await call('/api/public-data', { environment: 'prod', environmentValues: secureProd, token: siteToken, etag: memberTag });
   assert.equal(prodDefault.status, 200);
   assert.equal(prodDefault.headers.get('cache-control'), 'no-store');
+  const prodPreflight = await call('/api/public-data', { method: 'OPTIONS', environment: 'prod', environmentValues: secureProd });
+  assert.doesNotMatch(prodPreflight.headers.get('access-control-allow-headers'), /If-None-Match/);
   const prodOptIn = await call('/api/public-data', { environment: 'prod', environmentValues: { ...secureProd, MEMBER_DATA_REVALIDATION_PROD: 'true' }, token: siteToken, etag: memberTag });
   assert.equal(prodOptIn.status, 200, 'a UAT validator must never match production');
   assert.match(prodOptIn.headers.get('etag'), /^W\/"lk-club-v1-prod-[a-f0-9]{32}-[a-f0-9]{40}"$/);
