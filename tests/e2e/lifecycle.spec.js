@@ -1,4 +1,6 @@
 const { test, expect } = require('@playwright/test');
+const { createHash } = require('node:crypto');
+const { createServer } = require('node:http');
 
 const API_BASE = 'https://little-kings-api.little-kings.workers.dev';
 const future = () => Date.now() + 24 * 60 * 60 * 1000;
@@ -20,7 +22,7 @@ const emptyData = players => ({
   importBatches: []
 });
 
-async function installApiMock(page) {
+async function installApiMock(page, memberData = emptyData([{ playerId: 'LK-0001', displayName: 'Active player', status: 'ST-001' }])) {
   const requests = [];
   await page.route(`${API_BASE}/api/**`, async route => {
     const request = route.request();
@@ -42,7 +44,7 @@ async function installApiMock(page) {
     }
     if (path === '/api/public-data') {
       if (!authorization) return respond(401, { ok: false, error: 'Authentication required' });
-      return respond(200, emptyData([{ playerId: 'LK-0001', displayName: 'Active player', status: 'ST-001' }]));
+      return respond(200, memberData);
     }
     if (path === '/api/admin-data') {
       if (!['admin', 'approver'].includes(role)) return respond(role ? 403 : 401, { ok: false, error: 'Admin or Approver role required' });
@@ -104,7 +106,11 @@ test('every data-backed public route stays behind the gate and loads only with a
     '/player-profile-supplements.html'
   ];
   const pageErrors = [];
+  const optionalAssets = [];
   page.on('pageerror', error => pageErrors.push(`${page.url()}: ${error.message}`));
+  page.on('request', request => {
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com|googletagmanager\.com|chart\.umd|api\.qrserver\.com/.test(request.url())) optionalAssets.push(request.url());
+  });
   const requests = await installApiMock(page);
 
   await page.goto('/index.html');
@@ -114,6 +120,7 @@ test('every data-backed public route stays behind the gate and loads only with a
     await page.goto(route);
     await expect(page.locator('#site-password-gate')).toBeVisible();
     expect(requests.some(request => request.path === '/api/public-data'), `${route} requested data before login`).toBe(false);
+    expect(optionalAssets, `${route} requested optional assets before login`).toEqual([]);
   }
 
   await page.evaluate(token => {
@@ -128,6 +135,117 @@ test('every data-backed public route stays behind the gate and loads only with a
     expect(requests.find(request => request.path === '/api/public-data').authorization).toMatch(/^Bearer /);
   }
   expect(pageErrors).toEqual([]);
+});
+
+test('ordinary member data revalidates across same-tab pages and stays unreadable without the session', async ({ page }) => {
+  const calls = [];
+  let version = 'first', valid = true;
+  const hash = text => createHash('sha256').update(text).digest('hex');
+  const tagFor = (version, bearer) => `W/"lk-club-v1-prod-${hash(bearer).slice(0, 32)}-${hash(version).slice(0, 40)}"`;
+  const cacheKey = 'lk-member-data-v1-prod';
+  const server = createServer((request, response) => {
+    response.setHeader('Access-Control-Allow-Origin', '*');
+    response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, If-None-Match');
+    if (request.method === 'OPTIONS') { response.writeHead(204).end(); return; }
+    const token = request.headers.authorization;
+    const prior = request.headers['if-none-match'];
+    const tag = tagFor(version, token);
+    const status = !valid ? 401 : prior === tag ? 304 : 200;
+    calls.push({ token, prior, status });
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('Access-Control-Expose-Headers', 'ETag');
+    if (status !== 401) response.setHeader('ETag', tag);
+    response.setHeader('Content-Type', 'application/json');
+    response.writeHead(status).end(status === 304 ? undefined : JSON.stringify({
+      ...emptyData([{ playerId: 'LK-0003', displayName: version, status: 'ST-001' }]),
+      ok: status === 200
+    }));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const api = `http://127.0.0.1:${server.address().port}`;
+    const load = async (path, token) => {
+      await page.goto(`/build-info.json?view=${path}`);
+      await page.evaluate(({ api, token }) => {
+        window.LK_API_BASE = api;
+        localStorage.setItem('lk-site-session', token);
+      }, { api, token });
+      await page.addScriptTag({ url: '/data-client.js' });
+      return page.evaluate(async () => {
+        try { return (await window.LKData.loadPublicData()).players[0].displayName; }
+        catch (error) { return error.status; }
+      });
+    };
+    expect(await load('home', 'one')).toBe('first');
+    const stored = await page.evaluate(key => sessionStorage.getItem(key), cacheKey);
+    expect(stored).toContain('"data":');
+    expect(stored).not.toContain('LK-0003');
+    expect(stored).not.toContain('displayName');
+    expect(await load('player', 'one')).toBe('first');
+    await page.evaluate(key => {
+      const entry = JSON.parse(sessionStorage.getItem(key));
+      entry.data = 'AAAA';
+      sessionStorage.setItem(key, JSON.stringify(entry));
+    }, cacheKey);
+    expect(await load('damaged-cache', 'one')).toBe('first');
+    version = 'second';
+    expect(await load('insights', 'one')).toBe('second');
+    expect(await load('other-account', 'two')).toBe('second');
+    valid = false;
+    expect(await load('expired', 'two')).toBe(401);
+    expect(await page.evaluate(key => sessionStorage.getItem(key), cacheKey)).toBeNull();
+    expect(calls).toEqual([
+      { token: 'Bearer one', prior: undefined, status: 200 },
+      { token: 'Bearer one', prior: tagFor('first', 'Bearer one'), status: 304 },
+      { token: 'Bearer one', prior: tagFor('first', 'Bearer one'), status: 304 },
+      { token: 'Bearer one', prior: undefined, status: 200 },
+      { token: 'Bearer one', prior: tagFor('first', 'Bearer one'), status: 200 },
+      { token: 'Bearer two', prior: tagFor('second', 'Bearer one'), status: 200 },
+      { token: 'Bearer two', prior: tagFor('second', 'Bearer two'), status: 401 }
+    ]);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('member portraits use lazy thumbnails, preserve an eager profile portrait, and fall back safely', async ({ page }) => {
+  const [first, second] = ['LK-0003', 'LK-0005'].map((playerId, i) => ({
+    playerId, displayName: `Fixture ${i + 1}`, englishName: `Fixture ${i + 1}`, schoolLevel: 'SL-001', status: 'ST-001'
+  }));
+  const data = emptyData([first, second]);
+  data.matches = [{
+    matchId: 'LKM-FIXTURE', matchDate: '2026-11-08', event: 'Club Training', player1Id: first.playerId,
+    player2Id: second.playerId, winnerId: first.playerId, player1Sets: 3, player2Sets: 2
+  }];
+  const portraits = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (/\/img\/(portraits\/|LK-|NoProfilePic)/.test(path)) portraits.push(path);
+  });
+  await installApiMock(page, data);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/index.html');
+  await page.locator('#site-password').fill('site-password');
+  await page.locator('#site-password-form button[type=submit]').click();
+  const card = page.locator('.player-card[href$="LK-0003"]');
+  const icon = card.locator('img');
+  await expect(icon).toHaveAttribute('loading', 'lazy');
+  await expect(icon).toHaveAttribute('src', 'img/portraits/160/LK-0003.webp');
+  await card.scrollIntoViewIfNeeded();
+  await expect.poll(() => icon.evaluate(image => image.naturalWidth)).toBe(160);
+  expect(portraits.every(path => path.endsWith('.webp'))).toBe(true);
+
+  await card.click();
+  const hero = page.locator('#profile-portrait img');
+  await expect(hero).toHaveAttribute('loading', 'eager');
+  await expect.poll(() => hero.evaluate(image => image.naturalWidth)).toBe(480);
+  await page.route('**/img/portraits/480/LK-0003.webp', route => route.abort());
+  await page.reload();
+  await expect(hero).toHaveAttribute('src', 'img/LK-0003.jpg');
+  await page.route('**/img/LK-0003.jpg', route => route.abort());
+  await page.reload();
+  await expect(hero).toHaveAttribute('src', 'img/portraits/480/NoProfilePic.webp');
+  await expect.poll(() => hero.evaluate(image => image.naturalWidth)).toBe(480);
 });
 
 test('Admin can edit, Approver is review-only, and sign-out clears the session', async ({ page }) => {
