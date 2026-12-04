@@ -7,19 +7,52 @@ import { validateEntity, validateEnvironment } from './validation.js';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 const types = ['clubs', 'players', 'matches', 'external-opponents', 'tournaments', 'tournament-matches', 'tournament-progress', 'rubbers', 'session-feedback', 'match-feedback', 'sessions', 'import-batches', 'pending-changes'];
 const publicTypes = types.filter(type => type !== 'pending-changes');
+const notebookLegacyTypes = ['session-feedback', 'match-feedback'];
+const memberSnapshotTypes = publicTypes.filter(type => !notebookLegacyTypes.includes(type));
 const singular = type => ({ clubs: 'club', players: 'player', matches: 'match', 'external-opponents': 'externalOpponent', tournaments: 'tournament', 'tournament-matches': 'tournamentMatch', 'tournament-progress': 'tournamentProgress', rubbers: 'rubber', 'session-feedback': 'sessionFeedback', 'match-feedback': 'matchFeedback', sessions: 'session', 'import-batches': 'importBatch' }[type]);
 const collectionFor = entityType => ({ club: 'clubs', player: 'players', match: 'matches', externalOpponent: 'external-opponents', tournament: 'tournaments', tournamentMatch: 'tournament-matches', tournamentProgress: 'tournament-progress', rubber: 'rubbers', sessionFeedback: 'session-feedback', matchFeedback: 'match-feedback', session: 'sessions', importBatch: 'import-batches' }[entityType]);
 const idFieldFor = entityType => ({ club: 'clubId', player: 'playerId', match: 'matchId', externalOpponent: 'externalOpponentId', tournament: 'tournamentId', tournamentMatch: 'tournamentMatchId', tournamentProgress: 'tournamentProgressId', rubber: 'rubberId', sessionFeedback: 'feedbackId', matchFeedback: 'matchFeedbackId', session: 'sessionId', importBatch: 'importBatchId' }[entityType]);
 
 const CORS_HEADERS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
 const JSON_HEADERS = { ...CORS_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+const memberPreflightHeaders = { ...CORS_HEADERS, 'Access-Control-Allow-Headers': 'Content-Type, Authorization, If-None-Match', 'Access-Control-Max-Age': '300' };
 const activePlayerStatuses = new Set(['ST-001', 'Active', '有効']);
 const securityEnabled = (environment, env) => environment === 'uat' || env.SECURE_PROD === 'true';
+const memberRevalidationEnabled = (environment, env) => environment === 'uat' ||
+  (environment === 'prod' && env.MEMBER_DATA_REVALIDATION_PROD === 'true' &&
+    securityEnabled(environment, env) && privateReflectionsEnabled(environment, env));
 
-async function readData(repo, environment, includeInactivePlayers, privateMode) {
-  const values = await Promise.all(publicTypes.map(type => privateMode && ['session-feedback', 'match-feedback'].includes(type) ? [] : repo.read(environment, type)));
+function dataResponse(values, includeInactivePlayers) {
   const players = includeInactivePlayers ? values[1] : values[1].filter(player => activePlayerStatuses.has(player.status));
   return { ok: true, club: values[0][0] || null, clubs: values[0], players, matches: values[2], externalOpponents: values[3], tournaments: values[4], tournamentMatches: values[5], tournamentProgress: values[6], rubbers: values[7], sessionFeedback: values[8], matchFeedback: values[9], sessions: values[10], importBatches: values[11], lastUpdated: new Date().toISOString() };
+}
+
+async function readData(repo, environment, includeInactivePlayers, privateMode) {
+  const values = await Promise.all(publicTypes.map(type => privateMode && notebookLegacyTypes.includes(type) ? [] : repo.read(environment, type)));
+  return dataResponse(values, includeInactivePlayers);
+}
+
+async function revalidateMemberData(request, repo, environment) {
+  // Bind the validator to the session as well as the environment. Some clients
+  // send a prior validator on revalidation even when Authorization has changed.
+  const token = request.headers.get('Authorization').slice(7);
+  const sessionHash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  const sessionTag = Array.from(new Uint8Array(sessionHash).subarray(0, 16), byte => byte.toString(16).padStart(2, '0')).join('');
+  // Bump the version when the cacheable representation changes.
+  const prefix = `lk-club-v1-${environment}-${sessionTag}-`;
+  const validator = new RegExp(`^(?:W/)?"${prefix}([a-f0-9]{40})"$`);
+  const candidates = (request.headers.get('If-None-Match') || '').split(',')
+    .map(part => part.trim().match(validator)?.[1]).filter(Boolean);
+  try {
+    const { digest, collections } = await repo.readMemberSnapshot(environment, memberSnapshotTypes, candidates);
+    const headers = { ...JSON_HEADERS, 'Access-Control-Expose-Headers': 'ETag', 'ETag': `W/"${prefix}${digest}"` };
+    if (!collections) return new Response(null, { status: 304, headers });
+    const values = publicTypes.map(type => collections.get(type) ?? []);
+    return new Response(JSON.stringify(dataResponse(values, false)), { headers });
+  } catch {
+    // If Redis cannot serve the snapshot, return the normal fresh, uncached read.
+    return json(await readData(repo, environment, false, true));
+  }
 }
 
 function buildSummary(entityType, record) {
@@ -40,20 +73,29 @@ function buildSummary(entityType, record) {
 }
 
 export default { async fetch(request, env) {
-  if (new URL(request.url).pathname.startsWith('/api/reflections/')) {
-    const environment = new URL(request.url).searchParams.get('environment') || 'prod';
+  const url = new URL(request.url);
+  const requestedEnvironment = url.searchParams.get('environment') || 'prod';
+  if (url.pathname.startsWith('/api/reflections/')) {
+    const environment = requestedEnvironment;
     if (!['uat', 'prod'].includes(environment)) return json({ ok: false, error: 'Invalid environment' }, 400);
     return handlePrivateReflections(request, env, environment);
   }
-  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
+  if (request.method === 'OPTIONS') {
+    const headers = url.pathname === '/api/public-data' && memberRevalidationEnabled(requestedEnvironment, env)
+      ? memberPreflightHeaders : CORS_HEADERS;
+    return new Response(null, { status: 204, headers });
+  }
   try {
-    const url = new URL(request.url); const repo = repository(env); const environment = validateEnvironment(url.searchParams.get('environment') || 'prod');
+    const repo = repository(env); const environment = validateEnvironment(requestedEnvironment);
     const privateMode = privateReflectionsEnabled(environment, env);
     if (url.pathname === '/api/login' && request.method === 'POST') { const body = await request.json(); const role = body.role || 'site'; return json({ ok: true, token: await login(role, body.password, env), role }); }
     if (url.pathname === '/api/session' && request.method === 'GET') { const actor = await session(request, env); return json({ ok: true, role: actor.role, expires: actor.expires }); }
     if (url.pathname === '/api/public-data' && request.method === 'GET') {
       const secured = securityEnabled(environment, env);
       if (secured) await session(request, env);
+      if (memberRevalidationEnabled(environment, env)) {
+        return revalidateMemberData(request, repo, environment);
+      }
       return json(await readData(repo, environment, !secured, privateMode));
     }
     if (url.pathname === '/api/admin-data' && request.method === 'GET') {

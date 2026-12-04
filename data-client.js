@@ -7,6 +7,69 @@
   const dataPath = isMaintenancePage ? '/api/admin-data' : '/api/public-data';
   const endpoint = `${configuredBase.replace(/\/$/, '')}${dataPath}?environment=${environment}`;
   const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+  const memberCacheKey = `lk-member-data-v1-${environment}`;
+  const memberTag = new RegExp(`^W/"lk-club-v1-${environment}-[a-f0-9]{32}-[a-f0-9]{40}"$`);
+  const encode = value => new TextEncoder().encode(value);
+  const base64 = bytes => {
+    let binary = '';
+    for (let offset = 0; offset < bytes.length; offset += 8192) {
+      binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+    }
+    return btoa(binary);
+  };
+  const unbase64 = value => Uint8Array.from(atob(value), character => character.charCodeAt(0));
+  const transform = (bytes, stream) => new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer();
+
+  function readMemberCache() {
+    try {
+      const entry = JSON.parse(sessionStorage.getItem(memberCacheKey));
+      if (entry && memberTag.test(entry.tag)) return entry;
+    } catch {}
+    return null;
+  }
+
+  function clearMemberCache() {
+    try { sessionStorage.removeItem(memberCacheKey); } catch {}
+  }
+
+  async function memberCacheCipher(token, tag, iv) {
+    const digest = await crypto.subtle.digest('SHA-256', encode(`${memberCacheKey}\0${token}`));
+    const key = await crypto.subtle.importKey('raw', digest, 'AES-GCM', false, ['encrypt', 'decrypt']);
+    return { key, parameters: { name: 'AES-GCM', iv, additionalData: encode(tag) } };
+  }
+
+  async function openMemberCache(entry, token) {
+    const { key, parameters } = await memberCacheCipher(token, entry.tag, unbase64(entry.iv));
+    const bytes = await crypto.subtle.decrypt(parameters, key, unbase64(entry.data));
+    const text = new TextDecoder().decode(entry.gzip ? await transform(bytes, new DecompressionStream('gzip')) : bytes);
+    const result = JSON.parse(text);
+    if (!result.ok) throw new Error('Invalid cached member response');
+    return result;
+  }
+
+  async function saveMemberCache(tag, token, text) {
+    try {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const { key, parameters } = await memberCacheCipher(token, tag, iv);
+      const gzip = typeof CompressionStream === 'function';
+      const bytes = encode(text);
+      const data = await crypto.subtle.encrypt(parameters, key, gzip ? await transform(bytes, new CompressionStream('gzip')) : bytes);
+      sessionStorage.setItem(memberCacheKey, JSON.stringify({ tag, iv: base64(iv), gzip, data: base64(new Uint8Array(data)) }));
+    } catch {
+      clearMemberCache();
+    }
+  }
+
+  function loadCharts() {
+    if (window.Chart) return Promise.resolve(window.Chart);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js';
+      script.onload = () => window.Chart ? resolve(window.Chart) : reject(new Error('Chart.js unavailable'));
+      script.onerror = () => reject(new Error('Chart.js unavailable'));
+      document.head.append(script);
+    });
+  }
 
   const normalizeSearch = value => String(value ?? '')
     .normalize('NFKC')
@@ -112,18 +175,39 @@
           ? localStorage.getItem('lk-admin-session')
           : localStorage.getItem('lk-site-session') || localStorage.getItem('lk-admin-session');
         const headers = token ? { Authorization: `Bearer ${token}` } : {};
-        const response = await fetch(endpoint, { cache: 'no-store', headers, signal: controller.signal });
+        const cacheable = !isMaintenancePage && Boolean(token) && Boolean(window.crypto?.subtle);
+        const saved = cacheable ? readMemberCache() : null;
+        const fetchData = conditionalHeaders => fetch(endpoint, { cache: 'no-store', headers: conditionalHeaders, signal: controller.signal });
+        let response = await fetchData(saved ? { ...headers, 'If-None-Match': saved.tag } : headers);
+        if (response.status === 304 && saved) {
+          try {
+            return await openMemberCache(saved, token);
+          } catch {
+            clearMemberCache();
+            response = await fetchData(headers);
+          }
+        }
         if (!response.ok) {
           const error = new Error(`Data API returned ${response.status}`);
           error.status = response.status;
           throw error;
         }
-        const result = await response.json();
+        const text = await response.text();
+        const result = JSON.parse(text);
         if (!result.ok) throw new Error('Public API returned an invalid response');
+        if (cacheable) {
+          const tag = response.headers.get('ETag');
+          // Only ordinary club data explicitly tagged by the Worker may be saved.
+          if (memberTag.test(tag)) await saveMemberCache(tag, token, text);
+          else clearMemberCache();
+        }
         return result;
       } catch (error) {
         lastError = error;
-        if (error.status === 401 || error.status === 403) break;
+        if (error.status === 401 || error.status === 403) {
+          if (!isMaintenancePage) clearMemberCache();
+          break;
+        }
         if (attempt < 2 && navigator.onLine !== false) await wait(750);
       } finally {
         clearTimeout(timeout);
@@ -133,11 +217,12 @@
     throw lastError || new Error('Unable to load public data');
   }
 
-  async function loadPublicData() {
+  async function loadPublicData({ charts = false } = {}) {
     if (window.LK_ACCESS_READY) await window.LK_ACCESS_READY;
     let result;
     try {
-      result = await fetchPublicData();
+      const request = fetchPublicData();
+      result = charts ? (await Promise.all([request, loadCharts()]))[0] : await request;
       clearLoadError();
     } catch (error) {
       if (!(isMaintenancePage && (error.status === 401 || error.status === 403))) showLoadError(error);

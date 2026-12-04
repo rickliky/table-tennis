@@ -242,5 +242,5 @@
   document.querySelector('#language-toggle').onclick=()=>{language=language==='en'?'ja':'en';localStorage.setItem('lk-language',language);render();};
   document.querySelector('#menu-toggle').onclick=event=>{const nav=document.querySelector('.site-header nav');const open=nav.classList.toggle('open');event.currentTarget.setAttribute('aria-expanded',String(open));};
   window.addEventListener('hashchange',()=>{activeView=location.hash.slice(1)||'session';render();});
-  window.LKData.loadPublicData().then(result=>{data=result;if(!dates().includes(selectedDate))selectedDate=dates().at(-1)||'';render();}).catch(error=>{app.innerHTML=`<section class="insights-loading"><p class="empty">${escapeHtml(error.message)}</p></section>`;});
+  window.LKData.loadPublicData({ charts: true }).then(result=>{data=result;if(!dates().includes(selectedDate))selectedDate=dates().at(-1)||'';render();}).catch(error=>{app.innerHTML=`<section class="insights-loading"><p class="empty">${escapeHtml(error.message)}</p></section>`;});
 })();

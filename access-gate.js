@@ -9,6 +9,8 @@
   const isAdminPage = /(?:^|\/)admin\.html$/i.test(location.pathname);
   const savedToken = localStorage.getItem('lk-site-session') || localStorage.getItem('lk-admin-session');
   const locallyAllowed = Boolean(savedToken) && accessUntil > Date.now();
+  const analytics = document.currentScript?.dataset.analytics;
+  const environment = /\/uat(?:\/|$)/i.test(location.pathname) ? 'UAT' : 'PROD';
   let resolveAccess;
 
   document.documentElement.lang = language;
@@ -45,10 +47,29 @@
   };
 
   if (!isAdminPage) {
+    const clearMemberCache = () => {
+      try { sessionStorage.removeItem(`lk-member-data-v1-${environment.toLowerCase()}`); } catch {}
+    };
+    window.LK_ACCESS_READY.then(() => {
+      const font = document.createElement('link');
+      font.rel = 'stylesheet';
+      font.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&display=swap';
+      document.head.append(font);
+      if (!analytics) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', analytics);
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analytics)}`;
+      document.head.append(script);
+    });
     document.body.classList.add('access-locked');
     const clearSavedAccess = () => {
       localStorage.removeItem(accessKey);
       localStorage.removeItem('lk-site-session');
+      clearMemberCache();
     };
     const unlock = expires => {
       localStorage.setItem(accessKey, String(expires || Date.now() + 7 * 24 * 60 * 60 * 1000));
@@ -106,6 +127,7 @@
           });
           const result = await response.json();
           if (!response.ok || !result.ok) throw new Error('Login failed');
+          clearMemberCache();
           localStorage.setItem('lk-site-session', result.token);
           unlock();
         } catch {
@@ -135,7 +157,6 @@
     })();
   }
 
-  const environment = /\/uat(?:\/|$)/i.test(location.pathname) ? 'UAT' : 'PROD';
   document.body.insertAdjacentHTML('beforeend', `<aside class="environment-badge ${environment.toLowerCase()}" aria-label="Environment: ${environment}">${environment}</aside>`);
   const backToTop = document.createElement('button');
   backToTop.id = 'site-back-to-top';
