@@ -211,6 +211,7 @@ Values are also bilingual: `'女性 / Female'` → `['Female','女性']`, etc.
 - The standalone camp guide is an English-first review draft with an empty Japanese view and embedded official venue photos, kept locally at `data/camp-review/little-kings-year-end-camp.html`. The club website is not a publication destination for this draft.
 - The review draft now includes the camp staff listed in the notice and asks players to bring indoor table tennis shoes. Pending logistics are shown alongside the relevant schedule entries instead of in a separate section.
 - Added short English profiles for the three coaches using the supplied biographies, with the other staff retained as listed in the notice. The Japanese version remains blank for review.
+- Embedded the supplied coach portraits in the local draft and archived the original JPEGs in the existing family Drive trip folder. The schedule now explicitly lists outbound and return transit, then pickup time TBD.
 
 ### Bandwidth-Only Production Release (2026-12-04) — LIVE
 - User explicitly approved production with “go prod.” Production `main` moved from `4f14a13` to `4aac007` with just the tested bandwidth changes from UAT `6946c6f` (UAT Actions `47246978787`). Production Actions `47263978944` passed 79 browser tests and deployment; Pages publication `47264413363` succeeded. Production build info confirms `4aac007`. The older complete-opponent-history change stays in UAT; deployed production preparation files match their previous bytes.
