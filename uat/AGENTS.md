@@ -206,6 +206,9 @@ Values are also bilingual: `'女性 / Female'` → `['Female','女性']`, etc.
 
 ## Session Context
 
+### Year-End Training Camp Materials (2026-12-24)
+- Archived the supplied camp materials in the family Drive. The September timetable is a separate reference and does not establish the December camp schedule. No website, club dataset, or calendar changes were requested.
+
 ### Bandwidth-Only Production Release (2026-12-04) — LIVE
 - User explicitly approved production with “go prod.” Production `main` moved from `4f14a13` to `4aac007` with just the tested bandwidth changes from UAT `6946c6f` (UAT Actions `47246978787`). Production Actions `47263978944` passed 79 browser tests and deployment; Pages publication `47264413363` succeeded. Production build info confirms `4aac007`. The older complete-opponent-history change stays in UAT; deployed production preparation files match their previous bytes.
 - Existing Worker code enabled production revalidation via the single `MEMBER_DATA_REVALIDATION_PROD=true` flag after Pages published. Worker version `5e6b1aee-716c-4866-a140-32cb2c358c6a` serves both environments. Each passed seven live authorization probes (all protected anonymous/invalid-session requests returned 401 with `no-store`) and browser-verified conditional-request preflight. Read-only production Redis returned 55 bytes when unchanged; no collection bodies were exported.
