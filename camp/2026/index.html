@@ -46,7 +46,7 @@
     [hidden] { display: none !important; }
     body { margin: 0; background: var(--black); color: var(--cream); font: 1rem/1.55 system-ui, sans-serif; }
     a { color: var(--gold); text-underline-offset: .22em; }
-    a:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    a:focus-visible, select:focus-visible, .location-map:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
     h1, h2, h3, p, figure, dl, dd { margin: 0; }
     h1, h2, h3 { font-family: var(--heading); }
     h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.05; text-transform: uppercase; }
@@ -103,13 +103,16 @@
     .timeline li:last-child { border-bottom: 0; }
     .slot { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
     .timeline small { display: block; color: var(--muted); font-size: .8rem; }
-    .location-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 12px; }
+    .location-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .location, .note { padding: 18px; }
+    .location { display: flex; flex-direction: column; align-items: flex-start; }
     .location-heading { margin-top: .45rem; }
     .location h3 { font-size: 1.3rem; margin-bottom: .25rem; }
     .location h3 span { display: block; color: var(--muted); font: 600 .82rem/1.5 system-ui, sans-serif; }
     .location address { font-style: normal; margin: .45rem 0 0; }
     .location p + p { margin-top: .5rem; }
+    .location-map-frame { width: 100%; margin-top: auto; padding-top: 16px; }
+    .location-map { display: block; width: 100%; height: clamp(245px, 36vw, 310px); border: 1px solid var(--line); background: #202326; }
     .action { padding: 0 12px; margin-top: 12px; border: 1px solid var(--gold); font-size: .85rem; text-decoration: none; }
     .action:hover { background: var(--gold); color: var(--black); }
     .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -172,7 +175,7 @@
       :root { color-scheme: light; --black: #fff; --ink: #fff; --cream: #161616; --gold: #6e5100; --muted: #454545; --line: #c3c3c3; }
       body { font-size: 10pt; }
       .wrap { width: 100%; }
-      .nav, .language, .skip, .hero figure, .hero-actions, .facility img { display: none; }
+      .nav, .language, .skip, .hero figure, .hero-actions, .location-map-frame, .facility img { display: none; }
       .guide-layout { display: block; padding: 0; }
       .hero { background: none; }
       .hero-inner { display: block; padding-block: 13px; }
@@ -258,7 +261,7 @@
               <li><span class="slot">14:00–18:30</span><span><strong>Coach-led afternoon practice</strong><small>Coaches arrange rest and water breaks between blocks.</small></span></li>
               <li><span class="slot">After 18:30</span><span>Dinner, followed by baths in two groups.</span></li>
               <li><span class="slot">By 21:00</span><span>Both bath groups finish. Write in notebooks and prepare for Tuesday while waiting.</span></li>
-              <li><span class="slot">22:30</span><span>Lights out</span></li>
+              <li><span class="slot">22:30</span><span>Bedtime</span></li>
             </ul>
           </article>
           <article class="day">
@@ -271,7 +274,7 @@
               <li><span class="slot">14:00–18:30</span><span><strong>Coach-led afternoon practice</strong><small>Coaches arrange rest and water breaks between blocks.</small></span></li>
               <li><span class="slot">After 18:30</span><span>Dinner, followed by baths in two groups.</span></li>
               <li><span class="slot">By 21:00</span><span>Both bath groups finish. Write in notebooks and pack for departure while waiting.</span></li>
-              <li><span class="slot">22:30</span><span>Lights out</span></li>
+              <li><span class="slot">22:30</span><span>Bedtime</span></li>
             </ul>
           </article>
           <article class="day">
@@ -351,6 +354,11 @@
             <p><strong>Monday, Dec 28 at 06:30</strong> · Meet here before leaving for camp.</p>
             <p><strong>Wednesday, Dec 30 · Time TBD</strong> · Pickup at the same store.</p>
             <a class="action" href="https://maps.app.goo.gl/CuyBDKMyMV7B4XUz9">Meeting point on Google Maps</a>
+            <div class="location-map-frame">
+              <iframe class="location-map" title="Google Maps: 7-Eleven Zama drop-off and pickup"
+                data-map="https://www.google.com/maps/embed?origin=mfe&amp;hl=en&amp;pb=!1m3!2m1!1s35.4877836,139.3913485!6i16"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
           </article>
           <article class="location">
             <p class="eyebrow">Training &amp; overnight stay</p>
@@ -358,6 +366,11 @@
             <address>200 Egawa, Goka, Sashima District, Ibaraki 306-0303</address>
             <p><a href="tel:+81280233771">0280-23-3771</a> · <a href="https://goka.careritz.co.jp/">Official venue website</a></p>
             <a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E7%8C%BF%E5%B3%B6%E9%83%A1%E4%BA%94%E9%9C%9E%E7%94%BA%E6%B1%9F%E5%B7%9D200">Venue on Google Maps</a>
+            <div class="location-map-frame">
+              <iframe class="location-map" title="Google Maps: Goka Training Center"
+                data-map="https://www.google.com/maps/embed?origin=mfe&amp;hl=en&amp;pb=!1m3!2m1!1z5LqU6Zye44OI44Os44O844OL44Oz44Kw44K744Oz44K_44O8IOiMqOWfjuecjOeMv-WztumDoeS6lOmcnueUuuaxn-W3nTIwMA!6i16"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
           </article>
         </div>
       </section>
@@ -485,7 +498,7 @@
               <li><span class="slot">14:00–18:30</span><span><strong>午後練習（コーチ指導）</strong><small>練習の合間に、休憩と水分補給の時間を取ります。</small></span></li>
               <li><span class="slot">18:30以降</span><span>夕食。その後、前半・後半に分かれて入浴します。</span></li>
               <li><span class="slot">21:00まで</span><span>全員、入浴を済ませます。順番を待つ間に、練習ノートの記入と翌日の準備をしましょう。</span></li>
-              <li><span class="slot">22:30</span><span>消灯</span></li>
+              <li><span class="slot">22:30</span><span>就寝</span></li>
             </ul>
           </article>
           <article class="day">
@@ -498,7 +511,7 @@
               <li><span class="slot">14:00–18:30</span><span><strong>午後練習（コーチ指導）</strong><small>練習の合間に、休憩と水分補給の時間を取ります。</small></span></li>
               <li><span class="slot">18:30以降</span><span>夕食。その後、前半・後半に分かれて入浴します。</span></li>
               <li><span class="slot">21:00まで</span><span>全員、入浴を済ませます。順番を待つ間に、練習ノートの記入と帰りの荷造りをしましょう。</span></li>
-              <li><span class="slot">22:30</span><span>消灯</span></li>
+              <li><span class="slot">22:30</span><span>就寝</span></li>
             </ul>
           </article>
           <article class="day">
@@ -578,6 +591,11 @@
             <p><strong>12月28日（月）06:30集合</strong>：集合後、会場へ移動します。</p>
             <p><strong>12月30日（水）お迎え・時間未定</strong>：集合時と同じ店舗にお迎えをお願いします。</p>
             <a class="action" href="https://maps.app.goo.gl/CuyBDKMyMV7B4XUz9">集合場所をGoogleマップで開く</a>
+            <div class="location-map-frame">
+              <iframe class="location-map" title="Googleマップ：セブン‐イレブン座間店（集合・お迎え場所）"
+                src="https://www.google.com/maps/embed?origin=mfe&amp;hl=ja&amp;pb=!1m3!2m1!1s35.4877836,139.3913485!6i16"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
           </article>
           <article class="location">
             <p class="eyebrow">練習・宿泊会場</p>
@@ -585,6 +603,11 @@
             <address>〒306-0303 茨城県猿島郡五霞町江川200</address>
             <p><a href="tel:+81280233771">0280-23-3771</a> ／ <a href="https://goka.careritz.co.jp/">施設公式サイト</a></p>
             <a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8C%A8%E5%9F%8E%E7%9C%8C%E7%8C%BF%E5%B3%B6%E9%83%A1%E4%BA%94%E9%9C%9E%E7%94%BA%E6%B1%9F%E5%B7%9D200">会場をGoogleマップで開く</a>
+            <div class="location-map-frame">
+              <iframe class="location-map" title="Googleマップ：五霞トレーニングセンター"
+                src="https://www.google.com/maps/embed?origin=mfe&amp;hl=ja&amp;pb=!1m3!2m1!1z5LqU6Zye44OI44Os44O844OL44Oz44Kw44K744Oz44K_44O8IOiMqOWfjuecjOeMv-WztumDoeS6lOmcnueUuuaxn-W3nTIwMA!6i16"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
           </article>
         </div>
       </section>
@@ -693,6 +716,7 @@
       const view = views[selected];
       for (const [code, entry] of Object.entries(views)) entry.main.hidden = code !== selected;
       for (const image of view.main.querySelectorAll('img[data-photo]:not([src])')) image.src = photoSources.get(image.dataset.photo);
+      for (const map of view.main.querySelectorAll('iframe[data-map]:not([src])')) map.src = map.dataset.map;
       document.documentElement.lang = selected;
       document.title = view.title;
       languageLabel.textContent = view.label;
