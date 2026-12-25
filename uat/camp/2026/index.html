@@ -74,6 +74,10 @@
     .hero-actions .primary { background: var(--gold); color: var(--black); }
     .hero-actions .primary:hover { background: var(--cream); border-color: var(--cream); }
     .print-action { color: var(--gold); background: transparent; font-family: inherit; cursor: pointer; }
+    .camp-link { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    .camp-link img { display: block; flex: none; width: 76px; height: 76px; }
+    .camp-link strong { display: block; }
+    .camp-link a { font-size: .82rem; overflow-wrap: anywhere; }
     .subtle { color: var(--muted); }
     figure img, .facility img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ink); }
     .hero figure { border: 1px solid var(--line); border-left: 3px solid var(--gold); background: var(--ink); box-shadow: 0 22px 60px #0007; }
@@ -185,7 +189,11 @@
       .guide-layout { display: block; padding: 0; }
       .guide-content { display: flex; flex-direction: column; }
       .hero-inner { display: block; padding: 0 0 8px; }
-      h1, main[lang="ja"] h1 { font-size: 25pt; margin: 5px 0 7px; line-height: 1.1; }
+      .hero-inner > div { display: grid; grid-template-columns: minmax(0, 1fr) 150px; column-gap: 12px; align-items: center; }
+      .camp-link { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; gap: 2px; margin: 0; text-align: center; font-size: 8pt; }
+      .camp-link img { width: 19mm; height: 19mm; }
+      .camp-link a { font-size: 8pt; text-decoration: underline; }
+      h1, main[lang="ja"] h1 { font-size: 22pt; margin: 5px 0 7px; line-height: 1.1; }
       h1 span { display: inline; }
       h2 { font-size: 16pt; }
       .facts { order: -3; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 7px; }
@@ -243,6 +251,12 @@
             <a class="action primary" href="#schedule">View camp schedule</a>
             <a class="action" href="#locations">Find the meeting point</a>
             <button class="action print-action" type="button" data-print hidden>Print / Save as PDF (A4)</button>
+          </div>
+          <div class="camp-link">
+            <img src="camp-qr.png" alt="" width="76" height="76">
+            <div><strong>Camp guide online</strong>
+              <a href="https://rickliky.github.io/table-tennis/uat/camp/2026/">https://rickliky.github.io/table-tennis/uat/camp/2026/</a>
+            </div>
           </div>
         </div>
         <figure>
@@ -483,6 +497,12 @@
             <a class="action primary" href="#schedule-ja">合宿の日程を見る</a>
             <a class="action" href="#locations-ja">集合場所を確認する</a>
             <button class="action print-action" type="button" data-print hidden>印刷・PDF保存（A4）</button>
+          </div>
+          <div class="camp-link">
+            <img src="camp-qr.png" alt="" width="76" height="76">
+            <div><strong>合宿案内ウェブページ</strong>
+              <a href="https://rickliky.github.io/table-tennis/uat/camp/2026/">https://rickliky.github.io/table-tennis/uat/camp/2026/</a>
+            </div>
           </div>
         </div>
         <figure>
