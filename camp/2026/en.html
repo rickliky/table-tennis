@@ -46,7 +46,7 @@
     [hidden] { display: none !important; }
     body { margin: 0; background: var(--black); color: var(--cream); font: 1rem/1.55 system-ui, sans-serif; }
     a { color: var(--gold); text-underline-offset: .22em; }
-    a:focus-visible, select:focus-visible, .location-map:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    a:focus-visible, button:focus-visible, select:focus-visible, .location-map:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
     h1, h2, h3, p, figure, dl, dd { margin: 0; }
     h1, h2, h3 { font-family: var(--heading); }
     h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.05; text-transform: uppercase; }
@@ -73,6 +73,11 @@
     .hero-actions .action { margin-top: 0; }
     .hero-actions .primary { background: var(--gold); color: var(--black); }
     .hero-actions .primary:hover { background: var(--cream); border-color: var(--cream); }
+    .print-action { color: var(--gold); background: transparent; font-family: inherit; cursor: pointer; }
+    .camp-link { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    .camp-link img { display: block; flex: none; width: 76px; height: 76px; }
+    .camp-link strong { display: block; }
+    .camp-link a { font-size: .82rem; overflow-wrap: anywhere; }
     .subtle { color: var(--muted); }
     figure img, .facility img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ink); }
     .hero figure { border: 1px solid var(--line); border-left: 3px solid var(--gold); background: var(--ink); box-shadow: 0 22px 60px #0007; }
@@ -171,19 +176,48 @@
       .language > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
       .timeline li { grid-template-columns: 6rem minmax(0, 1fr); }
     }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
     @media print {
       :root { color-scheme: light; --black: #fff; --ink: #fff; --cream: #161616; --gold: #6e5100; --muted: #454545; --line: #c3c3c3; }
-      body { font-size: 10pt; }
+      body { font-size: 9.5pt; line-height: 1.4; }
       .wrap { width: 100%; }
-      .nav, .language, .skip, .hero figure, .hero-actions, .location-map-frame, .facility img { display: none; }
+      .site-header, .nav, .skip, .hero figure, .hero-actions, .section-header .eyebrow, .location-map-frame, .facility img, .coach-portrait { display: none; }
+      .hero, .day header, .coach, .facts { background: none; }
       .guide-layout { display: block; padding: 0; }
-      .hero { background: none; }
-      .hero-inner { display: block; padding-block: 13px; }
-      h1 { font-size: 30pt; }
-      main[lang="ja"] h1 { font-size: 30pt; }
-      .section { padding-top: 18px; }
-      .days, .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .timeline li { grid-template-columns: 5.6rem minmax(0, 1fr); }
+      .guide-content { display: flex; flex-direction: column; }
+      .hero-inner { display: block; padding: 0 0 8px; }
+      .hero-inner > div { display: grid; grid-template-columns: minmax(0, 1fr) 150px; column-gap: 12px; align-items: center; }
+      .camp-link { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; gap: 2px; margin: 0; text-align: center; font-size: 8pt; }
+      .camp-link img { width: 19mm; height: 19mm; }
+      .camp-link a { font-size: 8pt; text-decoration: underline; }
+      h1, main[lang="ja"] h1 { font-size: 22pt; margin: 5px 0 7px; line-height: 1.1; }
+      h1 span { display: inline; }
+      h2 { font-size: 16pt; }
+      .facts { order: -3; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 7px; }
+      .facts > div { padding: 5px; border-right: 1px solid var(--line); }
+      .facts > div:last-child { border-right: 0; }
+      .facts dt { font-size: 8pt; margin-bottom: 0; }
+      .facts dd { font-size: 14pt; }
+      .section { padding-top: 13px; }
+      .section-header { margin-bottom: 6px; }
+      .section-header h2 { margin: 2px 0 4px; }
+      #schedule, #schedule-ja { order: -2; }
+      #locations, #locations-ja { order: -1; }
+      #staff, #staff-ja { break-before: page; padding-top: 0; }
+      .days, .coach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .day header, .coach, .location, .note, .facility-copy { padding: 8px; }
+      .day h3, .coach h3, .location h3, .facility h3, .facility-copy h3 { font-size: 11pt; }
+      .timeline { padding: 0 7px; }
+      .timeline li { grid-template-columns: 4.25rem minmax(0, 1fr); gap: 5px; padding: 3px 0; font-size: 8.5pt; }
+      .timeline small { font-size: 8pt; }
+      .coach ul, .coach-role, .coach h3 span, .facility-copy p, .packing-list li { font-size: 8.5pt; }
+      .coach-roster, .location-grid, .facility-grid, .packing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .coach-roster, .note { margin-top: 7px; }
+      .location .action { min-height: 0; padding: 0; margin-top: 5px; border: 0; text-decoration: underline; font-size: 8.5pt; }
+      .footer { margin-top: 12px; padding: 7px 0 0; font-size: 8pt; }
       .day, .coach, .facility, .location, .note { break-inside: avoid; box-shadow: none; }
     }
   </style>
@@ -216,6 +250,13 @@
           <div class="hero-actions">
             <a class="action primary" href="#schedule">View camp schedule</a>
             <a class="action" href="#locations">Find the meeting point</a>
+            <button class="action print-action" type="button" data-print hidden>Print / Save as PDF (A4)</button>
+          </div>
+          <div class="camp-link">
+            <img src="camp-qr.png" alt="" width="76" height="76">
+            <div><strong>Camp guide online</strong>
+              <a href="https://rickliky.github.io/table-tennis/camp/2026/">https://rickliky.github.io/table-tennis/camp/2026/</a>
+            </div>
           </div>
         </div>
         <figure>
@@ -238,15 +279,15 @@
       <dl class="facts">
         <div><dt>Mon, Dec 28 · Meet at 7-Eleven Zama</dt><dd>06:30</dd></div>
         <div><dt>Mon &amp; Tue · End of training</dt><dd>18:30</dd></div>
-        <div><dt>Scheduled training blocks</dt><dd>17 h 30 min</dd></div>
-        <div><dt>Wed, Dec 30 · Pickup at 7-Eleven Zama</dt><dd>Time TBD</dd></div>
+        <div><dt>Scheduled table tennis practice</dt><dd>17 h</dd></div>
+        <div><dt>Wed, Dec 30 · Pickup at 7-Eleven Zama</dt><dd>Around 15:00</dd></div>
       </dl>
 
       <section id="schedule" class="section" aria-labelledby="schedule-title">
         <header class="section-header">
           <p class="eyebrow">01 · Three-day timetable</p>
           <h2 id="schedule-title">Camp schedule</h2>
-          <p class="subtle">Coaches set the training activities and groups. The 17 h 30 min total includes rest breaks, equipment cleanup and transitions.</p>
+          <p class="subtle">Coaches set the training activities and groups. The 17 hours of scheduled table tennis practice include rest breaks, equipment cleanup and transitions.</p>
         </header>
         <div class="days">
           <article class="day">
@@ -254,25 +295,26 @@
             <ul class="timeline">
               <li><span class="slot">06:30</span><span>Meet at <a href="https://maps.app.goo.gl/CuyBDKMyMV7B4XUz9">7-Eleven Zama</a>.</span></li>
               <li><span class="slot">After meetup</span><span>Transit to Goka Training Center.</span></li>
-              <li><span class="slot">09:00</span><span><strong>Arrive at Goka Training Center</strong><small>Settle in and leave bags in assigned rooms.</small></span></li>
-              <li><span class="slot">09:15–09:30</span><span>Camp briefing</span></li>
+              <li><span class="slot">08:30</span><span><strong>Arrive at Goka Training Center</strong><small>Settle in and leave bags in assigned rooms.</small></span></li>
+              <li><span class="slot">09:00</span><span>Camp briefing</span></li>
               <li><span class="slot">09:30–12:00</span><strong>Coach-led morning practice</strong></li>
               <li><span class="slot">12:00–14:00</span><span>Lunch and rest</span></li>
               <li><span class="slot">14:00–18:30</span><span><strong>Coach-led afternoon practice</strong><small>Coaches arrange rest and water breaks between blocks.</small></span></li>
-              <li><span class="slot">After 18:30</span><span>Dinner, followed by baths in two groups.</span></li>
+              <li><span class="slot">19:00</span><span>Dinner, followed by baths in two groups.</span></li>
               <li><span class="slot">By 21:00</span><span>Both bath groups finish. Write in notebooks and prepare for Tuesday while waiting.</span></li>
               <li><span class="slot">22:30</span><span>Bedtime</span></li>
             </ul>
           </article>
           <article class="day">
-            <header><p class="eyebrow">Day 02 · 7 h 30 min scheduled</p><h3>Tuesday, December 29</h3></header>
+            <header><p class="eyebrow">Day 02 · 7 h scheduled</p><h3>Tuesday, December 29</h3></header>
             <ul class="timeline">
-              <li><span class="slot">06:30</span><span>Wake up</span></li>
+              <li><span class="slot">06:00</span><span>Wake up</span></li>
+              <li><span class="slot">06:15</span><span>Morning briefing, outdoor running and exercises</span></li>
               <li><span class="slot">07:30</span><span>Breakfast, then prepare for practice</span></li>
-              <li><span class="slot">09:00–12:00</span><strong>Coach-led morning practice</strong></li>
-              <li><span class="slot">12:00</span><span>Lunch and rest</span></li>
+              <li><span class="slot">09:00–11:30</span><strong>Coach-led morning practice</strong></li>
+              <li><span class="slot">12:15–14:00</span><span>Lunch and rest</span></li>
               <li><span class="slot">14:00–18:30</span><span><strong>Coach-led afternoon practice</strong><small>Coaches arrange rest and water breaks between blocks.</small></span></li>
-              <li><span class="slot">After 18:30</span><span>Dinner, followed by baths in two groups.</span></li>
+              <li><span class="slot">19:00</span><span>Dinner, followed by baths in two groups.</span></li>
               <li><span class="slot">By 21:00</span><span>Both bath groups finish. Write in notebooks and pack for departure while waiting.</span></li>
               <li><span class="slot">22:30</span><span>Bedtime</span></li>
             </ul>
@@ -280,12 +322,13 @@
           <article class="day">
             <header><p class="eyebrow">Day 03 · 3 h scheduled</p><h3>Wednesday, December 30</h3></header>
             <ul class="timeline">
-              <li><span class="slot">06:30</span><span>Wake up</span></li>
-              <li><span class="slot">07:30</span><span>Breakfast. Then tidy rooms and bedding, check out, and move luggage to the designated area.</span></li>
+              <li><span class="slot">06:00</span><span>Wake up</span></li>
+              <li><span class="slot">06:15</span><span>Morning briefing, outdoor running and exercises</span></li>
+              <li><span class="slot">07:30</span><span>Breakfast, then prepare for practice.<small>Before practice, tidy rooms and bedding, check out, and move luggage to the designated area.</small></span></li>
               <li><span class="slot">09:00–12:00</span><span><strong>Coach-led morning practice</strong><small>Includes equipment cleanup and closing.</small></span></li>
-              <li><span class="slot">Lunchtime</span><span>Camp ends. Bring cash for lunch and drinks; lunch stop to be confirmed.</span></li>
+              <li><span class="slot">12:00</span><span><strong>Bento lunch</strong><small>Please bring ¥1,000 in cash and hand it to 三田村（麻）. The coach will arrange the bento, and we’ll eat before leaving the venue.</small></span></li>
               <li><span class="slot">After lunch</span><span>Transit back to <a href="https://maps.app.goo.gl/CuyBDKMyMV7B4XUz9">7-Eleven Zama</a>.</span></li>
-              <li><span class="slot">Time TBD</span><span>Return pickup at 7-Eleven Zama.</span></li>
+              <li><span class="slot">Around 15:00</span><span>Return pickup at 7-Eleven Zama.</span></li>
             </ul>
           </article>
         </div>
@@ -352,7 +395,7 @@
             <h3 class="location-heading">7-Eleven Zama <span lang="ja">セブン‐イレブン座間店</span></h3>
             <address>1-4202 Zama, Zama City, Kanagawa 252-0027</address>
             <p><strong>Monday, Dec 28 at 06:30</strong> · Meet here before leaving for camp.</p>
-            <p><strong>Wednesday, Dec 30 · Time TBD</strong> · Pickup at the same store.</p>
+            <p><strong>Wednesday, Dec 30 · around 15:00</strong> · Pickup at the same store.</p>
             <a class="action" href="https://maps.app.goo.gl/CuyBDKMyMV7B4XUz9">Meeting point on Google Maps</a>
             <div class="location-map-frame">
               <iframe class="location-map" title="Google Maps: 7-Eleven Zama drop-off and pickup"
@@ -426,7 +469,7 @@
           <ul class="packing-list">
             <li><strong>For practice</strong> Table tennis kit, indoor table tennis shoes, practice tops and bottoms.</li>
             <li><strong>For the overnight stay</strong> Spare socks and underwear, toiletries, bath towel, small towel, notebook and pen.</li>
-            <li><strong>Cash</strong> Bring some for drinks and Wednesday lunch.</li>
+            <li><strong>Cash</strong> Bring ¥1,000 for Wednesday’s bento, plus cash for drinks. Give the bento payment to 三田村（麻）.</li>
             <li><strong>What to wear at meetup</strong> A tracksuit, preferably the Little Kings tracksuit.</li>
           </ul>
         </div>
@@ -453,6 +496,13 @@
           <div class="hero-actions">
             <a class="action primary" href="#schedule-ja">合宿の日程を見る</a>
             <a class="action" href="#locations-ja">集合場所を確認する</a>
+            <button class="action print-action" type="button" data-print hidden>印刷・PDF保存（A4）</button>
+          </div>
+          <div class="camp-link">
+            <img src="camp-qr.png" alt="" width="76" height="76">
+            <div><strong>合宿案内ウェブページ</strong>
+              <a href="https://rickliky.github.io/table-tennis/camp/2026/">https://rickliky.github.io/table-tennis/camp/2026/</a>
+            </div>
           </div>
         </div>
         <figure>
@@ -475,15 +525,15 @@
       <dl class="facts">
         <div><dt>12月28日（月）・セブン‐イレブン座間店集合</dt><dd>06:30</dd></div>
         <div><dt>28日（月）・29日（火）の練習終了</dt><dd>18:30</dd></div>
-        <div><dt>3日間の練習時間（休憩等を含む）</dt><dd>17時間30分</dd></div>
-        <div><dt>30日（水）のお迎え・集合時と同じ場所</dt><dd>時間未定</dd></div>
+        <div><dt>3日間の卓球練習（休憩等を含む）</dt><dd>17時間</dd></div>
+        <div><dt>30日（水）のお迎え・集合時と同じ場所</dt><dd>15:00頃</dd></div>
       </dl>
 
       <section id="schedule-ja" class="section" aria-labelledby="schedule-title-ja">
         <header class="section-header">
           <p class="eyebrow">01 · 3日間の流れ</p>
           <h2 id="schedule-title-ja">合宿日程</h2>
-          <p class="subtle">練習内容やグループ分けは、当日コーチが決めます。練習時間は、休憩・用具の片付け・移動を含め、3日間で計17時間30分です。</p>
+          <p class="subtle">練習内容やグループ分けは、当日コーチが決めます。卓球の練習時間は、休憩・用具の片付け・移動を含め、3日間で計17時間です。</p>
         </header>
         <div class="days">
           <article class="day">
@@ -491,25 +541,26 @@
             <ul class="timeline">
               <li><span class="slot">06:30</span><span><a href="https://maps.app.goo.gl/CuyBDKMyMV7B4XUz9">セブン‐イレブン座間店</a>に集合</span></li>
               <li><span class="slot">集合後</span><span>五霞トレーニングセンターへ移動</span></li>
-              <li><span class="slot">09:00</span><span><strong>五霞トレーニングセンター到着</strong><small>割り当てられた部屋に荷物を置き、支度をします。</small></span></li>
-              <li><span class="slot">09:15–09:30</span><span>合宿の説明</span></li>
+              <li><span class="slot">08:30</span><span><strong>五霞トレーニングセンター到着</strong><small>割り当てられた部屋に荷物を置き、支度をします。</small></span></li>
+              <li><span class="slot">09:00</span><span>合宿の説明</span></li>
               <li><span class="slot">09:30–12:00</span><strong>午前練習（コーチ指導）</strong></li>
               <li><span class="slot">12:00–14:00</span><span>昼食・休憩</span></li>
               <li><span class="slot">14:00–18:30</span><span><strong>午後練習（コーチ指導）</strong><small>練習の合間に、休憩と水分補給の時間を取ります。</small></span></li>
-              <li><span class="slot">18:30以降</span><span>夕食。その後、前半・後半に分かれて入浴します。</span></li>
+              <li><span class="slot">19:00</span><span>夕食。その後、前半・後半に分かれて入浴します。</span></li>
               <li><span class="slot">21:00まで</span><span>全員、入浴を済ませます。順番を待つ間に、練習ノートの記入と翌日の準備をしましょう。</span></li>
               <li><span class="slot">22:30</span><span>就寝</span></li>
             </ul>
           </article>
           <article class="day">
-            <header><p class="eyebrow">2日目 · 練習7時間30分</p><h3>12月29日（火）</h3></header>
+            <header><p class="eyebrow">2日目 · 練習7時間</p><h3>12月29日（火）</h3></header>
             <ul class="timeline">
-              <li><span class="slot">06:30</span><span>起床</span></li>
+              <li><span class="slot">06:00</span><span>起床</span></li>
+              <li><span class="slot">06:15</span><span>朝のミーティング・屋外ランニング・体操</span></li>
               <li><span class="slot">07:30</span><span>朝食。その後、練習の準備</span></li>
-              <li><span class="slot">09:00–12:00</span><strong>午前練習（コーチ指導）</strong></li>
-              <li><span class="slot">12:00</span><span>昼食・休憩</span></li>
+              <li><span class="slot">09:00–11:30</span><strong>午前練習（コーチ指導）</strong></li>
+              <li><span class="slot">12:15–14:00</span><span>昼食・休憩</span></li>
               <li><span class="slot">14:00–18:30</span><span><strong>午後練習（コーチ指導）</strong><small>練習の合間に、休憩と水分補給の時間を取ります。</small></span></li>
-              <li><span class="slot">18:30以降</span><span>夕食。その後、前半・後半に分かれて入浴します。</span></li>
+              <li><span class="slot">19:00</span><span>夕食。その後、前半・後半に分かれて入浴します。</span></li>
               <li><span class="slot">21:00まで</span><span>全員、入浴を済ませます。順番を待つ間に、練習ノートの記入と帰りの荷造りをしましょう。</span></li>
               <li><span class="slot">22:30</span><span>就寝</span></li>
             </ul>
@@ -517,12 +568,13 @@
           <article class="day">
             <header><p class="eyebrow">3日目 · 練習3時間</p><h3>12月30日（水）</h3></header>
             <ul class="timeline">
-              <li><span class="slot">06:30</span><span>起床</span></li>
-              <li><span class="slot">07:30</span><span>朝食。食後は布団と部屋を片付け、チェックアウトを済ませてから、荷物を指定の場所にまとめます。</span></li>
+              <li><span class="slot">06:00</span><span>起床</span></li>
+              <li><span class="slot">06:15</span><span>朝のミーティング・屋外ランニング・体操</span></li>
+              <li><span class="slot">07:30</span><span>朝食。その後、練習の準備。<small>練習前に布団と部屋を片付け、チェックアウトを済ませて、荷物を指定の場所にまとめます。</small></span></li>
               <li><span class="slot">09:00–12:00</span><span><strong>午前練習（コーチ指導）</strong><small>用具の片付けと終わりの挨拶を含みます。</small></span></li>
-              <li><span class="slot">昼食時</span><span>合宿日程はここまでです。昼食と飲み物の代金は現金でお持ちください。昼食場所は未定です。</span></li>
+              <li><span class="slot">12:00</span><span><strong>昼食（お弁当）</strong><small>お弁当は三田村（麻）コーチが手配します。お弁当代として現金1,000円をご用意のうえ、三田村（麻）コーチにお渡しください。昼食を済ませてから会場を出発します。</small></span></li>
               <li><span class="slot">昼食後</span><span><a href="https://maps.app.goo.gl/CuyBDKMyMV7B4XUz9">セブン‐イレブン座間店</a>へ移動</span></li>
-              <li><span class="slot">時間未定</span><span>セブン‐イレブン座間店で解散・お迎え</span></li>
+              <li><span class="slot">15:00頃</span><span>セブン‐イレブン座間店で解散・お迎え</span></li>
             </ul>
           </article>
         </div>
@@ -589,7 +641,7 @@
             <h3 class="location-heading">セブン‐イレブン座間店</h3>
             <address>〒252-0027 神奈川県座間市座間1丁目4202</address>
             <p><strong>12月28日（月）06:30集合</strong>：集合後、会場へ移動します。</p>
-            <p><strong>12月30日（水）お迎え・時間未定</strong>：集合時と同じ店舗にお迎えをお願いします。</p>
+            <p><strong>12月30日（水）15:00頃</strong>：集合時と同じ店舗にお迎えをお願いします。</p>
             <a class="action" href="https://maps.app.goo.gl/CuyBDKMyMV7B4XUz9">集合場所をGoogleマップで開く</a>
             <div class="location-map-frame">
               <iframe class="location-map" title="Googleマップ：セブン‐イレブン座間店（集合・お迎え場所）"
@@ -663,7 +715,7 @@
           <ul class="packing-list">
             <li><strong>練習用</strong> 卓球用具一式、卓球シューズ（室内用）、練習着上下。</li>
             <li><strong>宿泊用</strong> 替えの靴下・下着、洗面用具、バスタオル、タオル、練習ノート、筆記用具。</li>
-            <li><strong>現金</strong> 飲み物と30日（水）の昼食代をお持ちください。</li>
+            <li><strong>現金</strong> 30日（水）のお弁当代1,000円と、飲み物代をご用意ください。お弁当代は三田村（麻）コーチにお渡しください。</li>
             <li><strong>集合時の服装</strong> ジャージでお越しください。お持ちの方はリトルキングスのジャージを着用してください。</li>
           </ul>
         </div>
@@ -727,6 +779,10 @@
       queueSectionUpdate();
     }
 
+    for (const button of document.querySelectorAll('[data-print]')) {
+      button.addEventListener('click', () => window.print());
+      button.hidden = false;
+    }
     language.addEventListener('change', selectLanguage);
     window.addEventListener('pageshow', selectLanguage);
     window.addEventListener('scroll', queueSectionUpdate, { passive: true });
