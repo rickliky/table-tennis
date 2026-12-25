@@ -46,7 +46,7 @@
     [hidden] { display: none !important; }
     body { margin: 0; background: var(--black); color: var(--cream); font: 1rem/1.55 system-ui, sans-serif; }
     a { color: var(--gold); text-underline-offset: .22em; }
-    a:focus-visible, select:focus-visible, .location-map:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    a:focus-visible, button:focus-visible, select:focus-visible, .location-map:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
     h1, h2, h3, p, figure, dl, dd { margin: 0; }
     h1, h2, h3 { font-family: var(--heading); }
     h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.05; text-transform: uppercase; }
@@ -73,6 +73,7 @@
     .hero-actions .action { margin-top: 0; }
     .hero-actions .primary { background: var(--gold); color: var(--black); }
     .hero-actions .primary:hover { background: var(--cream); border-color: var(--cream); }
+    .print-action { color: var(--gold); background: transparent; font-family: inherit; cursor: pointer; }
     .subtle { color: var(--muted); }
     figure img, .facility img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ink); }
     .hero figure { border: 1px solid var(--line); border-left: 3px solid var(--gold); background: var(--ink); box-shadow: 0 22px 60px #0007; }
@@ -171,19 +172,44 @@
       .language > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
       .timeline li { grid-template-columns: 6rem minmax(0, 1fr); }
     }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
     @media print {
       :root { color-scheme: light; --black: #fff; --ink: #fff; --cream: #161616; --gold: #6e5100; --muted: #454545; --line: #c3c3c3; }
-      body { font-size: 10pt; }
+      body { font-size: 9.5pt; line-height: 1.4; }
       .wrap { width: 100%; }
-      .nav, .language, .skip, .hero figure, .hero-actions, .location-map-frame, .facility img { display: none; }
+      .site-header, .nav, .skip, .hero figure, .hero-actions, .section-header .eyebrow, .location-map-frame, .facility img, .coach-portrait { display: none; }
+      .hero, .day header, .coach, .facts { background: none; }
       .guide-layout { display: block; padding: 0; }
-      .hero { background: none; }
-      .hero-inner { display: block; padding-block: 13px; }
-      h1 { font-size: 30pt; }
-      main[lang="ja"] h1 { font-size: 30pt; }
-      .section { padding-top: 18px; }
-      .days, .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .timeline li { grid-template-columns: 5.6rem minmax(0, 1fr); }
+      .guide-content { display: flex; flex-direction: column; }
+      .hero-inner { display: block; padding: 0 0 8px; }
+      h1, main[lang="ja"] h1 { font-size: 25pt; margin: 5px 0 7px; line-height: 1.1; }
+      h1 span { display: inline; }
+      h2 { font-size: 16pt; }
+      .facts { order: -3; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 7px; }
+      .facts > div { padding: 5px; border-right: 1px solid var(--line); }
+      .facts > div:last-child { border-right: 0; }
+      .facts dt { font-size: 8pt; margin-bottom: 0; }
+      .facts dd { font-size: 14pt; }
+      .section { padding-top: 13px; }
+      .section-header { margin-bottom: 6px; }
+      .section-header h2 { margin: 2px 0 4px; }
+      #schedule, #schedule-ja { order: -2; }
+      #locations, #locations-ja { order: -1; }
+      #staff, #staff-ja { break-before: page; padding-top: 0; }
+      .days, .coach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .day header, .coach, .location, .note, .facility-copy { padding: 8px; }
+      .day h3, .coach h3, .location h3, .facility h3, .facility-copy h3 { font-size: 11pt; }
+      .timeline { padding: 0 7px; }
+      .timeline li { grid-template-columns: 4.25rem minmax(0, 1fr); gap: 5px; padding: 3px 0; font-size: 8.5pt; }
+      .timeline small { font-size: 8pt; }
+      .coach ul, .coach-role, .coach h3 span, .facility-copy p, .packing-list li { font-size: 8.5pt; }
+      .coach-roster, .location-grid, .facility-grid, .packing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .coach-roster, .note { margin-top: 7px; }
+      .location .action { min-height: 0; padding: 0; margin-top: 5px; border: 0; text-decoration: underline; font-size: 8.5pt; }
+      .footer { margin-top: 12px; padding: 7px 0 0; font-size: 8pt; }
       .day, .coach, .facility, .location, .note { break-inside: avoid; box-shadow: none; }
     }
   </style>
@@ -216,6 +242,7 @@
           <div class="hero-actions">
             <a class="action primary" href="#schedule">View camp schedule</a>
             <a class="action" href="#locations">Find the meeting point</a>
+            <button class="action print-action" type="button" data-print hidden>Print / Save as PDF (A4)</button>
           </div>
         </div>
         <figure>
@@ -455,6 +482,7 @@
           <div class="hero-actions">
             <a class="action primary" href="#schedule-ja">合宿の日程を見る</a>
             <a class="action" href="#locations-ja">集合場所を確認する</a>
+            <button class="action print-action" type="button" data-print hidden>印刷・PDF保存（A4）</button>
           </div>
         </div>
         <figure>
@@ -731,6 +759,10 @@
       queueSectionUpdate();
     }
 
+    for (const button of document.querySelectorAll('[data-print]')) {
+      button.addEventListener('click', () => window.print());
+      button.hidden = false;
+    }
     language.addEventListener('change', selectLanguage);
     window.addEventListener('pageshow', selectLanguage);
     window.addEventListener('scroll', queueSectionUpdate, { passive: true });
