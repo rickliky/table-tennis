@@ -788,6 +788,18 @@
     window.addEventListener('scroll', queueSectionUpdate, { passive: true });
     window.addEventListener('resize', queueSectionUpdate);
     selectLanguage();
+
+    if (new URL('.', window.location.href).href === 'https://rickliky.github.io/table-tennis/camp/2026/') {
+      const analytics = 'G-J3BCMWMCMJ';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', analytics);
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${analytics}`;
+      document.head.append(script);
+    }
   </script>
 </body>
 </html>
