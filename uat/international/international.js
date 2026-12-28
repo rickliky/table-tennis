@@ -13,7 +13,8 @@ const content = {
     heroButtons: ['Visit as a Player', 'Bring Your Team'],
     heroCredentials: [
       ['6 straight national club titles', 'Men’s general division'],
-      ['Muneaki Mitamura', 'Head coach · Represented Japan at two World Championships']
+      ['Muneaki Mitamura', 'Head coach · Represented Japan at two World Championships'],
+      ['Coaching in English', 'Train in Japanese or English']
     ],
     visualLabel: 'Muneaki Mitamura in action',
     club: {
@@ -32,8 +33,8 @@ const content = {
     ],
     events: ['06 / Plan your visit', 'Getting to Ebina', 'Join us by arrangement on Thursday or Sunday at a school gymnasium in Ebina, Kanagawa. Regular practice runs Sunday through Thursday and on Saturday, 18:30–21:30 Japan time.'],
     travel: [
-      ['From Tokyo Station', 'About 65–75 min by train', 'Travel via Shinjuku and take an Odakyu Rapid Express that stops at Ebina. From Shinjuku itself, allow about 45 minutes.'],
-      ['From Yokohama Station', 'About 26–30 min by train', 'Take a direct Sotetsu Main Line Limited Express bound for Ebina.'],
+      ['From Tokyo Station', 'Around 60 min by train'],
+      ['From Yokohama Station', 'Around 25 min by train'],
       ['From Ebina Station', 'About 10 min on foot', 'We’ll share the gym entrance and meeting instructions once your visit is confirmed.']
     ],
     venueNote: 'Train estimates are station to station and vary by service and connection. Allow extra time for the walk and check the timetable for your visit.',
@@ -44,38 +45,57 @@ const content = {
       ['Doubles and team matches when needed', 'Coaches may add either format to prepare for an upcoming tournament or meet a specific training objective.']
     ],
     practicePhoto: ['Players practising across multiple tables in a school gymnasium in Ebina', 'Little Kings practice in Ebina'],
+    routine: {
+      title: 'A Little Kings match night',
+      duration: '3 hours · From first serve to final briefing',
+      stages: [
+        ['15', 'Serve warm-up'],
+        ['15', 'Team warm-up'],
+        ['10', 'Opening coach briefing'],
+        ['120', 'Match play'],
+        ['10', 'Clean up and put equipment away'],
+        ['10', 'Closing coach briefing']
+      ]
+    },
     matchNightStats: {
       eyebrow: 'Thursday & Sunday · Club training records',
       title: 'Match night, by the numbers',
-      period: '1 June–8 November 2026 · Interim snapshot',
+      period: '1 June–24 December 2026 · Latest recorded night',
       figures: [
-        ['2,011', 'Singles matches recorded'],
-        ['43', 'Recorded match nights'],
-        ['1 in 5', 'Completed matches went to a fifth game']
+        ['2,643', 'Singles matches recorded'],
+        ['55', 'Recorded match nights'],
+        ['22%', 'of completed matches went to a fifth game']
       ],
       comparison: 'A typical recorded match night',
       nights: [
-        ['Thursday', '53', '28'],
-        ['Sunday', '44', '21']
+        ['Thursday', '54', '28'],
+        ['Sunday', '45', '21']
       ],
       matches: 'singles matches',
       players: 'players in recorded matches',
       participationTitle: 'Who’s at the table?',
-      participationNote: 'Share of 1,027 player-nights. Each person counts once per night they play a recorded singles match. Categories use current profiles; unrecorded values are shown separately.',
+      participationNote: 'Estimates from 1,330 player-nights: one count per person per night they played recorded singles. The charts use current player profiles and split missing entries evenly across the categories shown.',
       participation: [
-        ['By recorded gender', [['Male', 71], ['Female', 24], ['Not recorded', 5]]],
-        ['By school or adult category', [['Elementary school', 13], ['Junior high school', 37], ['High school', 18], ['Adult', 27], ['Not recorded', 5]]]
+        ['Gender mix', [['Male', 73.1], ['Female', 26.9]]],
+        ['School or adult category', [['Elementary school', 14.6], ['Junior high school', 37.9], ['High school', 18.9], ['Adult', 28.6]]]
       ],
-      note: 'Club training records. Of 1,854 completed matches, 379 ended 3–2. Typical figures are medians per recorded night. The planned reporting window runs through 31 December 2026.'
+      note: 'Club training records. Of 2,445 completed matches, 527 ended 3–2 (21.6%). Typical figures are medians per recorded night. The reporting window runs through 31 December 2026.'
     },
     offers: ['03 / International visits', 'Choose how to visit', 'Join a Thursday or Sunday session by arrangement. Tell us where you compete so our coaches can plan suitable matches.'],
+    languageWelcome: {
+      label: 'Japanese & English at the table',
+      title: 'Japanese club training. Coaching you can follow in English.',
+      description: 'You don’t need to speak Japanese to join in. Muneaki Mitamura and Ryu Hiruta can coach in English. You’ll train in a mix of Japanese and English with juniors from international schools who speak English and men’s team players who work at global companies. Come on your own or bring your team and experience a Japanese club match night from the inside.'
+    },
+    englishCoaching: 'Coaches in English',
+    nationalCoach: 'Japan Girls’ Hopes national team coach',
     programs: [
       ['Joint training for individuals', 'Join a Thursday or Sunday match day by arrangement. Tell us where you compete and what you’d like to work on.', 'Enquire as a player', 'Thursday or Sunday'],
       ['Joint training for teams', 'Bring your squad on a Thursday or Sunday. Share your group size and playing levels so the coaches can plan suitable matchups and formats.', 'Plan a team visit', 'Thursday or Sunday'],
       ['1-on-1 coaching clinic', 'A follow-on option, subject to coach availability. Tell us if you’d like to work on serve and receive, your first attack, footwork, or match tactics.', 'Ask about a clinic', 'Follow-on · Subject to availability']
     ],
-    offerNote: 'Capacity, fees, and language support are to be confirmed. Clinic dates and coaching assignments depend on availability.',
-    planningLink: 'See the schedule, venues and eligibility',
+    offerNote: 'Capacity, fees and coaching assignments are confirmed when arranging your visit. Clinic dates depend on coach availability.',
+    planningLink: 'See the schedule, travel and eligibility',
     coaches: ['04 / Head coach', 'Meet Muneaki Mitamura', 'Little Kings club representative and head coach'],
     featuredCoach: {
       secondName: '三田村 宗明',
@@ -100,8 +120,8 @@ const content = {
       clinicNote: 'Coaching assignments for international clinics are subject to availability.'
     },
     people: [
-      ['Ryu Hiruta', '蛭田 龍', 'Japan Girls’ Hopes national team coach. All Japan Cadet doubles champion, with playing experience in Spain and Germany.'],
-      ['Yuka Aoki', '青木 優佳', 'Japan Girls’ Hopes national team coach. Developed through Little Kings and went on to compete for Chugoku Electric Power and Nippon Paint Group.']
+      ['Ryu Hiruta', '蛭田 龍', 'All Japan Cadet doubles champion, with playing experience in Spain and Germany.', true],
+      ['Yuka Aoki', '青木 優佳', 'Developed through Little Kings and went on to compete for Chugoku Electric Power and Nippon Paint Group.', false]
     ],
     results: ['05 / Competition record', 'The All Japan stage', 'National club champions, boys’ and girls’ teams in national competition, and players from Kanagawa competing in singles and doubles around Japan.'],
     titleHighlight: ['6', 'Consecutive national club titles', 'All Japan Club Table Tennis Championships · Men’s general division'],
@@ -124,15 +144,15 @@ const content = {
       ]
     },
     teamResults: [
-      ['2026 · 45th edition', 'Little Kings (B) · Champions', 'Beat T.O.M & 卓球三昧 3–2 in the final in Koriyama.'],
-      ['2025 · 44th edition', 'Little Kings (A) · Champions', 'Little Kings (B) also finished joint third.'],
-      ['2024 · 43rd edition', 'Little Kings (B) · Champions', 'Little Kings (A) finished runners-up in an all-Little Kings final.'],
-      ['2023 · 42nd edition', 'Little Kings · Champions', 'Beat Infinity 3–1 in the final. Muneaki Mitamura was named men’s MVP.'],
-      ['2022 · 41st edition', 'Little Kings · Champions', 'Beat TEAM ZERO 3–2 in the final.'],
-      ['2019 · 38th edition', 'Little Kings (A) · Champions', 'Beat Kobe TC 3–0 in the men’s general Division 1 final.']
+      ['2026', '45th edition', [['1st', 'Little Kings B', 'Champions']], 'B beat T.O.M & 卓球三昧 3–2 in the final in Koriyama. A reached the quarter-finals.'],
+      ['2025', '44th edition', [['1st', 'Little Kings A', 'Champions'], ['Joint 3rd', 'Little Kings B', 'Semi-finalists']], 'A won the final 3–2 against Tatematsu Table Tennis S & NAS.', 'Both teams on the podium'],
+      ['2024', '43rd edition', [['1st', 'Little Kings B', 'Champions'], ['2nd', 'Little Kings A', 'Runners-up']], 'Two Little Kings teams faced each other for the national title.', 'All-Little Kings final'],
+      ['2023', '42nd edition', [['1st', 'Little Kings', 'Champions']], 'Beat Infinity 3–1 in the final. Muneaki Mitamura was named men’s MVP.'],
+      ['2022', '41st edition', [['1st', 'Little Kings', 'Champions']], 'Beat TEAM ZERO 3–2 in the final. Shogo Nakamura was named men’s MVP.'],
+      ['2019', '38th edition', [['1st', 'Little Kings A', 'Champions']], 'Beat Kobe TC 3–0 in the men’s general Division 1 final.']
     ],
     editionNote: 'The 2020 and 2021 editions were cancelled, so the streak covers six editions played.',
-    resultDetails: 'See all six men’s club titles',
+    resultDetails: 'Six titles, edition by edition',
     contact: ['07 / Get in touch', 'Tell us about your visit', 'Share your preferred Thursday or Sunday, where you compete, and what you want to work on. If you’re bringing a team, tell us the group size and playing levels.'],
     channels: [['International email', 'Address to confirm'], ['Little Kings International on Instagram', 'Handle to confirm']],
     contactNote: 'This is a demo. It does not send messages or save your entries.',
@@ -152,7 +172,7 @@ const content = {
       intro: 'The prototype reflects the proposed visitor policy: any age, active competition in a local league or tournament, and junior accompaniment based on age.',
       items: [
         'Confirm the age criteria for when juniors need an accompanying adult.',
-        'Confirm the first Thursday/Sunday dates and venues for visitors, group size, fees, language support, and availability for follow-on clinics.',
+        'Confirm the first Thursday/Sunday dates and venues for visitors, group size, fees, and coaching assignments for visits and follow-on clinics.',
         'Confirm the alumni profiles and competition wording, and approve the source photos before adapting the Japanese page.',
         'Confirm the international email, Instagram handle, and who will respond to enquiries.'
       ]
@@ -310,7 +330,7 @@ function sourceLink(url, label) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
 }
 
-function featuredCoach(text, otherLanguage, showSources) {
+function featuredCoach(text, otherLanguage, showSources, team = '') {
   const coach = text.featuredCoach;
   const [book, media] = coach.reading;
   return `
@@ -320,11 +340,13 @@ function featuredCoach(text, otherLanguage, showSources) {
         <h2>${text.coaches[1]}</h2>
         <span class="secondary-name" lang="${otherLanguage}">${coach.secondName}</span>
         <p class="coach-role">${text.coaches[2]}</p>
+        ${text.englishCoaching ? `<span class="badge language-badge">${text.englishCoaching}</span>` : ''}
         <p>${coach.bio}</p>
         ${showSources ? `<div class="source-links">${sourceLink(sources.profile, coach.sources[0])}${sourceLink(sources.masters, coach.sources[1])}${sourceLink(sources.teamResults[3], coach.sources[2])}</div>` : ''}
       </div>
       <dl class="coach-record">${coach.record.map(([label, detail]) => `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
     </div>
+    ${team}
     <div class="reading-grid">
       <article class="card"><span class="badge">${book[0]}</span><h3>${book[1]}</h3><p>${book[2]}</p>${showSources ? sourceLink(sources.book, book[3]) : ''}</article>
       <article class="card"><span class="badge">${media[0]}</span><h3>${media[1]}</h3><p>${media[2]}</p>${showSources ? `<div class="source-links">${sourceLink(sources.lessons, media[3])}${sourceLink(sources.articles, media[4])}</div>` : ''}</article>
@@ -361,6 +383,7 @@ function englishHero(text) {
         <ul class="hero-proof">
           <li><a href="#club-titles"><b>${text.heroCredentials[0][0]}</b><span>${text.heroCredentials[0][1]}</span></a></li>
           <li><a href="#coaches"><b>${text.heroCredentials[1][0]}</b><span>${text.heroCredentials[1][1]}</span></a></li>
+          <li><a href="#training-language"><b>${text.heroCredentials[2][0]}</b><span>${text.heroCredentials[2][1]}</span></a></li>
         </ul>
       </div>
       <figure class="hero-visual">
@@ -392,6 +415,34 @@ function editorialPhoto(filename, width, height, [alt, caption]) {
   </figure>`;
 }
 
+function matchNightRoutine({ title, duration, stages }) {
+  return `<section class="match-routine" aria-labelledby="match-routine-title">
+    <div class="match-routine-heading"><h3 id="match-routine-title">${title}</h3><p>${duration}</p></div>
+    <ol>${stages.map(([minutes, name]) => `<li${minutes === '120' ? ' class="routine-match" data-score-motion' : ''}>
+      <span><b data-score-value>${minutes}</b> min</span><strong>${name}</strong>
+    </li>`).join('')}</ol>
+  </section>`;
+}
+
+function participationChart([title, categories]) {
+  let start = 0;
+  const slices = categories.map(([, percent], index) => {
+    const end = start + percent;
+    const slice = `var(--slice-${index + 1}) ${start.toFixed(1)}% ${end.toFixed(1)}%`;
+    start = end;
+    return slice;
+  });
+  return `<div class="participation-card">
+    <h5>${title}</h5>
+    <div class="participation-card-body">
+      <div class="participation-pie" style="--slices:${slices.join(', ')}" aria-hidden="true"></div>
+      <dl>${categories.map(([label, percent], index) => `<div style="--swatch:var(--slice-${index + 1})">
+        <dt>${label}</dt><dd><b>${percent}%</b></dd>
+      </div>`).join('')}</dl>
+    </div>
+  </div>`;
+}
+
 function matchNightStats(stats) {
   return `
     <section class="match-stats" aria-labelledby="match-stats-title">
@@ -399,8 +450,8 @@ function matchNightStats(stats) {
         <div><p class="eyebrow">${stats.eyebrow}</p><h3 id="match-stats-title">${stats.title}</h3></div>
         <p class="match-stats-period">${stats.period}</p>
       </div>
-      <dl class="match-stats-figures">
-        ${stats.figures.map(([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+      <dl class="match-stats-figures" data-score-motion>
+        ${stats.figures.map(([value, label]) => `<div><dt>${label}</dt><dd data-score-value>${value}</dd></div>`).join('')}
       </dl>
       <h4 class="match-stats-comparison">${stats.comparison}</h4>
       <dl class="match-stats-nights">
@@ -412,26 +463,33 @@ function matchNightStats(stats) {
       <p class="match-stats-note">${stats.note}</p>
       <div class="participation">
         <h4>${stats.participationTitle}</h4>
-        <div class="participation-grid">
-          ${stats.participation.map(([title, categories]) => `<div><h5>${title}</h5>
-            <dl>${categories.map(([label, percent]) => `<div>
-              <dt>${label}</dt><dd><b>${percent}%</b><span class="participation-track" aria-hidden="true"><span style="width:${percent}%"></span></span></dd>
-            </div>`).join('')}</dl></div>`).join('')}
-        </div>
+        <div class="participation-grid">${stats.participation.map(participationChart).join('')}</div>
         <p class="match-stats-note">${stats.participationNote}</p>
       </div>
     </section>`;
 }
 
-function competitionHighlights(text, titleRecord) {
+function competitionHighlights(text) {
   const [total, achievement, division] = text.titleHighlight;
   return `
-    <div class="results-feature">
-      <div class="title-streak"><b>${total}</b><div><h3>${achievement}</h3><p>${division}</p></div></div>
-      <div class="results-juniors">${text.juniorRecords.map(([event, title, detail]) =>
-        `<article><span class="eyebrow">${event}</span><h3>${title}</h3><p>${detail}</p></article>`).join('')}</div>
-    </div>
-    <details class="championship-history" id="club-titles"><summary>${text.resultDetails}</summary>${titleRecord}</details>
+    <div class="title-streak" data-score-motion><b data-score-value>${total}</b><div><h3>${achievement}</h3><p>${division}</p></div></div>
+    <section class="championship-history" id="club-titles" aria-labelledby="club-titles-heading">
+      <h3 id="club-titles-heading">${text.resultDetails}</h3>
+      <div class="schedule-grid">
+        ${text.teamResults.map(([year, edition, placements, detail, spotlight]) => `<article class="card title-card${spotlight ? ' title-card-podium' : ''}">
+          <div class="title-card-heading"><h4>${year}</h4><span>${edition}</span></div>
+          ${spotlight ? `<p class="podium-callout">${spotlight}</p>` : ''}
+          <ul class="title-placements">${placements.map(([place, team, result]) => `<li>
+            <b class="title-place${place === '1st' ? ' title-place-gold' : ''}">${place}</b>
+            <div><strong>${team}</strong><span>${result}</span></div>
+          </li>`).join('')}</ul>
+          <p>${detail}</p>
+        </article>`).join('')}
+      </div>
+      <p class="note edition-note">${text.editionNote}</p>
+    </section>
+    <div class="results-juniors">${text.juniorRecords.map(([event, title, detail]) =>
+      `<article><span class="eyebrow">${event}</span><h3>${title}</h3><p>${detail}</p></article>`).join('')}</div>
     <div class="opens-showcase">
       <h3>${text.openTitle}</h3>
       <div class="schedule-grid">${text.opens.map(([event, highlight, detail]) =>
@@ -451,7 +509,7 @@ function homeSections(text, otherLanguage, english) {
       <section class="section" id="schedule"><div class="wrap">
         ${intro(text.events)}
         ${english ? eligibility : ''}
-        <div class="schedule-grid">${visitCards.map(([state, name, detail]) => `<article class="card"><span class="badge">${state}</span><h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
+        <div class="schedule-grid">${visitCards.map(([state, name, detail]) => `<article class="card"><span class="badge">${state}</span><h3>${name}</h3>${detail ? `<p>${detail}</p>` : ''}</article>`).join('')}</div>
         <p class="note">${text.venueNote}</p>
       </div></section>`;
   const steps = `<ol class="steps">${text.steps.map(([name, detail], index) => `<li><span class="number" aria-hidden="true">0${index + 1}</span><div><b>${name}</b><p>${detail}</p></div></li>`).join('')}</ol>`;
@@ -461,13 +519,18 @@ function homeSections(text, otherLanguage, english) {
           <div>${intro(text.method)}${steps}</div>
           ${editorialPhoto('ebina-practice.webp', 1080, 810, text.practicePhoto)}
         </div>
+        ${matchNightRoutine(text.routine)}
         ${matchNightStats(text.matchNightStats)}
       </div></section>` : `
       <section class="section method" id="match-days"><div class="wrap split">${intro(text.method)}${steps}</div></section>`;
   const training = `
       <section class="section" id="training"><div class="wrap">
         ${intro(text.offers)}
-        ${english ? '' : eligibility}
+        ${english ? `<aside class="language-welcome" id="training-language" aria-labelledby="training-language-title">
+          <p class="eyebrow">${text.languageWelcome.label}</p>
+          <h3 id="training-language-title">${text.languageWelcome.title}</h3>
+          <p>${text.languageWelcome.description}</p>
+        </aside>` : eligibility}
         <div class="program-grid">${text.programs.map(([name, description, action, timing], index) => {
           const program = programIds[index];
           const cardId = english ? ` id="visit-${program}"` : '';
@@ -476,25 +539,32 @@ function homeSections(text, otherLanguage, english) {
         <p class="note">${text.offerNote}</p>
         ${english ? `<p class="note"><a class="editorial-link" href="#schedule">${text.planningLink} ↓</a></p>` : ''}
       </div></section>`;
+  const coachTeam = `
+    <div class="coach-group${english ? ' coach-group-featured' : ''}">
+      <h3>${text.featuredCoach.otherCoaches}</h3>
+      <div class="reading-grid">${text.people.map(([name, secondName, bio, coachesInEnglish]) => english ?
+        `<article class="card coach-national">
+          <p class="national-credential">${text.nationalCoach}</p>
+          <h4>${name}</h4><span class="secondary-name" lang="${otherLanguage}">${secondName}</span>
+          ${coachesInEnglish ? `<span class="badge language-badge">${text.englishCoaching}</span>` : ''}
+          <p>${bio}</p>
+        </article>` :
+        `<article class="card"><b>${name}</b><span class="secondary-name" lang="${otherLanguage}">${secondName}</span><p>${bio}</p></article>`).join('')}</div>
+      <p class="note">${text.featuredCoach.clinicNote}</p>
+    </div>`;
   const coaches = `
       <section class="section" id="coaches"><div class="wrap">
-        ${featuredCoach(text, otherLanguage, !english)}
-        <div class="coach-group">
-          <h3>${text.featuredCoach.otherCoaches}</h3>
-          <div class="reading-grid">${text.people.map(([name, secondName, bio]) => `<article class="card"><b>${name}</b><span class="secondary-name" lang="${otherLanguage}">${secondName}</span><p>${bio}</p></article>`).join('')}</div>
-          <p class="note">${text.featuredCoach.clinicNote}</p>
-        </div>
+        ${featuredCoach(text, otherLanguage, !english, english ? coachTeam : '')}
+        ${english ? '' : coachTeam}
         ${english ? '' : `<div class="players"><h3>${text.players[0]}</h3><p>${text.players[1]}</p></div>`}
       </div></section>`;
-  const titleRecord = `
-      <div class="schedule-grid">${text.teamResults.map(([date, title, detail, label], index) => `<article class="card"><span class="badge">${date}</span><h3>${title}</h3><p>${detail}</p>${english ? '' : sourceLink(sources.teamResults[index], label)}</article>`).join('')}</div>
-      <p class="note edition-note">${text.editionNote}${english ? '' : ` ${sourceLink(sources.editionGuide, text.editionSource)}`}</p>
-      ${english ? '' : `<p class="streak-source">${sourceLink(sources.streak, text.streakSource)}</p>`}`;
   const results = `
       <section class="section insights" id="results"><div class="wrap">
         ${intro(text.results)}
-        ${english ? competitionHighlights(text, titleRecord) : `
-          ${titleRecord}
+        ${english ? competitionHighlights(text) : `
+          <div class="schedule-grid">${text.teamResults.map(([date, title, detail, label], index) => `<article class="card"><span class="badge">${date}</span><h3>${title}</h3><p>${detail}</p>${sourceLink(sources.teamResults[index], label)}</article>`).join('')}</div>
+          <p class="note edition-note">${text.editionNote} ${sourceLink(sources.editionGuide, text.editionSource)}</p>
+          <p class="streak-source">${sourceLink(sources.streak, text.streakSource)}</p>
           <div class="players"><h3>${text.matchInsights[0]}</h3><p>${text.matchInsights[1]}</p></div>`}
       </div></section>`;
 
@@ -555,12 +625,16 @@ function render(language) {
   document.querySelector('a[href="#director"]').addEventListener('click', () => {
     document.querySelector('#director details').open = true;
   });
-  if (english) {
-    const clubTitles = document.querySelector('#club-titles');
-    if (location.hash === '#club-titles') clubTitles.open = true;
-    document.querySelector('.hero-proof a[href="#club-titles"]').addEventListener('click', () => {
-      clubTitles.open = true;
+  if (english && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('score-in-view');
+          observer.unobserve(entry.target);
+        }
+      }
     });
+    document.querySelectorAll('[data-score-motion]').forEach(target => observer.observe(target));
   }
   function clearDraft() {
     document.querySelector('#draft-label').hidden = true;
