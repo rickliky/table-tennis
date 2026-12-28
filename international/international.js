@@ -5,12 +5,13 @@ const content = {
     preview: 'Director preview',
     previewLink: 'Review notes',
     navigation: 'Main navigation',
-    nav: ['Schedule', 'Match Days', 'Train With Us', 'Coaches'],
+    nav: ['Schedule', 'Match Days', 'Train With Us', 'Coaches', 'Club Results'],
     ask: 'Enquire',
     location: 'Kanagawa, Japan · Table tennis',
     headline: ['Train with', 'Little Kings.'],
     hero: 'Six evenings a week in Kanagawa. Our coaches arrange club training matches every Thursday and Sunday—the starting point for joint training with visiting players and teams.',
     heroButtons: ['See our weekly schedule', 'Explore joint training'],
+    heroCredentials: ['Muneaki Mitamura · Former Japan representative', 'Six straight men’s general club titles'],
     visualLabel: '01 / The training table',
     facts: [
       ['Practice days', 'Sunday–Thursday & Saturday'],
@@ -42,15 +43,42 @@ const content = {
       ['1-on-1 coaching clinic', 'A follow-on option, subject to coach availability. Tell us if you’d like to work on serve and receive, your first attack, footwork, or match tactics.', 'Ask about a clinic', 'Follow-on · Subject to availability']
     ],
     offerNote: 'Visitor capacity, fees, and language support are to be confirmed. Clinic dates and coaching assignments depend on availability.',
-    coaches: ['04 / People', 'Meet the coaches', 'Meet three coaches from the Little Kings training programme. International clinic assignments are to be confirmed.'],
+    coaches: ['04 / Coaching', 'Meet Muneaki Mitamura', 'Little Kings club representative and head coach'],
+    featuredCoach: {
+      secondName: '三田村 宗明',
+      bio: 'A former Japan international and a Butterfly advisory staff member, Mitamura leads coaching at Little Kings. He teaches through his book, published lessons and clinics across Japan.',
+      record: [
+        ['1999 & 2001', 'Represented Japan at the World Table Tennis Championships'],
+        ['7 national titles', 'All Japan Masters: men’s 30+ (2011–2013) and 40+ (2021, 2022, 2024, 2025)'],
+        ['1998 championship', 'Won the All Japan junior boys’ title in the 1998 season']
+      ],
+      sources: ['Butterfly player profile', '2025 Masters results (JTTA)'],
+      reading: [
+        ['Book · 2024', 'Introduction to Table Tennis', 'A beginner’s guide (卓球入門 初心者もぐんぐんレベルアップ) covering the basics, footwork, serve and receive, and practice drills. Published by Baseball Magazine Sha.', 'Publisher’s book page'],
+        ['Articles & lessons', 'Teaching in Table Tennis Report', 'Read his 10-lesson series for beginners and browse Butterfly’s collection of his articles, interviews and tournament coverage.', '10 lessons for beginners', 'All Mitamura articles']
+      ],
+      clinics: ['Selected clinics in Japan', 'These are examples from event listings, separate from the Little Kings international programme.'],
+      clinicEvents: [
+        ['23 Jun 2026 · Hachioji, Tokyo', 'Match-ready serves', 'Short backspin and no-spin serves, disguising spin, and taking the initiative from the serve.', 'Rallys event listing'],
+        ['27 Sep 2026 · Kobe, Hyogo', 'Sixth Muneaki Mitamura clinic', 'Footwork and attacking with quick weight transfer, at Butterfly Table Tennis School Seishin-Minami.', 'Organizer flyer (PDF)'],
+        ['28 Nov 2026 · Iwata, Shizuoka', 'Iwata Table Tennis Association clinic', 'A development and performance clinic at Lalina.', 'Association notice (PDF)']
+      ],
+      otherCoaches: 'More Little Kings coaches',
+      clinicNote: 'Coaching assignments for international clinics are subject to availability.'
+    },
     people: [
-      ['Muneaki Mitamura', '三田村 宗明', 'Little Kings club representative. Represented Japan at the 1999 and 2001 World Championships.'],
       ['Ryu Hiruta', '蛭田 龍', 'Japan Girls’ Hopes national team coach. All Japan Cadet doubles champion, with playing experience in Spain and Germany.'],
       ['Yuka Aoki', '青木 優佳', 'Japan Girls’ Hopes national team coach. Developed through Little Kings and went on to compete for Chugoku Electric Power and Nippon Paint Group.']
     ],
     players: ['Our players', 'Juniors and adults across playing levels train together on match days. Player profiles and photos are planned once approved for public use.'],
-    results: ['05 / Results & learning', 'Match-day insights', 'The club records internal training matches. Approved club-level summaries can show match volume and close-match rates without identifying individual players.'],
-    trophies: ['Achievements', 'Coach milestones are shown above. Verified team and player results can be added with the event, year, division, and finish once approved for publication.'],
+    results: ['05 / National club results', 'Six consecutive national club titles', 'Little Kings’ A and B teams combined to win the men’s general division at six consecutive editions of the All Japan Club Table Tennis Championships.'],
+    teamResults: [
+      ['2026 · 45th edition', 'Little Kings (B) · Champions', 'Beat T.O.M & 卓球三昧 3–2 in the final in Koriyama.', 'Official 2026 results (JTTA)'],
+      ['2025 · 44th edition', 'Little Kings (A) · Champions', 'Little Kings (B) also finished joint third.', 'Official 2025 results (JTTA)'],
+      ['2024 · 43rd edition', 'Little Kings (B) · Champions', 'Little Kings (A) finished runners-up in an all-Little Kings final.', 'Official 2024 results (JTTA)']
+    ],
+    streakSource: 'Table Tennis Report: the six-title streak',
+    matchInsights: ['Inside our match days', 'The club also records internal training matches. Approved club-level summaries can show match volume and close-match rates without identifying individual players.'],
     contact: ['06 / Get in touch', 'Plan a visit.', 'For joint training, tell us which Thursday or Sunday you’re interested in, your competitive level, and what you’d like to work on. Team organizers can include squad size and levels.'],
     channels: [['International email', 'Address to confirm'], ['Little Kings International on Instagram', 'Handle to confirm']],
     contactNote: 'This is a demo. It does not send messages or save your entries.',
@@ -83,12 +111,13 @@ const content = {
     preview: '代表者向けプレビュー',
     previewLink: '確認事項',
     navigation: 'メインナビゲーション',
-    nav: ['日程', '練習試合', '参加方法', 'コーチ'],
+    nav: ['日程', '練習試合', '参加方法', 'コーチ', '大会実績'],
     ask: 'お問い合わせ',
     location: '日本・神奈川の卓球クラブ',
     headline: ['リトルキングスで', '一緒に練習しよう。'],
     hero: '神奈川で週6日の夜間練習。毎週木曜・日曜は、コーチが対戦を組むクラブ内練習試合の日です。まずはこの2日を中心に、個人・チームとの合同練習を調整します。',
     heroButtons: ['週間スケジュールを見る', '合同練習について'],
+    heroCredentials: ['三田村宗明・元日本代表', '全日本クラブ選手権 男子一般6連覇'],
     visualLabel: '01 / 練習の舞台',
     facts: [
       ['活動日', '日曜日〜木曜日、土曜日'],
@@ -120,15 +149,42 @@ const content = {
       ['マンツーマン指導', '合同練習に続く選択肢として、コーチの空き状況に応じて調整します。サーブ・レシーブ、先手の攻撃、フットワーク、戦術などの課題をご相談ください。', '個人レッスンについて相談', '今後の選択肢・空き状況による']
     ],
     offerNote: '受け入れ人数、料金、対応言語は確認中です。個人レッスンの日時・担当はコーチの空き状況により調整します。',
-    coaches: ['04 / チーム紹介', 'コーチ紹介', 'リトルキングスの練習を支えるコーチを3名紹介します。国際交流向け個人レッスンの担当は未定です。'],
+    coaches: ['04 / 指導者紹介', '三田村 宗明', 'リトルキングス代表・ヘッドコーチ'],
+    featuredCoach: {
+      secondName: 'Muneaki Mitamura',
+      bio: '元日本代表。バタフライのアドバイザリースタッフとしても活動し、リトルキングスで指導を統括しています。著書や技術連載、各地の講習会を通じても卓球を教えています。',
+      record: [
+        ['1999年・2001年', '世界卓球選手権に日本代表として出場'],
+        ['全日本マスターズ 計7回優勝', '男子サーティ（2011〜2013年）、男子フォーティ（2021年、2022年、2024年、2025年）'],
+        ['1998年度 全日本優勝', '全日本卓球選手権大会 ジュニア男子優勝']
+      ],
+      sources: ['バタフライ選手プロフィール', '2025年全日本マスターズ結果（日本卓球協会）'],
+      reading: [
+        ['著書・2024年', '卓球入門 初心者もぐんぐんレベルアップ', '中学デビューシリーズ。基本技術、フットワーク、サーブ・レシーブ、練習法を初心者向けに解説。ベースボール・マガジン社刊。', '出版社の書籍紹介'],
+        ['技術連載・記事', '卓球レポートでの指導', 'ビギナー向けの「三田村宗明の強くなる10のレッスン」のほか、バタフライの卓球レポートで対談や大会記事も読めます。', '強くなる10のレッスン', '三田村宗明の記事一覧']
+      ],
+      clinics: ['各地での講習会', '主催者などが告知した講習会の一例です。リトルキングスの国際交流プログラムとは別のイベントです。'],
+      clinicEvents: [
+        ['2026年6月23日・東京都八王子市', '「一生モノ」サービス講習会', '短い下回転・ナックルサービスの出し分けや、サーブから先手を取る戦術を指導する講習会。', 'Rallysの開催案内'],
+        ['2026年9月27日・兵庫県神戸市', '第6回 三田村宗明選手講習会', 'バタフライ卓球スクール西神南で、フットワークや素早い体重移動からの攻撃を指導する講習会。', '主催者の案内（PDF）'],
+        ['2026年11月28日・静岡県磐田市', '磐田卓球協会 普及＆強化講習会', 'ラリーナでの普及・競技力強化を目的とした講習会。', '磐田卓球協会の案内（PDF）']
+      ],
+      otherCoaches: 'リトルキングスのコーチ陣',
+      clinicNote: '国際交流向け個人レッスンの担当は、コーチの空き状況に応じて調整します。'
+    },
     people: [
-      ['三田村 宗明', 'Muneaki Mitamura', 'リトルキングス代表。1999年、2001年の世界卓球選手権に日本代表として出場。'],
       ['蛭田 龍', 'Ryu Hiruta', '女子ホープス日本代表コーチ。全日本カデットのダブルス優勝。スペイン、ドイツでのプレー経験があります。'],
       ['青木 優佳', 'Yuka Aoki', '女子ホープス日本代表コーチ。リトルキングス出身で、中国電力、日本ペイントグループでプレー。']
     ],
     players: ['選手紹介', '練習試合では、さまざまなレベルのジュニアと一般の選手が一緒に練習します。選手プロフィールや写真は掲載許可を得たものから紹介する予定です。'],
-    results: ['05 / 実績と練習分析', '練習試合の記録', 'クラブ内の練習試合を記録しています。公開用の集計は、個人を特定できないクラブ全体の試合数や接戦率などを、確認のうえ掲載する予定です。'],
-    trophies: ['大会実績', 'コーチの主な実績は上の紹介をご覧ください。チーム・選手の実績は、掲載許可を得たものから大会名、年度、種目、成績とともに紹介する予定です。'],
+    results: ['05 / 全国大会の実績', '全日本クラブ選手権 男子一般6連覇', '全日本クラブ卓球選手権大会の男子一般の部で、リトルキングスはA・Bチーム合わせて6大会連続優勝を果たしました。'],
+    teamResults: [
+      ['2026年・第45回', 'リトルキングス（B）優勝', '郡山での決勝でT.O.M＆卓球三昧に3–2で勝利。', '2026年公式結果（日本卓球協会）'],
+      ['2025年・第44回', 'リトルキングス（A）優勝', 'リトルキングス（B）も3位に入賞。', '2025年公式結果（日本卓球協会）'],
+      ['2024年・第43回', 'リトルキングス（B）優勝', 'A・B同士の決勝となり、リトルキングス（A）は準優勝。', '2024年公式結果（日本卓球協会）']
+    ],
+    streakSource: '卓球レポート：男子一般6連覇',
+    matchInsights: ['練習試合の記録', 'クラブ内の練習試合も記録しています。公開用の集計は、個人を特定できないクラブ全体の試合数や接戦率などを、確認のうえ掲載する予定です。'],
     contact: ['06 / お問い合わせ', '訪問のご相談はこちら', '合同練習を希望する木曜または日曜の日程、競技レベル、取り組みたい課題をお知らせください。チームの場合は人数とレベルもお知らせください。'],
     channels: [['国際交流窓口メール', 'アドレス確認中'], ['Instagram（国際交流用）', 'アカウント名確認中']],
     contactNote: '試作版です。メッセージの送信や入力内容の保存は行いません。',
@@ -158,7 +214,21 @@ const content = {
 };
 
 const programIds = ['individual', 'team', 'clinic'];
-const navIds = ['schedule', 'match-days', 'training', 'coaches'];
+const navIds = ['schedule', 'match-days', 'training', 'coaches', 'results'];
+const sources = {
+  profile: 'https://www.butterfly.co.jp/players/detail/mitamura-muneaki.html',
+  masters: 'https://jtta.or.jp/news/33850',
+  book: 'https://www.sportsclick.jp/products/detail/12301',
+  lessons: 'https://www.butterfly.co.jp/takurepo/tech/beginner/mitamura/',
+  articles: 'https://www.butterfly.co.jp/takurepo/tags/mitamura_muneaki/',
+  clinics: [
+    'https://rallys.online/i2uevent/i2u-6798269f2c02472525/',
+    `https://tts-takahashi.com/wp-content/uploads/2026/09/${encodeURIComponent('第6回三田村宗明選手講習会要項-1.pdf')}`,
+    'https://iwatatta.web.fc2.com/pdf/2026/1128/info.pdf'
+  ],
+  teamResults: ['https://jtta.or.jp/news/39226', 'https://jtta.or.jp/news/32119', 'https://jtta.or.jp/news/26446'],
+  streak: 'https://www.butterfly.co.jp/takurepo/tournament/detail/029164.html'
+};
 const site = document.querySelector('#site');
 
 function intro([number, title, description]) {
@@ -167,6 +237,36 @@ function intro([number, title, description]) {
 
 function brand() {
   return '<a class="brand" href="#top"><img src="crest.jpg" alt="" width="41" height="41"><span>Little Kings<small>International</small></span></a>';
+}
+
+function sourceLink(url, label) {
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
+}
+
+function featuredCoach(text, otherLanguage) {
+  const coach = text.featuredCoach;
+  const [book, media] = coach.reading;
+  return `
+    <div class="card coach-feature">
+      <div>
+        <p class="eyebrow">${text.coaches[0]}</p>
+        <h2>${text.coaches[1]}</h2>
+        <span class="secondary-name" lang="${otherLanguage}">${coach.secondName}</span>
+        <p class="coach-role">${text.coaches[2]}</p>
+        <p>${coach.bio}</p>
+        <div class="source-links">${sourceLink(sources.profile, coach.sources[0])}${sourceLink(sources.masters, coach.sources[1])}</div>
+      </div>
+      <dl class="coach-record">${coach.record.map(([label, detail]) => `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
+    </div>
+    <div class="reading-grid">
+      <article class="card"><span class="badge">${book[0]}</span><h3>${book[1]}</h3><p>${book[2]}</p>${sourceLink(sources.book, book[3])}</article>
+      <article class="card"><span class="badge">${media[0]}</span><h3>${media[1]}</h3><p>${media[2]}</p><div class="source-links">${sourceLink(sources.lessons, media[3])}${sourceLink(sources.articles, media[4])}</div></article>
+    </div>
+    <div class="coach-group">
+      <h3>${coach.clinics[0]}</h3>
+      <p class="intro">${coach.clinics[1]}</p>
+      <ul class="clinic-list">${coach.clinicEvents.map(([date, title, detail, label], index) => `<li><div><b>${title}</b><p class="clinic-date">${date}</p></div><p>${detail}</p>${sourceLink(sources.clinics[index], label)}</li>`).join('')}</ul>
+    </div>`;
 }
 
 function enquiryForm(forms, programs) {
@@ -203,6 +303,7 @@ function render(language) {
           <h1>${text.headline[0]}<em>${text.headline[1]}</em></h1>
           <p>${text.hero}</p>
           <div class="buttons"><a class="button" href="#schedule">${text.heroButtons[0]} ↓</a><a class="button button-secondary" href="#training">${text.heroButtons[1]} ↓</a></div>
+          <div class="hero-credentials"><a href="#coaches">${text.heroCredentials[0]} ↓</a><a href="#results">${text.heroCredentials[1]} ↓</a></div>
         </div>
         <figure class="hero-visual"><img src="table.svg" width="840" height="690" alt=""><figcaption>${text.visualLabel}</figcaption></figure>
       </div></section>
@@ -223,13 +324,19 @@ function render(language) {
         <p class="note">${text.offerNote}</p>
       </div></section>
       <section class="section" id="coaches"><div class="wrap">
-        ${intro(text.coaches)}
-        <div class="team-grid">${text.people.map(([name, secondName, bio]) => `<article class="card"><h3>${name}</h3><span class="name-ja" lang="${otherLanguage}">${secondName}</span><p>${bio}</p></article>`).join('')}</div>
+        ${featuredCoach(text, otherLanguage)}
+        <div class="coach-group">
+          <h3>${text.featuredCoach.otherCoaches}</h3>
+          <div class="reading-grid">${text.people.map(([name, secondName, bio]) => `<article class="card"><b>${name}</b><span class="secondary-name" lang="${otherLanguage}">${secondName}</span><p>${bio}</p></article>`).join('')}</div>
+          <p class="note">${text.featuredCoach.clinicNote}</p>
+        </div>
         <div class="players"><h3>${text.players[0]}</h3><p>${text.players[1]}</p></div>
       </div></section>
-      <section class="section insights" id="results"><div class="wrap split">
-        <div><p class="eyebrow">${text.results[0]}</p><h2>${text.results[1]}</h2><p class="intro">${text.results[2]}</p></div>
-        <div class="card achievement"><h3>${text.trophies[0]}</h3><p>${text.trophies[1]}</p></div>
+      <section class="section insights" id="results"><div class="wrap">
+        ${intro(text.results)}
+        <div class="schedule-grid">${text.teamResults.map(([date, title, detail, label], index) => `<article class="card"><span class="badge">${date}</span><h3>${title}</h3><p>${detail}</p>${sourceLink(sources.teamResults[index], label)}</article>`).join('')}</div>
+        <p class="streak-source">${sourceLink(sources.streak, text.streakSource)}</p>
+        <div class="players"><h3>${text.matchInsights[0]}</h3><p>${text.matchInsights[1]}</p></div>
       </div></section>
       <section class="section contact" id="contact"><div class="wrap split">
         <div>${intro(text.contact)}<dl class="channels">${text.channels.map(([name, state]) => `<div><dt>${name}</dt><dd>${state}</dd></div>`).join('')}</dl><p class="note">${text.contactNote}</p></div>
