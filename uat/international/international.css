@@ -212,6 +212,10 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .language-badge { color: #184437; background: #e0eee7; border-color: #8cb3a0; }
 .coach-butterfly { background: #332331; border-color: #332331; color: #fff4de; }
 .coach-butterfly span { margin-left: .25em; color: #f6d582; }
+.coach-feature-with-portrait { grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: clamp(16px, 3vw, 40px); }
+.coach-portrait { margin: 0; max-width: 288px; }
+.coach-portrait img { width: 100%; height: auto; border-radius: 5px; background: #e9e2d9; }
+.coach-portrait figcaption { margin-top: 6px; color: var(--muted); font-size: .74rem; }
 .coach-feature .coach-profile-link { margin-bottom: 0; }
 .coach-profile-link a { display: inline-block; padding: 7px 10px; border-radius: 4px; background: #f6e8be; color: #49340d; }
 .career-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -227,12 +231,15 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
   place-items: center;
   width: 100%;
   min-height: 200px;
-  aspect-ratio: 16 / 9;
   margin-bottom: 6px;
   border-radius: 5px;
   background: #223229 repeating-linear-gradient(112deg, transparent 0 37px, #edc45612 37px 38px, transparent 38px 70px);
 }
-.video-player .button { margin: 8px; }
+.video-poster { width: 100%; padding: 0; border: 0; border-radius: inherit; overflow: hidden; background: transparent; }
+.video-poster img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.video-poster .button { margin: 9px; }
+.video-poster:hover .button, .video-poster:focus-visible .button { background: #f6d47b; }
+.video-player:has(iframe) { aspect-ratio: 16 / 9; }
 .video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; }
 .coach-learning { margin-top: 15px; }
 .coach-book { display: grid; grid-template-columns: minmax(78px, .42fr) minmax(0, 1fr); align-items: start; gap: clamp(10px, 2vw, 22px); }
@@ -305,14 +312,14 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .match-stats-heading .eyebrow { color: var(--gold); margin-bottom: 9px; }
 .match-stats-heading h3 { font-size: clamp(1.65rem, 4.5vw, 3.6rem); margin: 0; letter-spacing: -.055em; }
 .match-stats-period { margin: 0; padding: 5px 0; color: #d9dbd1; font-size: .83rem; }
-.match-stats-figures { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 1px; margin: 23px 0 22px; background: #56604e; border: 1px solid #56604e; border-radius: 6px; overflow: hidden; }
+.match-stats-figures { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); gap: 1px; margin: 23px 0 22px; background: #56604e; border: 1px solid #56604e; border-radius: 6px; overflow: hidden; }
 .match-stats-figures > div { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(14px, 2.8vw, 32px); background: #212d25; }
 .match-stats-figures > div:first-child {
   background: #303a25 repeating-linear-gradient(112deg, transparent 0 30px, #edd28d12 30px 31px, transparent 31px 59px);
 }
 .match-stats-figures dt { color: #e0e3d6; font-size: clamp(.81rem, 1.35vw, 1rem); font-weight: 690; }
-.match-stats-figures dd { order: -1; margin: 0 0 8px; color: var(--gold); font-size: clamp(2.1rem, 4.6vw, 4.25rem); font-weight: 880; line-height: .96; letter-spacing: -.06em; }
-.match-stats-figures > div:first-child dd { font-size: clamp(3.25rem, 8vw, 7rem); }
+.match-stats-figures dd { order: -1; margin: 0 0 8px; color: var(--gold); font-size: clamp(1.85rem, 3.55vw, 3.7rem); font-weight: 880; line-height: .96; letter-spacing: -.06em; }
+.match-stats-figures > div:first-child dd { font-size: clamp(3.25rem, 5.7vw, 6rem); }
 .match-stats-comparison { margin: 0 0 8px; font-size: .95rem; }
 .match-stats-nights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
 .match-stats-nights > div { padding: 10px 14px; border-left: 3px solid #b99138; background: #222c25; }
@@ -321,7 +328,8 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .match-stats-nights b { font-size: 1.05rem; color: var(--white); }
 .match-stats-note { margin: 13px 0 0; max-width: 74ch; font-size: .78rem; color: #c5cbbe; }
 .participation { border-top: 1px solid #56604e; margin-top: 22px; padding-top: 19px; }
-.participation h4 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); margin: 0 0 12px; }
+.participation h4 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); margin: 0 0 3px; }
+.participation-legend { margin: 0 0 12px; color: #d9dbd1; font-size: .8rem; }
 .participation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .participation-card {
   --slice-1: #efc45d;
@@ -340,7 +348,8 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .participation-card dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 7px; padding: 4px 0; font-size: .79rem; line-height: 1.2; }
 .participation-card dt { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 5px; align-items: baseline; }
 .participation-card dt::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--swatch); }
-.participation-card dd { margin: 0; font-variant-numeric: tabular-nums; }
+.participation-card dd { display: grid; grid-template-columns: 3ch 5.5ch; gap: 7px; margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.participation-count { color: #d9dbd1; }
 
 .title-streak {
   display: flex;
@@ -391,6 +400,15 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 
 @media (max-width: 1020px) {
   .career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .match-stats-figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .match-stats-figures > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .coach-feature-with-portrait { grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); }
+  .coach-feature-with-portrait .coach-record { grid-column: 1 / -1; }
+}
+@media (max-width: 740px) {
+  .participation-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 670px) {
   .editorial-hero .hero-grid, .english-preview .program-grid { grid-template-columns: 1fr; }
@@ -410,5 +428,11 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
   .match-stats-nights dd { flex-direction: column; }
   .match-routine ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .career-grid { grid-template-columns: 1fr; }
-  .participation-grid, .clinic-list-compact li { grid-template-columns: 1fr; }
+  .coach-feature-with-portrait { grid-template-columns: 1fr; }
+  .coach-portrait { width: 100%; max-width: 238px; justify-self: center; }
+  .clinic-list-compact li { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .participation-card-body { grid-template-columns: 1fr; }
+  .participation-pie { max-width: 86px; }
 }

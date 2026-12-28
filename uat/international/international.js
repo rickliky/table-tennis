@@ -1,6 +1,5 @@
 const content = {
   en: {
-    title: 'Little Kings International · Director preview',
     skip: 'Skip to content',
     preview: 'Director preview',
     previewLink: 'Review notes',
@@ -65,6 +64,8 @@ const content = {
       figures: [
         ['2,643', 'Singles matches recorded'],
         ['55', 'Recorded match nights'],
+        ['24.2', 'Average players per recorded night'],
+        ['10–12', 'Tables set up for match play'],
         ['22%', 'of completed matches went to a fifth game']
       ],
       comparison: 'A typical recorded match night',
@@ -75,12 +76,13 @@ const content = {
       matches: 'singles matches',
       players: 'players in recorded matches',
       participationTitle: 'Who’s at the table?',
-      participationNote: 'Estimates from 1,330 player-nights: one count per person per night they played recorded singles. The charts use current player profiles and split missing entries evenly across the categories shown.',
+      participationLegend: 'Recorded player-nights and estimated percentages',
+      participationNote: 'One player-night is one person playing recorded singles on one night. Counts come from current player profiles. To estimate percentages, the charts split 62 player-nights with missing information evenly across the categories in each chart (1,330 player-nights total).',
       participation: [
-        ['Gender mix', [['Male', 73.1], ['Female', 26.9]]],
-        ['School or adult category', [['Elementary school', 14.6], ['Junior high school', 37.9], ['High school', 18.9], ['Adult', 28.6]]]
+        ['Gender mix', [['Male', 73.1, 941], ['Female', 26.9, 327]]],
+        ['School or adult category', [['Elementary school', 14.6, 179], ['Junior high school', 37.9, 488], ['High school', 18.9, 236], ['Adult', 28.6, 365]]]
       ],
-      note: 'Club training records. Of 2,445 completed matches, 527 ended 3–2 (21.6%). Typical figures are medians per recorded night. The reporting window runs through 31 December 2026.'
+      note: 'The average counts distinct players in recorded singles on each night. Thursday and Sunday figures are medians. We set up 10–12 tables for matches depending on the night’s needs and conditions. Of 2,445 completed matches, 527 ended 3–2 (21.6%). The reporting window runs through 31 December 2026.'
     },
     offers: ['03 / International visits', 'Choose how to visit', 'Train with us on Thursday, Sunday or both. We arrange visits in advance so our coaches can plan matches for your level.'],
     languageWelcome: {
@@ -113,6 +115,7 @@ const content = {
     featuredCoach: {
       secondName: '三田村 宗明',
       bio: 'A former Japan international and a Butterfly advisory staff member, Mitamura leads coaching at Little Kings. He teaches through his book, published lessons and clinics across Japan.',
+      portrait: ['Muneaki Mitamura holding his trophy and certificate at the 2025 All Japan Masters', '2025 All Japan Masters · Photo: JTTA'],
       butterfly: ['Butterfly · Contracted Players & Teams', '契約選手＆チーム', 'View Mitamura’s official Butterfly profile'],
       record: [
         ['1999 & 2001', 'Represented Japan at the World Table Tennis Championships'],
@@ -146,8 +149,8 @@ const content = {
       ],
       videoTitle: 'Watch Mitamura',
       videos: [
-        ['Butterfly interview · April 2026', 'In conversation with Hiroshi Shibuya', 'The interview featured on Mitamura’s official Butterfly profile.', '33Ag8KqOhRs', '4'],
-        ['Match footage · July 2026', 'Little Kings A teammates face off', 'Match footage from Mitamura’s own Mitapro channel.', 'ku5d-GGgylg', '0']
+        ['Butterfly interview · April 2026', 'In conversation with Hiroshi Shibuya', 'The interview featured on Mitamura’s official Butterfly profile.', '33Ag8KqOhRs', '4', 'mitamura-interview-poster.webp'],
+        ['Match footage · July 2026', 'Little Kings A teammates face off', 'Match footage from Mitamura’s own Mitapro channel.', 'ku5d-GGgylg', '0', 'mitamura-match-poster.webp']
       ],
       loadVideo: 'Load YouTube player',
       watchVideo: 'Watch on YouTube',
@@ -388,10 +391,13 @@ function mitamuraMedia(coach) {
   return `
     <section class="coach-group" aria-labelledby="mitamura-video-title">
       <h3 id="mitamura-video-title">${coach.videoTitle}</h3>
-      <div class="reading-grid">${coach.videos.map(([label, title, detail, id, start]) => `<article class="card coach-video">
+      <div class="reading-grid">${coach.videos.map(([label, title, detail, id, start, poster]) => `<article class="card coach-video">
         <span class="badge">${label}</span><h4>${title}</h4><p>${detail}</p>
         <div class="video-player">
-          <button class="button" type="button" data-load-coach-video aria-label="${coach.loadVideo}: ${title}"><span aria-hidden="true">▶</span> ${coach.loadVideo}</button>
+          <button class="video-poster" type="button" data-load-coach-video aria-label="${coach.loadVideo}: ${title}">
+            <img src="photos/${poster}" width="896" height="504" loading="lazy" decoding="async" alt="">
+            <span class="button"><span aria-hidden="true">▶&nbsp;</span>${coach.loadVideo}</span>
+          </button>
           <template><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=0&amp;start=${start}"
             title="${title}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
         </div>
@@ -416,7 +422,11 @@ function featuredCoach(text, otherLanguage, showSources) {
   const coach = text.featuredCoach;
   const [book, media] = coach.reading;
   return `
-    <div class="card coach-feature">
+    <div class="card coach-feature${coach.portrait ? ' coach-feature-with-portrait' : ''}">
+      ${coach.portrait ? `<figure class="coach-portrait">
+        <img src="photos/mitamura-masters-portrait.webp" width="576" height="640" loading="lazy" decoding="async" alt="${coach.portrait[0]}">
+        <figcaption>${coach.portrait[1]}</figcaption>
+      </figure>` : ''}
       <div>
         <p class="eyebrow">${text.coaches[0]}</p>
         <h2>${text.coaches[1]}</h2>
@@ -542,8 +552,8 @@ function participationChart([title, categories]) {
     <h5>${title}</h5>
     <div class="participation-card-body">
       <div class="participation-pie" style="--slices:${slices.join(', ')}" aria-hidden="true"></div>
-      <dl>${categories.map(([label, percent], index) => `<div style="--swatch:var(--slice-${index + 1})">
-        <dt>${label}</dt><dd><b>${percent}%</b></dd>
+      <dl>${categories.map(([label, percent, count], index) => `<div style="--swatch:var(--slice-${index + 1})">
+        <dt>${label}</dt><dd><span class="participation-count">${count}</span> <b>${percent}%</b></dd>
       </div>`).join('')}</dl>
     </div>
   </div>`;
@@ -569,6 +579,7 @@ function matchNightStats(stats) {
       <p class="match-stats-note">${stats.note}</p>
       <div class="participation">
         <h4>${stats.participationTitle}</h4>
+        <p class="participation-legend">${stats.participationLegend}</p>
         <div class="participation-grid">${stats.participation.map(participationChart).join('')}</div>
         <p class="match-stats-note">${stats.participationNote}</p>
       </div>
@@ -716,7 +727,7 @@ function render(language) {
   const otherLanguage = english ? 'ja' : 'en';
   const navIds = english ? ['club', 'match-days', 'training', 'coaches', 'results'] : ['schedule', 'match-days', 'training', 'coaches', 'results'];
   document.documentElement.lang = language;
-  document.title = text.title;
+  if (!english) document.title = text.title;
   site.innerHTML = `
     <a class="skip" href="#main">${text.skip}</a>
     <div class="preview" id="top"><div class="wrap"><b>${text.preview}</b><a href="#director">${text.previewLink} ↓</a></div></div>
