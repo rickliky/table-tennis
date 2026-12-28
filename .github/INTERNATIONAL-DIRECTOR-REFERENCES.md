@@ -7,14 +7,14 @@ Editorial reference for the English review. This file is in `.github/`, which th
 - Reporting window: **1 June–31 December 2026**, inclusive. The 28 December extraction covers the recorded match nights from **4 June through 24 December**. Recheck the snapshot after year-end for any more records, including late entries.
 - The snapshot includes **2,643 recorded Thursday/Sunday singles across 55 nights**, excluding four same-player rows. Under the club’s three-games-to-win rule, 2,445 were completed and 527 ended exactly 3–2 (21.6%, rounded to 22% on the scorecard). Typical Thursday: median 54 matches and 28 distinct participants. Typical Sunday: median 45 matches and 21 distinct participants.
 - Participation is counted as **one player-night per person who appears in a recorded singles match that night**, regardless of how many matches they play. Repeat appearances on other dates count again. It is a measure of recorded match participation rather than attendance or the number of unique people across the window.
-- Sample: 1,330 player-nights. The two pie charts are labelled estimates and use current profile categories; historical categories are not known for every date. Per Rick’s direction, they divide unrecorded player-nights evenly between the displayed categories before calculating shares to one decimal place. Only club-wide totals are displayed.
+- Sample: 1,330 player-nights, or **24.2 distinct participants per recorded night on average** (1,330 ÷ 55). The two charts show raw profile counts alongside estimated percentages. Historical categories are not known for every date. Per Rick’s direction, the percentages split unrecorded player-nights evenly across the displayed categories. Only club-wide totals are displayed.
 
 | Participation measure | Raw counts (denominator 1,330) | Estimated pie slices |
 | --- | --- | --- |
 | Gender | Male 941; female 327; not recorded 62 | Add 31 to each: 73.1%; 26.9% |
 | School or adult category | Elementary 179; junior high 488; high school 236; adult 365; not recorded 62 | Add 15.5 to each: 14.6%; 37.9%; 18.9%; 28.6% |
 
-Rick confirmed the Match Night routine. The English timeline uses Japan time: 18:30–18:45 serve warm-up; 18:45–19:00 team warm-up; 19:00–19:10 opening coach briefing; 19:10–21:10 match play; 21:10–21:20 clean-up; 21:20–21:30 closing coach briefing.
+Rick confirmed the Match Night routine and the usual setup of **10–12 match tables**, depending on the night’s needs and conditions. The English timeline uses Japan time: 18:30–18:45 serve warm-up; 18:45–19:00 team warm-up; 19:00–19:10 opening coach briefing; 19:10–21:10 match play; 21:10–21:20 clean-up; 21:20–21:30 closing coach briefing.
 
 ## All Japan and nationwide opens
 
@@ -114,6 +114,7 @@ These are individual or pair entries. The [All Japan rules (PDF)](https://jtta.s
 ### Official profile, book and coverage
 
 - [Butterfly’s official player profile](https://www.butterfly.co.jp/players/detail/mitamura-muneaki.html) lists Mitamura under **契約選手＆チーム** (Contracted Players & Teams), features the Hiroshi Shibuya interview, and supplies the career results grouped by event in the English preview. World Championship appearances, the All Japan Club Championships, Masters, Tokyo Open, All Japan men’s singles and junior results, and the Large Ball result are distinct.
+- The English head-coach profile uses the exact portrait Rick supplied in a higher-resolution crop from [JTTA’s 2025 Masters report](https://jtta.or.jp/news/33850) ([original photo](https://jtta.s3.ap-northeast-1.amazonaws.com/wp-content/uploads/2025/11/24143644/2025masters_M40_winner.jpeg)). The share thumbnail uses the club crest and the existing Butterfly action photo. Verify reuse permission for the page and for social sharing before public launch.
 - Result reports from the official profile: [2026 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/029053.html), [2025 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/027479.html) ([JTTA](https://jtta.or.jp/news/33850)), [2024 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/025451.html), [2023 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/023568.html), [2022 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/021850.html), [2021 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/018336.html), Tokyo Open men’s 40+ in [2026](https://www.butterfly.co.jp/takurepo/tournament/detail/027956.html), [2025](https://www.butterfly.co.jp/takurepo/tournament/detail/026043.html), [2024](https://www.butterfly.co.jp/takurepo/tournament/detail/024012.html) and [2023](https://www.butterfly.co.jp/takurepo/tournament/detail/022235.html), and the [2025 club championship](https://www.butterfly.co.jp/takurepo/tournament/detail/026767.html). JTTA separately records his [2023 club-championship MVP](https://jtta.or.jp/news/14888).
 - [Table Tennis Report’s Mitamura article archive](https://www.butterfly.co.jp/takurepo/tags/mitamura_muneaki/), [TownNews on his 2024 Masters title](https://www.townnews.co.jp/0402/2024/12/25/765966.html), and [Rallys interview at the 2023 All Japan Championships](https://rallys.online/topic/alljapan/20230124_mitamura/).
 - [Baseball Magazine Sha’s book page](https://www.sportsclick.jp/products/detail/12301) and [publisher-supplied cover](https://www.sportsclick.jp/html/upload/save_image/09171526_66e920fb477dd.jpg) for **卓球入門 初心者もぐんぐんレベルアップ** (ISBN 978-4-583-11676-1). Credit the publisher and confirm reuse permission before public launch.
@@ -140,7 +141,9 @@ Butterfly’s [10-part beginner lesson guide](https://www.butterfly.co.jp/takure
 9. [Loop drive](https://youtu.be/FxzCMai3KSU)
 10. [Speed drive](https://youtu.be/6a4CcHUaScQ)
 
-The two featured players load only when requested and use YouTube’s privacy-enhanced embed with autoplay off. The watch links work independently of the embeds. Confirm the publication settings for the intended audience before public launch.
+The two video thumbnails are locally optimized copies of the channels’ [Butterfly interview poster](https://i.ytimg.com/vi/33Ag8KqOhRs/maxresdefault.jpg) and [Mitapro match poster](https://i.ytimg.com/vi/ku5d-GGgylg/maxresdefault.jpg). The players load only on request and use YouTube’s privacy-enhanced embed with autoplay off. The watch links work independently. Confirm poster reuse and publication settings for the intended audience before public launch.
+
+The English entry includes static title, description, canonical, Open Graph and X card tags and a 1200 × 630 JPEG sharing thumbnail. Use the UAT URLs and keep `noindex,nofollow` during director review. If public publication is approved, update the metadata URLs and indexing rules for the production location.
 
 ## International visitor programme
 
