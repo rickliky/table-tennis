@@ -206,6 +206,12 @@ Values are also bilingual: `'女性 / Female'` → `['Female','女性']`, etc.
 
 ## Session Context
 
+### Public International Little Kings Website (2026-12-28) — DRAFT ONLY
+- Rick asked for a draft of the elements for a standalone official site aimed at international clubs and individual players interested in visiting practice, joint training, private coaching, or camps. This is a planning request; no site build, publication, bookings, or public exposure of club data are approved.
+- Proposed English-first public site with a Japanese option and two homepage paths: “Train as a Player” and “Plan a Team Visit.” Include coaching and training methods, approved player/team stories, verified achievements, the regular schedule and upcoming camps, Japan travel logistics, and an enquiry flow for players, parents, coaches, and club organizers. Initial idea is enquiry-first rather than instant booking.
+- Treat the public site and member portal as separate. For public Match-Day Insights, publish approved club-level summaries with date ranges, sample sizes, and definitions. Do not expose member endpoints, private notebooks, youth practice times/locations outside approved public details, raw match records, persistent player aliases, or small groups that could identify players. Seek club consent and parent/guardian consent as applicable for identifiable junior profiles, images, and stories.
+- Before build, confirm visitor age/level eligibility, English coaching/support, private lesson details, publicly shareable times and venues, prices, confirmed events, authorized media and achievements, and who handles enquiries. Policies/logistics from a specific existing camp page are not general offers.
+
 ### Year-End Training Camp Materials (2026-12-24)
 - Archived the supplied camp materials in the family Drive. The September timetable is a separate reference and does not establish the December camp schedule. No website, club dataset, or calendar changes were requested.
 - The standalone camp guide is `camp/2026/index.html` (Japanese-first) and `camp/2026/en.html` (English-first). Rick approved deploying the two pages to UAT and production with embedded maps for both 7-Eleven Zama and Goka Training Center, and bedtime labeled `就寝` (English: `Bedtime`). Both include in-page language switching, localized sharing metadata, venue photos and direct directions links. Keep the pages out of club navigation and use environment-specific canonical, alternate and social URLs.
