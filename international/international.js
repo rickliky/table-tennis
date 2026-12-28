@@ -47,14 +47,15 @@ const content = {
     practicePhoto: ['Players practising across multiple tables in a school gymnasium in Ebina', 'Little Kings practice in Ebina'],
     routine: {
       title: 'A Little Kings match night',
-      duration: '3 hours · From first serve to final briefing',
+      timeZone: 'Evening schedule · Japan time (JST)',
+      start: 18 * 60 + 30,
       stages: [
-        ['15', 'Serve warm-up'],
-        ['15', 'Team warm-up'],
-        ['10', 'Opening coach briefing'],
-        ['120', 'Match play'],
-        ['10', 'Clean up and put equipment away'],
-        ['10', 'Closing coach briefing']
+        [15, 'Serve warm-up'],
+        [15, 'Team warm-up'],
+        [10, 'Opening coach briefing'],
+        [120, 'Match play'],
+        [10, 'Clean up and put equipment away'],
+        [10, 'Closing coach briefing']
       ]
     },
     matchNightStats: {
@@ -112,16 +113,44 @@ const content = {
     featuredCoach: {
       secondName: '三田村 宗明',
       bio: 'A former Japan international and a Butterfly advisory staff member, Mitamura leads coaching at Little Kings. He teaches through his book, published lessons and clinics across Japan.',
+      butterfly: ['Butterfly · Contracted Players & Teams', '契約選手＆チーム', 'View Mitamura’s official Butterfly profile'],
       record: [
         ['1999 & 2001', 'Represented Japan at the World Table Tennis Championships'],
         ['2023 men’s MVP', 'Helped Little Kings win the All Japan Club Championships, taking a singles match in the final'],
         ['7 national titles', 'All Japan Masters: men’s 30+ (2011–2013) and 40+ (2021, 2022, 2024, 2025)'],
         ['1998 championship', 'Won the All Japan junior boys’ title in the 1998 season']
       ],
-      reading: [
-        ['Book · 2024', 'Introduction to Table Tennis', 'A beginner’s guide (卓球入門 初心者もぐんぐんレベルアップ) covering the basics, footwork, serve and receive, and practice drills. Published by Baseball Magazine Sha.'],
-        ['Articles & lessons', 'Teaching in Table Tennis Report', 'Mitamura’s 10-lesson series for beginners covers the fundamentals. Butterfly’s magazine also features his interviews and tournament coverage.']
+      careerTitle: 'Career results',
+      career: [
+        ['World Table Tennis Championships', [['Japan representative', '2001 Osaka · 1999 Eindhoven']]],
+        ['All Japan Masters · Men’s 40+', [['Champion', '2025 · 2024 · 2022 · 2021'], ['3rd place', '2026 · 2023']]],
+        ['Tokyo Open · Men’s 40+', [['Champion', '2026 · 2025 · 2024 · 2023']]],
+        ['All Japan Masters · Men’s 30+', [['Champion', '2013 · 2012 · 2011']]],
+        ['All Japan Club Championships · Men’s general', [['Champion with Little Kings', '2025']]],
+        ['All Japan Championships · Men’s singles', [['Quarter-finalist (top 8)', '2005 · 2004 · 2002 · 2001 · 2000 · 1999']]],
+        ['All Japan Large Ball · Men’s general singles, Class A', [['Champion', '2011 · 24th edition']]],
+        ['All Japan Championships · Junior boys', [['Champion', '1998 season']]]
       ],
+      reading: [
+        ['Book · 2024', 'Introduction to Table Tennis', 'Mitamura’s beginner’s guide covers the fundamentals, footwork, serve and receive, and practice drills.'],
+        ['Articles & lessons', 'Learn from Mitamura', 'Follow his 10-part video course, explore his equipment lessons and interviews, or browse his match and coaching videos on YouTube.']
+      ],
+      bookTitle: '卓球入門 初心者もぐんぐんレベルアップ',
+      bookCredit: 'Cover: Baseball Magazine Sha',
+      bookLink: 'See the publisher’s book page',
+      resourceLinks: [
+        ['10 video lessons · Butterfly', 'https://www.butterfly.co.jp/takurepo/tech/detail/013058.html'],
+        ['Articles & interviews · Table Tennis Report', 'https://www.butterfly.co.jp/takurepo/tags/mitamura_muneaki/'],
+        ['Equipment lessons · Dignics series', 'https://www.butterfly.co.jp/takurepo/interview/detail/013868.html'],
+        ['Mitapro YouTube channel', 'https://www.youtube.com/channel/UCtaE0Y_0pTZdbPb1nxh9FAQ']
+      ],
+      videoTitle: 'Watch Mitamura',
+      videos: [
+        ['Butterfly interview · April 2026', 'In conversation with Hiroshi Shibuya', 'The interview featured on Mitamura’s official Butterfly profile.', '33Ag8KqOhRs', '4'],
+        ['Match footage · July 2026', 'Little Kings A teammates face off', 'Match footage from Mitamura’s own Mitapro channel.', 'ku5d-GGgylg', '0']
+      ],
+      loadVideo: 'Load YouTube player',
+      watchVideo: 'Watch on YouTube',
       clinics: ['Selected clinics in Japan', 'These are examples from event listings, separate from the Little Kings international programme.'],
       clinicEvents: [
         ['23 Jun 2026 · Hachioji, Tokyo', 'Match-ready serves', 'Short backspin and no-spin serves, disguising spin, and taking the initiative from the serve.'],
@@ -342,7 +371,36 @@ function sourceLink(url, label) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
 }
 
-function featuredCoach(text, otherLanguage, showSources, team = '') {
+function mitamuraMedia(coach) {
+  const [book, media] = coach.reading;
+  return `
+    <section class="coach-group" aria-labelledby="mitamura-video-title">
+      <h3 id="mitamura-video-title">${coach.videoTitle}</h3>
+      <div class="reading-grid">${coach.videos.map(([label, title, detail, id, start]) => `<article class="card coach-video">
+        <span class="badge">${label}</span><h4>${title}</h4><p>${detail}</p>
+        <div class="video-player">
+          <button class="button" type="button" data-load-coach-video aria-label="${coach.loadVideo}: ${title}"><span aria-hidden="true">▶</span> ${coach.loadVideo}</button>
+          <template><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=0&amp;start=${start}"
+            title="${title}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+        </div>
+        ${sourceLink(`https://www.youtube.com/watch?v=${id}`, coach.watchVideo)}
+      </article>`).join('')}</div>
+    </section>
+    <div class="reading-grid coach-learning">
+      <article class="card coach-book">
+        <figure><img src="photos/mitamura-book-cover.jpg" width="602" height="853" loading="lazy" decoding="async" alt="Cover of Muneaki Mitamura’s beginner’s table tennis book">
+          <figcaption>${coach.bookCredit}</figcaption>
+        </figure>
+        <div><span class="badge">${book[0]}</span><h3>${book[1]}</h3>
+          <p lang="ja" class="coach-book-title">${coach.bookTitle}</p><p>${book[2]}</p>${sourceLink(sources.book, coach.bookLink)}</div>
+      </article>
+      <article class="card"><span class="badge">${media[0]}</span><h3>${media[1]}</h3><p>${media[2]}</p>
+        <ul class="coach-resources">${coach.resourceLinks.map(([label, url]) => `<li>${sourceLink(url, label)}</li>`).join('')}</ul>
+      </article>
+    </div>`;
+}
+
+function featuredCoach(text, otherLanguage, showSources) {
   const coach = text.featuredCoach;
   const [book, media] = coach.reading;
   return `
@@ -353,16 +411,25 @@ function featuredCoach(text, otherLanguage, showSources, team = '') {
         <span class="secondary-name" lang="${otherLanguage}">${coach.secondName}</span>
         <p class="coach-role">${text.coaches[2]}</p>
         ${text.englishCoaching ? `<span class="badge language-badge">${text.englishCoaching}</span>` : ''}
+        ${coach.butterfly ? `<span class="badge coach-butterfly">${coach.butterfly[0]} <span lang="ja">${coach.butterfly[1]}</span></span>` : ''}
         <p>${coach.bio}</p>
+        ${coach.butterfly ? `<p class="coach-profile-link">${sourceLink(sources.profile, coach.butterfly[2])}</p>` : ''}
         ${showSources ? `<div class="source-links">${sourceLink(sources.profile, coach.sources[0])}${sourceLink(sources.masters, coach.sources[1])}${sourceLink(sources.teamResults[3], coach.sources[2])}</div>` : ''}
       </div>
       <dl class="coach-record">${coach.record.map(([label, detail]) => `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
     </div>
-    ${team}
-    <div class="reading-grid">
-      <article class="card"><span class="badge">${book[0]}</span><h3>${book[1]}</h3><p>${book[2]}</p>${showSources ? sourceLink(sources.book, book[3]) : ''}</article>
-      <article class="card"><span class="badge">${media[0]}</span><h3>${media[1]}</h3><p>${media[2]}</p>${showSources ? `<div class="source-links">${sourceLink(sources.lessons, media[3])}${sourceLink(sources.articles, media[4])}</div>` : ''}</article>
-    </div>
+    ${showSources ? `<div class="reading-grid">
+      <article class="card"><span class="badge">${book[0]}</span><h3>${book[1]}</h3><p>${book[2]}</p>${sourceLink(sources.book, book[3])}</article>
+      <article class="card"><span class="badge">${media[0]}</span><h3>${media[1]}</h3><p>${media[2]}</p><div class="source-links">${sourceLink(sources.lessons, media[3])}${sourceLink(sources.articles, media[4])}</div></article>
+    </div>` : `
+      <section class="coach-group" aria-labelledby="mitamura-career-title">
+        <h3 id="mitamura-career-title">${coach.careerTitle}</h3>
+        <div class="career-grid">${coach.career.map(([event, results]) => `<article class="card career-card">
+          <h4>${event}</h4>
+          <dl>${results.map(([result, years]) => `<div><dt>${result}</dt><dd>${years}</dd></div>`).join('')}</dl>
+        </article>`).join('')}</div>
+      </section>
+      ${mitamuraMedia(coach)}`}
     <div class="coach-group">
       <h3>${coach.clinics[0]}</h3>
       <p class="intro">${coach.clinics[1]}</p>
@@ -427,11 +494,26 @@ function editorialPhoto(filename, width, height, [alt, caption]) {
   </figure>`;
 }
 
-function matchNightRoutine({ title, duration, stages }) {
+function matchNightRoutine({ title, timeZone, start, stages }) {
+  const clock = minutes => `${Math.floor(minutes / 60) % 12 || 12}:${String(minutes % 60).padStart(2, '0')}`;
+  let elapsed = start;
+  const slots = stages.map(([minutes, name], index) => {
+    const time = `${clock(elapsed)}–${clock(elapsed + minutes)} PM`;
+    elapsed += minutes;
+    return { name, minutes, time, number: index + 1, featured: minutes === 120 };
+  });
   return `<section class="match-routine" aria-labelledby="match-routine-title">
-    <div class="match-routine-heading"><h3 id="match-routine-title">${title}</h3><p>${duration}</p></div>
-    <ol>${stages.map(([minutes, name]) => `<li${minutes === '120' ? ' class="routine-match" data-score-motion' : ''}>
-      <span><b data-score-value>${minutes}</b> min</span><strong>${name}</strong>
+    <div class="match-routine-heading"><h3 id="match-routine-title">${title}</h3><p>${timeZone}</p></div>
+    <div class="routine-timeline" aria-hidden="true">
+      <div class="routine-ticks">${[start, start + 60, start + 120, elapsed].map(minutes => `<b>${clock(minutes)} PM</b>`).join('')}</div>
+      <div class="routine-track">${slots.map(({ minutes, name, number, featured }) => `<span${featured ? ' class="routine-track-match"' : ''} style="--minutes:${minutes}">
+        <b>${number}</b>${featured ? `<span>${name} · ${minutes} min</span>` : ''}
+      </span>`).join('')}</div>
+    </div>
+    <ol>${slots.map(({ minutes, name, time, number, featured }) => `<li${featured ? ' class="routine-match"' : ''}>
+      <b class="routine-number" aria-hidden="true">${number}</b><div>
+        <span class="routine-time">${time}</span><strong>${name}</strong><span class="routine-duration">${minutes} min</span>
+      </div>
     </li>`).join('')}</ol>
   </section>`;
 }
@@ -578,8 +660,8 @@ function homeSections(text, otherLanguage, english) {
     </div>`;
   const coaches = `
       <section class="section" id="coaches"><div class="wrap">
-        ${featuredCoach(text, otherLanguage, !english, english ? coachTeam : '')}
-        ${english ? '' : coachTeam}
+        ${featuredCoach(text, otherLanguage, !english)}
+        ${coachTeam}
         ${english ? '' : `<div class="players"><h3>${text.players[0]}</h3><p>${text.players[1]}</p></div>`}
       </div></section>`;
   const results = `
@@ -648,6 +730,14 @@ function render(language) {
   });
   document.querySelector('a[href="#director"]').addEventListener('click', () => {
     document.querySelector('#director details').open = true;
+  });
+  document.querySelectorAll('[data-load-coach-video]').forEach(button => {
+    button.addEventListener('click', () => {
+      const player = button.parentElement;
+      const frame = player.querySelector('template').content.firstElementChild.cloneNode(true);
+      player.replaceChildren(frame);
+      frame.focus();
+    });
   });
   if (english && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => {

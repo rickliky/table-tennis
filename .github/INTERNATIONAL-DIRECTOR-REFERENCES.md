@@ -14,7 +14,7 @@ Editorial reference for the English review. This file is in `.github/`, which th
 | Gender | Male 941; female 327; not recorded 62 | Add 31 to each: 73.1%; 26.9% |
 | School or adult category | Elementary 179; junior high 488; high school 236; adult 365; not recorded 62 | Add 15.5 to each: 14.6%; 37.9%; 18.9%; 28.6% |
 
-Rick confirmed the Match Night routine: 15 minutes of serve warm-up, 15 of team warm-up, 10 for the opening coach briefing, 120 of match play, 10 for clean-up and 10 for the closing coach briefing.
+Rick confirmed the Match Night routine. The English timeline uses Japan time: 18:30–18:45 serve warm-up; 18:45–19:00 team warm-up; 19:00–19:10 opening coach briefing; 19:10–21:10 match play; 21:10–21:20 clean-up; 21:20–21:30 closing coach briefing.
 
 ## All Japan and nationwide opens
 
@@ -32,13 +32,46 @@ Being listed as a club entrant from Kanagawa is not evidence of prefectural sele
 
 ## Coaches, alumni candidates and photos
 
-- Mitamura: [Butterfly profile and action photo](https://www.butterfly.co.jp/players/detail/mitamura-muneaki.html), [2025 All Japan Masters results](https://jtta.or.jp/news/33850), [2023 club-championship MVP](https://jtta.or.jp/news/14888), [book publisher](https://www.sportsclick.jp/products/detail/12301), [10 lessons](https://www.butterfly.co.jp/takurepo/tech/beginner/mitamura/), [Table Tennis Report archive](https://www.butterfly.co.jp/takurepo/tags/mitamura_muneaki/).
+- See [Muneaki Mitamura — profiles, results and videos](#muneaki-mitamura--profiles-results-and-videos) below.
 - [JTTA’s second-half 2026 staff list](https://jtta.or.jp/national/staff), dated 1 October, lists **Ryu Hiruta and Yuka Aoki** as coaches under Japan Girls’ Hopes National Team. JTTA lists Aoki’s affiliation there as independent.
 - Rick confirmed that Mitamura and Hiruta both teach in English. The training group includes English-speaking juniors from international schools, Japanese-speaking juniors from local schools, and bilingual players on the men’s and women’s teams who work at global companies. Coach assignments for individual visits still depend on availability.
 - Clinics: [Hachioji notice](https://rallys.online/i2uevent/i2u-6798269f2c02472525/), [Kobe organiser flyer (PDF)](https://tts-takahashi.com/wp-content/uploads/2026/09/%E7%AC%AC6%E5%9B%9E%E4%B8%89%E7%94%B0%E6%9D%91%E5%AE%97%E6%98%8E%E9%81%B8%E6%89%8B%E8%AC%9B%E7%BF%92%E4%BC%9A%E8%A6%81%E9%A0%85-1.pdf), [Iwata association notice (PDF)](https://iwatatta.web.fc2.com/pdf/2026/1128/info.pdf). Notices document event listings, not attendance or international booking availability.
 - Yuka Aoki — **TBC with Little Kings**. [Japan Table Tennis League profile](https://www.jttl.gr.jp/player/ZAQ8GBAAACYARMkj) lists her Little Kings background and first place in doubles at the 2022 Japan Table Tennis League Championships Big Tournament. [2018 Inter-High results](https://www.butterfly.co.jp/takurepo/tournament/detail/011670.html) independently list her doubles runner-up finish with Yokohama Hayato.
 - Koki Machida — **TBC with Little Kings**. [Rallys profile and interview](https://rallys.online/person/player-voice/251204machida/) documents his Little Kings background, former Kokugakuin University head coach role, and serve coaching with Kasumi Ishikawa and Miu Hirano. Neither candidate is advertised as available to coach visitors.
 - [Japanese club site](https://ritokin.gosyuugi.com/) published the 2025 champions and Ebina practice images. Confirm reuse permission before launch; keep photo credits even when source links are removed from the English page.
+
+## Muneaki Mitamura — profiles, results and videos
+
+### Official profile, book and coverage
+
+- [Butterfly’s official player profile](https://www.butterfly.co.jp/players/detail/mitamura-muneaki.html) lists Mitamura under **契約選手＆チーム** (Contracted Players & Teams), features the Hiroshi Shibuya interview, and supplies the career results grouped by event in the English preview. World Championship appearances, the All Japan Club Championships, Masters, Tokyo Open, All Japan men’s singles and junior results, and the Large Ball result are distinct.
+- Result reports from the official profile: [2026 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/029053.html), [2025 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/027479.html) ([JTTA](https://jtta.or.jp/news/33850)), [2024 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/025451.html), [2023 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/023568.html), [2022 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/021850.html), [2021 Masters](https://www.butterfly.co.jp/takurepo/tournament/detail/018336.html), Tokyo Open men’s 40+ in [2026](https://www.butterfly.co.jp/takurepo/tournament/detail/027956.html), [2025](https://www.butterfly.co.jp/takurepo/tournament/detail/026043.html), [2024](https://www.butterfly.co.jp/takurepo/tournament/detail/024012.html) and [2023](https://www.butterfly.co.jp/takurepo/tournament/detail/022235.html), and the [2025 club championship](https://www.butterfly.co.jp/takurepo/tournament/detail/026767.html). JTTA separately records his [2023 club-championship MVP](https://jtta.or.jp/news/14888).
+- [Table Tennis Report’s Mitamura article archive](https://www.butterfly.co.jp/takurepo/tags/mitamura_muneaki/), [TownNews on his 2024 Masters title](https://www.townnews.co.jp/0402/2024/12/25/765966.html), and [Rallys interview at the 2023 All Japan Championships](https://rallys.online/topic/alljapan/20230124_mitamura/).
+- [Baseball Magazine Sha’s book page](https://www.sportsclick.jp/products/detail/12301) and [publisher-supplied cover](https://www.sportsclick.jp/html/upload/save_image/09171526_66e920fb477dd.jpg) for **卓球入門 初心者もぐんぐんレベルアップ** (ISBN 978-4-583-11676-1). Credit the publisher and confirm reuse permission before public launch.
+- Butterfly profile links: [Mitapro YouTube channel](https://www.youtube.com/channel/UCtaE0Y_0pTZdbPb1nxh9FAQ), [Instagram](https://www.instagram.com/mitamura.pro/) and [X](https://x.com/mmrsh0824). These are Mitamura’s profiles, not Little Kings International enquiry channels.
+
+### Featured YouTube videos
+
+| Video | Source |
+| --- | --- |
+| Hiroshi Shibuya interviews Muneaki Mitamura, 23 April 2026 | [Butterfly’s YouTube video](https://www.youtube.com/watch?v=33Ag8KqOhRs) and [interview feature](https://www.butterfly.co.jp/takurepo/tech/detail/028023.html). Also embedded on his official Butterfly profile. |
+| Little Kings A teammates face off, 16 July 2026 | [User-supplied Mitapro match video](https://www.youtube.com/watch?v=ku5d-GGgylg), published on Mitamura’s own channel. |
+| Dignics 64 blocking lesson | [Butterfly coaching video](https://www.youtube.com/watch?v=dzwlfNjprbs); the related six-part written archive covers [the comparison](https://www.butterfly.co.jp/takurepo/interview/detail/013868.html), [pushes](https://www.butterfly.co.jp/takurepo/interview/detail/013869.html), [loop drives](https://www.butterfly.co.jp/takurepo/interview/detail/013870.html), [blocking](https://www.butterfly.co.jp/takurepo/interview/detail/013871.html), [countering](https://www.butterfly.co.jp/takurepo/interview/detail/013883.html) and [choosing equipment](https://www.butterfly.co.jp/takurepo/interview/detail/013873.html). |
+
+Butterfly’s [10-part beginner lesson guide](https://www.butterfly.co.jp/takurepo/tech/detail/013058.html) collects these video links:
+
+1. [Choosing equipment](https://youtu.be/YIdXgYCbUcs)
+2. [Shakehand grip](https://youtu.be/xgWS26_Ny2A)
+3. [Ball control](https://youtu.be/qg5vYm9joFk)
+4. [Ready position](https://youtu.be/7u12-UhAC5c)
+5. [Developing a feel for topspin](https://youtu.be/QXkmIUUeL2c)
+6. [Racket angle for topspin](https://youtu.be/tVVP9E87ri0)
+7. [Forehand topspin multiball](https://youtu.be/nzuGNSvjGJc)
+8. [Backhand topspin multiball](https://youtu.be/265er17IPis)
+9. [Loop drive](https://youtu.be/FxzCMai3KSU)
+10. [Speed drive](https://youtu.be/6a4CcHUaScQ)
+
+The two featured players load only when requested and use YouTube’s privacy-enhanced embed with autoplay off. The watch links work independently of the embeds. Confirm the publication settings for the intended audience before public launch.
 
 ## International visitor programme
 
