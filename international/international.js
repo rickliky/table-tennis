@@ -164,17 +164,29 @@ const content = {
       ['Ryu Hiruta', '蛭田 龍', 'All Japan Cadet doubles champion, with playing experience in Spain and Germany.', true],
       ['Yuka Aoki', '青木 優佳', 'Developed through Little Kings and went on to compete for Chugoku Electric Power and Nippon Paint Group.', false]
     ],
-    results: ['05 / Competition record', 'The All Japan stage', 'National club champions, boys’ and girls’ teams in national competition, and players from Kanagawa competing in singles and doubles around Japan.'],
+    results: ['05 / Competition record', 'The national stage', 'Six straight men’s national club titles, players selected for Kanagawa’s prefectural teams, and junior entries in All Japan singles and doubles.'],
     titleHighlight: ['6', 'Consecutive national club titles', 'All Japan Club Table Tennis Championships · Men’s general division'],
+    adultTitle: 'Adult competition',
+    adultRecords: [
+      ['Kanagawa prefectural team', 'National Sports Festival · 2025', 'Kazuya Sugimoto played two singles matches for Kanagawa’s adult men and earned the team’s only point in a 3–1 loss to Shizuoka.'],
+      ['All Japan · Individual events', 'National singles and doubles', 'Muneaki Mitamura won the 2024 and 2025 Masters men’s 40+ titles. Ryu Hiruta and Kazuya Sugimoto reached round three of the men’s doubles at the 2026 All Japan Championships.']
+    ],
+    juniorTitle: 'Junior competition',
     juniorRecords: [
-      ['All Japan · Club team events', 'Boys and girls at nationals', 'Both junior teams competed in 2023 and 2024. The boys’ team returned in 2025.'],
-      ['All Japan · Individual events', 'Kanagawa representation', 'Little Kings players have competed in All Japan Junior, Cadet and Hopes singles. A Kanagawa entrant from the club won his first-stage group at the 2026 All Japan Hopes Championships.']
+      ['Kanagawa prefectural team · Girls', 'National runners-up · 2026', 'A Little Kings player was selected for Kanagawa Girls’ Select at the National Hopes Select. The team reached the final and lost 3–2 to Tokyo.'],
+      ['Kanagawa prefectural team · Boys', 'National quarter-finalists · 2024', 'A Little Kings player was selected for Kanagawa Boys’ Select, which reached the quarter-finals of the first-place bracket at the National Hopes Select.'],
+      ['All Japan · Club team events', 'Boys and girls at nationals', 'The boys’ and girls’ Little Kings teams competed at the All Japan Club Championships in 2023 and 2024. The boys returned in 2025 and qualified again through Kanagawa in 2026.'],
+      ['All Japan · Individual events', 'Junior singles and doubles', 'Little Kings juniors have played in All Japan Junior, Cadet and Hopes events. At the 2026 All Japan Hopes Championships, a Little Kings boys’ singles qualifier from Kanagawa won his group and advanced to the knockout stage.']
     ],
     openTitle: 'Across Japan’s major opens',
     opens: [
-      ['Tokyo Open', 'Men’s 40+ champion · 2026', 'Mitamura took the title. Little Kings also had a player in the boys’ Cadet field.'],
-      ['Nagoya Open', 'Goto Cup · Junior singles', 'Little Kings entries in boys’ Cadet and Hopes and girls’ Hopes in January 2026.'],
-      ['Osaka Open', 'Men’s singles · 2017', 'A Little Kings player competed in the Osaka International Invitational Championships.']
+      ['Adult opens', [
+        ['Tokyo Open', 'Men’s 40+ champion · 2026', 'Muneaki Mitamura won his fourth straight men’s 40+ title. Shogo Nakamura reached the men’s 30+ semifinals.']
+      ]],
+      ['Junior opens', [
+        ['Tokyo Open', 'Boys’ Cadet singles · 2026', 'A Little Kings player entered the boys’ Cadet field.'],
+        ['Nagoya Open', 'Goto Cup · January 2026', 'Little Kings had entries in boys’ Cadet and Hopes singles and girls’ Hopes singles.']
+      ]]
     ],
     alumni: {
       title: 'From Little Kings to the next level',
@@ -565,30 +577,41 @@ function matchNightStats(stats) {
 
 function competitionHighlights(text) {
   const [total, achievement, division] = text.titleHighlight;
+  const nationalCards = records => `<div class="reading-grid competition-records">${records.map(([event, title, detail]) =>
+    `<article><span class="eyebrow">${event}</span><h4>${title}</h4><p>${detail}</p></article>`).join('')}</div>`;
   return `
-    <div class="title-streak" data-score-motion><b data-score-value>${total}</b><div><h3>${achievement}</h3><p>${division}</p></div></div>
-    <section class="championship-history" id="club-titles" aria-labelledby="club-titles-heading">
-      <h3 id="club-titles-heading">${text.resultDetails}</h3>
-      <div class="schedule-grid">
-        ${text.teamResults.map(([year, edition, placements, detail, spotlight]) => `<article class="card title-card${spotlight ? ' title-card-podium' : ''}">
-          <div class="title-card-heading"><h4>${year}</h4><span>${edition}</span></div>
-          ${spotlight ? `<p class="podium-callout">${spotlight}</p>` : ''}
-          <ul class="title-placements">${placements.map(([place, team, result]) => `<li>
-            <b class="title-place${place === '1st' ? ' title-place-gold' : ''}">${place}</b>
-            <div><strong>${team}</strong><span>${result}</span></div>
-          </li>`).join('')}</ul>
-          <p>${detail}</p>
-        </article>`).join('')}
-      </div>
-      <p class="note edition-note">${text.editionNote}</p>
+    <section class="competition-division" aria-labelledby="adult-competition-heading">
+      <h3 id="adult-competition-heading">${text.adultTitle}</h3>
+      <div class="title-streak" data-score-motion><b data-score-value>${total}</b><div><strong>${achievement}</strong><p>${division}</p></div></div>
+      <section class="championship-history" id="club-titles" aria-labelledby="club-titles-heading">
+        <h4 id="club-titles-heading">${text.resultDetails}</h4>
+        <div class="schedule-grid">
+          ${text.teamResults.map(([year, edition, placements, detail, spotlight]) => `<article class="card title-card${spotlight ? ' title-card-podium' : ''}">
+            <div class="title-card-heading"><h5>${year}</h5><span>${edition}</span></div>
+            ${spotlight ? `<p class="podium-callout">${spotlight}</p>` : ''}
+            <ul class="title-placements">${placements.map(([place, team, result]) => `<li>
+              <b class="title-place${place === '1st' ? ' title-place-gold' : ''}">${place}</b>
+              <div><strong>${team}</strong><span>${result}</span></div>
+            </li>`).join('')}</ul>
+            <p>${detail}</p>
+          </article>`).join('')}
+        </div>
+        <p class="note edition-note">${text.editionNote}</p>
+      </section>
+      ${nationalCards(text.adultRecords)}
     </section>
-    <div class="results-juniors">${text.juniorRecords.map(([event, title, detail]) =>
-      `<article><span class="eyebrow">${event}</span><h3>${title}</h3><p>${detail}</p></article>`).join('')}</div>
-    <div class="opens-showcase">
-      <h3>${text.openTitle}</h3>
-      <div class="schedule-grid">${text.opens.map(([event, highlight, detail]) =>
-        `<article class="card open-event"><h4>${event}</h4><b>${highlight}</b><p>${detail}</p></article>`).join('')}</div>
-    </div>
+    <section class="competition-division" aria-labelledby="junior-competition-heading">
+      <h3 id="junior-competition-heading">${text.juniorTitle}</h3>
+      ${nationalCards(text.juniorRecords)}
+    </section>
+    <section class="opens-showcase" aria-labelledby="opens-heading">
+      <h3 id="opens-heading">${text.openTitle}</h3>
+      <div class="reading-grid">${text.opens.map(([group, events]) => `<div class="open-group">
+        <h4>${group}</h4>
+        ${events.map(([event, highlight, detail]) =>
+          `<article class="card open-event"><h5>${event}</h5><b>${highlight}</b><p>${detail}</p></article>`).join('')}
+      </div>`).join('')}</div>
+    </section>
     <div class="alumni-showcase">
       <h3>${text.alumni.title}</h3><p>${text.alumni.note}</p>
       <div class="reading-grid">${text.alumni.people.map(([name, highlight, detail]) =>
