@@ -210,6 +210,39 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .language-welcome h3 { font-size: clamp(1.45rem, 3vw, 2.7rem); max-width: 30ch; }
 .language-welcome p:last-child { margin-bottom: 0; max-width: 76ch; color: #e1e8dd; }
 .language-badge { color: #184437; background: #e0eee7; border-color: #8cb3a0; }
+.coach-butterfly { background: #332331; border-color: #332331; color: #fff4de; }
+.coach-butterfly span { margin-left: .25em; color: #f6d582; }
+.coach-feature .coach-profile-link { margin-bottom: 0; }
+.coach-profile-link a { display: inline-block; padding: 7px 10px; border-radius: 4px; background: #f6e8be; color: #49340d; }
+.career-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.career-card { padding: 13px; border-top: 3px solid #ad8528; }
+.career-card h4, .coach-video h4 { margin: 0 0 8px; font-size: 1.03rem; line-height: 1.2; }
+.career-card dl { display: grid; gap: 7px; margin: 0; }
+.career-card dt { color: #604914; font-size: .81rem; font-weight: 800; }
+.career-card dd { margin: 0; color: var(--muted); font-size: .84rem; }
+.coach-video .badge { margin-bottom: 8px; }
+.video-player {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 6px;
+  border-radius: 5px;
+  background: #223229 repeating-linear-gradient(112deg, transparent 0 37px, #edc45612 37px 38px, transparent 38px 70px);
+}
+.video-player .button { margin: 8px; }
+.video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; }
+.coach-learning { margin-top: 15px; }
+.coach-book { display: grid; grid-template-columns: minmax(78px, .42fr) minmax(0, 1fr); align-items: start; gap: clamp(10px, 2vw, 22px); }
+.coach-book figure { margin: 0; }
+.coach-book img { height: auto; width: 100%; max-width: 170px; border-radius: 3px; }
+.coach-book figcaption { margin-top: 4px; color: var(--muted); font-size: .7rem; }
+.coach-book .coach-book-title { font-weight: 750; }
+.coach-resources { display: grid; margin: 0; padding: 0; list-style: none; }
+.coach-resources li { border-top: 1px solid var(--line); }
+.coach-resources a { display: inline-block; }
 .coach-group-featured { margin: 22px 0 24px; }
 .coach-national { border-top: 4px solid #ae862c; padding-top: 17px; }
 .coach-national .national-credential {
@@ -229,13 +262,36 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .match-routine-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 12px; }
 .match-routine-heading h3 { font-size: clamp(1.45rem, 3vw, 2.4rem); margin: 0; }
 .match-routine-heading p { margin: 0; font-size: .84rem; color: var(--muted); }
-.match-routine ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
-.match-routine li { padding: clamp(10px, 2vw, 22px); border: 1px solid #d5cfbb; border-radius: 5px; background: var(--white); }
-.match-routine li span { display: block; font-size: .81rem; font-weight: 740; color: #6b5217; }
-.match-routine li b { display: inline-block; font-size: clamp(1.6rem, 3.6vw, 2.8rem); line-height: 1; }
-.match-routine li strong { display: block; margin-top: 5px; font-size: .88rem; line-height: 1.25; }
+.routine-timeline { padding: clamp(9px, 2vw, 19px); border-radius: 6px; background: #253229; color: var(--white); }
+.routine-ticks { display: grid; grid-template-columns: repeat(6, 1fr); margin-bottom: 7px; font-size: clamp(.68rem, 1.5vw, .83rem); }
+.routine-ticks b { white-space: nowrap; }
+.routine-ticks b:nth-child(2) { grid-column: 2 / 4; text-align: center; }
+.routine-ticks b:nth-child(3) { grid-column: 4 / 6; text-align: center; }
+.routine-ticks b:last-child { grid-column: 6; text-align: right; }
+.routine-track { display: flex; min-height: clamp(36px, 6vw, 68px); border: 1px solid #b9b095; border-radius: 4px; overflow: hidden; }
+.routine-track > span {
+  flex: var(--minutes) 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(3px, 1vw, 10px);
+  background: #e4d9bb;
+  color: #332911;
+  border-inline-end: 1px solid #81754f;
+  font-size: clamp(.68rem, 1.5vw, 1.06rem);
+}
+.routine-track > span:last-child { border-inline-end: 0; }
+.routine-track .routine-track-match { background: var(--gold) repeating-linear-gradient(112deg, transparent 0 37px, #8b592a20 37px 38px, transparent 38px 76px); font-weight: 850; }
+.match-routine ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 8px 0 0; list-style: none; }
+.match-routine li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 8px; padding: clamp(8px, 1.4vw, 17px); border: 1px solid #d5cfbb; border-radius: 5px; background: var(--white); }
+.routine-number { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 3px; background: #e4d9bb; color: #332911; font-size: .71rem; }
+.match-routine strong { display: block; margin-block: 4px; font-size: .88rem; line-height: 1.25; }
+.routine-time, .routine-duration { display: block; font-size: .75rem; color: #634d16; }
+.routine-time { font-weight: 800; }
 .match-routine .routine-match { background: #303a25; color: var(--white); border-color: #303a25; }
-.match-routine .routine-match span { color: var(--gold); }
+.routine-match .routine-number { background: var(--gold); }
+.routine-match .routine-time, .routine-match .routine-duration { color: var(--gold); }
 
 .match-stats {
   margin-top: clamp(24px, 4vw, 52px);
@@ -329,6 +385,9 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
   to { opacity: 1; transform: none; }
 }
 
+@media (max-width: 1020px) {
+  .career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 670px) {
   .editorial-hero .hero-grid, .english-preview .program-grid { grid-template-columns: 1fr; }
   .editorial-hero .hero-copy { padding-block: 23px; }
@@ -346,5 +405,6 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
   .match-stats-figures > div:first-child dd { font-size: clamp(3.4rem, 13vw, 6rem); }
   .match-stats-nights dd { flex-direction: column; }
   .match-routine ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .career-grid { grid-template-columns: 1fr; }
   .participation-grid, .results-juniors, .clinic-list-compact li { grid-template-columns: 1fr; }
 }
