@@ -168,7 +168,7 @@ const content = {
     titleHighlight: ['6', 'Consecutive national club titles', 'All Japan Club Table Tennis Championships · Men’s general division'],
     adultTitle: 'Adult competition',
     adultRecords: [
-      ['Kanagawa prefectural team', 'National Sports Festival · 2025 & 2026', 'Kazuya Sugimoto won Kanagawa’s only singles match against Shizuoka in 2025. Listed as a reserve in 2026, he played in all three group ties.'],
+      ['Kanagawa prefectural team', 'National Sports Festival · 2025 & 2026', 'Kazuya Sugimoto earned Kanagawa’s only point in a 3–1 loss to Shizuoka in 2025. Listed as a reserve in 2026, he played in all three group ties.'],
       ['All Japan · Individual events', 'National singles and doubles', 'Muneaki Mitamura won the 2024 and 2025 Masters men’s 40+ titles. Ryu Hiruta and Kazuya Sugimoto reached round three of the men’s doubles at the 2026 All Japan Championships.']
     ],
     juniorTitle: 'Junior competition',
