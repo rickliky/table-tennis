@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="690" viewBox="0 0 840 690" fill="none">
+  <defs>
+    <linearGradient id="court" x1="310" y1="48" x2="606" y2="678" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#383a23"/>
+      <stop offset="1" stop-color="#181c14"/>
+    </linearGradient>
+    <linearGradient id="table" x1="480" y1="181" x2="480" y2="545" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5d6744"/>
+      <stop offset="1" stop-color="#333d2b"/>
+    </linearGradient>
+    <linearGradient id="ball" x1="620" y1="127" x2="657" y2="175" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff3ba"/>
+      <stop offset="1" stop-color="#e5b941"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 36V0h36" stroke="#ecdf9e" stroke-opacity=".09"/>
+    </pattern>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6V0h6" stroke="#c4bd8d" stroke-opacity=".5"/>
+    </pattern>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(242 0 0 260 637 166)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7ce56" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#f7ce56" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#court)" d="M0 0h840v690H0z"/>
+  <path fill="url(#grid)" d="M0 0h840v690H0z"/>
+  <path fill="url(#glow)" d="M0 0h840v690H0z"/>
+  <path d="M-80 556 815 69M-91 638 885 100M165 717 918 307" stroke="#b9aa65" stroke-opacity=".28"/>
+  <circle cx="580" cy="319" r="225" stroke="#dcb955" stroke-opacity=".24"/>
+  <circle cx="580" cy="319" r="187" stroke="#dcb955" stroke-opacity=".24" stroke-dasharray="3 8"/>
+  <path d="m180 627 520 27 94-124-455-33-159 130Z" fill="#10140d" fill-opacity=".8"/>
+  <path d="m260 466-23 158m408-214 30 153M347 353l-16 195m274-194 13 128" stroke="#171a12" stroke-width="18" stroke-linecap="round"/>
+  <path d="m217 604 61-90m363 26 39 75" stroke="#6e6742" stroke-width="6"/>
+  <path d="m178 547 416 48 230-256-3 23-223 254-422-48 2-21Z" fill="#151a12" stroke="#b19b58" stroke-width="3"/>
+  <path d="m178 547 416 48 230-256-370-37-276 245Z" fill="url(#table)" stroke="#dbca87" stroke-width="4"/>
+  <path d="m192 541 397 45 218-242-350-35-265 232Z" stroke="#ece3b1" stroke-width="3"/>
+  <path d="m391 570 241-250" stroke="#ece3b1" stroke-width="2"/>
+  <path d="m292 441 397 43-1-37-396-43v37Z" fill="#20251a" fill-opacity=".8"/>
+  <path d="m292 441 397 43-1-37-396-43v37Z" fill="url(#mesh)" stroke="#b7ac79" stroke-width="2"/>
+  <path d="m289 455 1-55m400 41v54M290 402l400 44" stroke="#f1e8b9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M275 379c91-98 220-181 337-221" stroke="#e8c663" stroke-opacity=".95" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round"/>
+  <path d="M317 311c102-94 180-130 285-150" stroke="#e8c663" stroke-opacity=".42" stroke-width="1.5"/>
+  <circle cx="642" cy="153" r="29" fill="url(#ball)"/>
+  <path d="M625 142c6-9 14-13 21-13" stroke="#fff8d5" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="642" cy="153" r="45" stroke="#f0c75a" stroke-opacity=".32"/>
+  <path d="M642 88v-18m65 83h18m-16-43 13-8m-8 86 12 7" stroke="#dcbc62" stroke-opacity=".67"/>
+  <path d="M41 95V42h53m651 0h53v53M41 595v53h53m651 0h53v-53" stroke="#cdb976" stroke-opacity=".52"/>
+</svg>
