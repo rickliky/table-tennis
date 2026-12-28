@@ -44,6 +44,24 @@ const content = {
       ['Doubles and team matches when needed', 'Coaches may add either format to prepare for an upcoming tournament or meet a specific training objective.']
     ],
     practicePhoto: ['Players practising across multiple tables in the Ebina Junior High School gym', 'Little Kings practice in Ebina', 'https://ritokin.gosyuugi.com/'],
+    matchNightStats: {
+      eyebrow: 'Thursday & Sunday · Club training records',
+      title: 'Match night, by the numbers',
+      period: '17 May–8 November 2026',
+      figures: [
+        ['2,236', 'Singles matches recorded'],
+        ['48', 'Recorded match nights'],
+        ['1 in 5', 'Completed matches went to a fifth game']
+      ],
+      comparison: 'A typical recorded match night',
+      nights: [
+        ['Thursday', '53', '28'],
+        ['Sunday', '44', '21']
+      ],
+      matches: 'singles matches',
+      players: 'players in recorded matches',
+      note: 'Club training records. Of 2,069 completed matches, 421 ended 3–2. Typical figures are medians per recorded night; player counts cover singles participants only.'
+    },
     offers: ['03 / International visits', 'Choose how to visit', 'Join a Thursday or Sunday session by arrangement. Tell us where you compete so our coaches can plan suitable matches.'],
     programs: [
       ['Joint training for individuals', 'Join a Thursday or Sunday match day by arrangement. Tell us where you compete and what you’d like to work on.', 'Enquire as a player', 'Thursday or Sunday'],
@@ -369,6 +387,27 @@ function editorialPhoto(filename, width, height, [alt, caption, url]) {
   </figure>`;
 }
 
+function matchNightStats(stats) {
+  return `
+    <section class="match-stats" aria-labelledby="match-stats-title">
+      <div class="match-stats-heading">
+        <div><p class="eyebrow">${stats.eyebrow}</p><h3 id="match-stats-title">${stats.title}</h3></div>
+        <p class="match-stats-period">${stats.period}</p>
+      </div>
+      <dl class="match-stats-figures">
+        ${stats.figures.map(([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+      </dl>
+      <h4 class="match-stats-comparison">${stats.comparison}</h4>
+      <dl class="match-stats-nights">
+        ${stats.nights.map(([day, matches, players]) => `<div>
+          <dt>${day}</dt>
+          <dd><span><b>${matches}</b> ${stats.matches}</span><span><b>${players}</b> ${stats.players}</span></dd>
+        </div>`).join('')}
+      </dl>
+      <p class="match-stats-note">${stats.note}</p>
+    </section>`;
+}
+
 function homeSections(text, otherLanguage, english) {
   const eligibility = `<dl class="eligibility">${text.eligibility.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
   const schedule = `
@@ -380,9 +419,12 @@ function homeSections(text, otherLanguage, english) {
       </div></section>`;
   const steps = `<ol class="steps">${text.steps.map(([name, detail], index) => `<li><span class="number" aria-hidden="true">0${index + 1}</span><div><b>${name}</b><p>${detail}</p></div></li>`).join('')}</ol>`;
   const matchDays = english ? `
-      <section class="section method" id="match-days"><div class="wrap split">
-        <div>${intro(text.method)}${steps}</div>
-        ${editorialPhoto('ebina-practice.webp', 1080, 810, text.practicePhoto)}
+      <section class="section method" id="match-days"><div class="wrap">
+        <div class="split">
+          <div>${intro(text.method)}${steps}</div>
+          ${editorialPhoto('ebina-practice.webp', 1080, 810, text.practicePhoto)}
+        </div>
+        ${matchNightStats(text.matchNightStats)}
       </div></section>` : `
       <section class="section method" id="match-days"><div class="wrap split">${intro(text.method)}${steps}</div></section>`;
   const training = `

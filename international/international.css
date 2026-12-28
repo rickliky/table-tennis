@@ -193,6 +193,34 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .championship-history summary { color: var(--gold); font-weight: 750; width: fit-content; padding-block: 10px; }
 .championship-history .schedule-grid { margin-top: 14px; }
 
+.match-stats {
+  margin-top: clamp(26px, 5vw, 65px);
+  padding: clamp(19px, 4vw, 50px);
+  border-radius: 8px;
+  border-top: 4px solid var(--gold);
+  background: #19221e;
+  color: var(--white);
+}
+.match-stats-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: end; gap: 8px 24px; }
+.match-stats-heading .eyebrow { color: var(--gold); margin-bottom: 9px; }
+.match-stats-heading h3 { font-size: clamp(1.65rem, 4.5vw, 3.6rem); margin: 0; letter-spacing: -.055em; }
+.match-stats-period { margin: 0; padding: 5px 0; color: #d9dbd1; font-size: .83rem; }
+.match-stats-figures { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 1px; margin: 23px 0 22px; background: #56604e; border: 1px solid #56604e; border-radius: 6px; overflow: hidden; }
+.match-stats-figures > div { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(14px, 2.8vw, 32px); background: #212d25; }
+.match-stats-figures > div:first-child {
+  background: #303a25 repeating-linear-gradient(112deg, transparent 0 30px, #edd28d12 30px 31px, transparent 31px 59px);
+}
+.match-stats-figures dt { color: #e0e3d6; font-size: clamp(.81rem, 1.35vw, 1rem); font-weight: 690; }
+.match-stats-figures dd { order: -1; margin: 0 0 8px; color: var(--gold); font-size: clamp(2.1rem, 4.6vw, 4.25rem); font-weight: 880; line-height: .96; letter-spacing: -.06em; }
+.match-stats-figures > div:first-child dd { font-size: clamp(3.25rem, 8vw, 7rem); }
+.match-stats-comparison { margin: 0 0 8px; font-size: .95rem; }
+.match-stats-nights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.match-stats-nights > div { padding: 10px 14px; border-left: 3px solid #b99138; background: #222c25; }
+.match-stats-nights dt { color: #f5e1a8; font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.match-stats-nights dd { display: flex; flex-wrap: wrap; column-gap: 16px; margin: 4px 0 0; font-size: .84rem; color: #e0e3d6; }
+.match-stats-nights b { font-size: 1.05rem; color: var(--white); }
+.match-stats-note { margin: 13px 0 0; max-width: 74ch; font-size: .78rem; color: #c5cbbe; }
+
 @media (max-width: 670px) {
   .editorial-hero .hero-grid, .english-preview .program-grid { grid-template-columns: 1fr; }
   .editorial-hero .hero-copy { padding-block: 23px; }
@@ -204,4 +232,8 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
   .hero-proof { gap: 10px 12px; margin-top: 16px; padding-top: 11px; }
   .editorial-hero .hero-visual { min-height: clamp(230px, 72vw, 410px); }
   .editorial-hero .hero-visual img { object-position: 50% 39%; }
+  .match-stats-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
+  .match-stats-figures > div:first-child { grid-column: 1 / -1; }
+  .match-stats-figures > div:first-child dd { font-size: clamp(3.4rem, 13vw, 6rem); }
+  .match-stats-nights dd { flex-direction: column; }
 }
