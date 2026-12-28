@@ -7,6 +7,10 @@
 - When work is complete, commit the intended files and run `git push` so the other PC can pick up the changes.
 - Do not overwrite, revert, or discard work that originated on the other PC without approval.
 
+## Google Drive Attachment Scope
+
+Rick’s automatic attachment-archiving routine applies only in **bau / Google Drive (Document Uploader)**. In table-tennis chats, a file upload does not trigger Drive access or archiving. Use Drive only when Rick explicitly requests a Drive task here.
+
 ## Agent Self-Rule
 
 At the end of every conversation (or at natural stopping points), the agent MUST:
@@ -214,7 +218,8 @@ Values are also bilingual: `'女性 / Female'` → `['Female','女性']`, etc.
 - Rick asked to lead with the club's current programme: Sunday–Thursday plus Saturday, 18:30–21:30 JST, at 海老名中学校 (Ebina) and 睦合東中学校 (Atsugi). The days are not mapped to schools; confirm venue and access with the club. Thursday/Sunday internal training matches are assigned by the coach across junior and adult levels; doubles and team matches may be added for tournament preparation or a training objective.
 - Start international visits with prearranged joint training for individuals or teams on Thursdays and Sundays. List one-to-one clinics as a follow-on, subject to coach availability. Remove camps and other visitor options for now, including from the enquiry form; omit fictional match figures so the preview leads with confirmed activity. The previous bilingual preview was verified in UAT at `24e16f7`; the programme update is UAT first.
 - The bilingual preview now highlights club representative/head coach Muneaki Mitamura (三田村宗明) and the club’s men’s general division record at the All Japan Club Table Tennis Championships. Butterfly and JTTA support his national results; the publisher verifies his 2024 beginner’s book and coaching role. List the Hachioji, Kobe and Iwata clinic notices as examples distinct from international availability. Butterfly documents the six-title club streak across the A and B teams, and JTTA confirms the 2024 B, 2025 A and 2026 B wins. Keep Masters, club championships and general All Japan individual events distinct, and cite confirmation on the page.
-- Inspected Rick’s original Kobe clinic PDF and verified it matches the organizer’s published PDF byte for byte. The preview links to the organizer; the original was not added to the repo. Family Drive archive is pending reconnection of the `ourlifamilyacct@gmail.com` account.
+- Inspected Rick’s original Kobe clinic PDF and verified it matches the organizer’s published PDF byte for byte. The preview links to the organizer; the original was not added to the repo. The bilingual preview update is live on UAT at `fae7fc0` (Actions `52233156068`), with Chromium and WebKit checks of the published profile, results, clinics and enquiry flow.
+- The follow-up adds the full six-edition sequence: 2019 men’s general Division 1 and 2022–2026 men’s general. JTTA documents the 2020 and 2021 cancellations and Mitamura’s 2023 men’s MVP; the earlier and later editions now each have a source link. No Drive access is needed for the website work.
 - Treat the public site and member portal as separate. For public Match-Day Insights, publish approved club-level summaries with date ranges, sample sizes, and definitions. Do not expose member endpoints, private notebooks, youth practice times/locations outside approved public details, raw match records, persistent player aliases, or small groups that could identify players. Seek club consent and parent/guardian consent as applicable for identifiable junior profiles, images, and stories.
 - Before public launch, confirm accompaniment age rules, English coaching/support, private lesson details, publicly shareable times and venues, prices, events, authorized media and achievements, contact details, and who handles enquiries. Policies/logistics from a specific existing camp page are not general offers.
 

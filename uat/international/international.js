@@ -49,10 +49,11 @@ const content = {
       bio: 'A former Japan international and a Butterfly advisory staff member, Mitamura leads coaching at Little Kings. He teaches through his book, published lessons and clinics across Japan.',
       record: [
         ['1999 & 2001', 'Represented Japan at the World Table Tennis Championships'],
+        ['2023 men’s MVP', 'Helped Little Kings win the All Japan Club Championships, taking a singles match in the final'],
         ['7 national titles', 'All Japan Masters: men’s 30+ (2011–2013) and 40+ (2021, 2022, 2024, 2025)'],
         ['1998 championship', 'Won the All Japan junior boys’ title in the 1998 season']
       ],
-      sources: ['Butterfly player profile', '2025 Masters results (JTTA)'],
+      sources: ['Butterfly player profile', '2025 Masters results (JTTA)', '2023 MVP report (JTTA)'],
       reading: [
         ['Book · 2024', 'Introduction to Table Tennis', 'A beginner’s guide (卓球入門 初心者もぐんぐんレベルアップ) covering the basics, footwork, serve and receive, and practice drills. Published by Baseball Magazine Sha.', 'Publisher’s book page'],
         ['Articles & lessons', 'Teaching in Table Tennis Report', 'Read his 10-lesson series for beginners and browse Butterfly’s collection of his articles, interviews and tournament coverage.', '10 lessons for beginners', 'All Mitamura articles']
@@ -71,12 +72,17 @@ const content = {
       ['Yuka Aoki', '青木 優佳', 'Japan Girls’ Hopes national team coach. Developed through Little Kings and went on to compete for Chugoku Electric Power and Nippon Paint Group.']
     ],
     players: ['Our players', 'Juniors and adults across playing levels train together on match days. Player profiles and photos are planned once approved for public use.'],
-    results: ['05 / National club results', 'Six consecutive national club titles', 'Little Kings’ A and B teams combined to win the men’s general division at six consecutive editions of the All Japan Club Table Tennis Championships.'],
+    results: ['05 / National club results', 'Six consecutive national club titles', 'Little Kings won the top men’s general division at six consecutive editions of the All Japan Club Table Tennis Championships, from 2019 through 2026.'],
     teamResults: [
       ['2026 · 45th edition', 'Little Kings (B) · Champions', 'Beat T.O.M & 卓球三昧 3–2 in the final in Koriyama.', 'Official 2026 results (JTTA)'],
       ['2025 · 44th edition', 'Little Kings (A) · Champions', 'Little Kings (B) also finished joint third.', 'Official 2025 results (JTTA)'],
-      ['2024 · 43rd edition', 'Little Kings (B) · Champions', 'Little Kings (A) finished runners-up in an all-Little Kings final.', 'Official 2024 results (JTTA)']
+      ['2024 · 43rd edition', 'Little Kings (B) · Champions', 'Little Kings (A) finished runners-up in an all-Little Kings final.', 'Official 2024 results (JTTA)'],
+      ['2023 · 42nd edition', 'Little Kings · Champions', 'Beat Infinity 3–1 in the final. Muneaki Mitamura was named men’s MVP.', 'Official 2023 results (JTTA)'],
+      ['2022 · 41st edition', 'Little Kings · Champions', 'Beat TEAM ZERO 3–2 in the final.', 'Official 2022 results (JTTA)'],
+      ['2019 · 38th edition', 'Little Kings (A) · Champions', 'Beat Kobe TC 3–0 in the men’s general Division 1 final.', '2019 results (Table Tennis Report)']
     ],
+    editionNote: 'The 2020 and 2021 editions were cancelled, so the streak covers six editions played.',
+    editionSource: 'JTTA tournament guide',
     streakSource: 'Table Tennis Report: the six-title streak',
     matchInsights: ['Inside our match days', 'The club also records internal training matches. Approved club-level summaries can show match volume and close-match rates without identifying individual players.'],
     contact: ['06 / Get in touch', 'Plan a visit.', 'For joint training, tell us which Thursday or Sunday you’re interested in, your competitive level, and what you’d like to work on. Team organizers can include squad size and levels.'],
@@ -155,10 +161,11 @@ const content = {
       bio: '元日本代表。バタフライのアドバイザリースタッフとしても活動し、リトルキングスで指導を統括しています。著書や技術連載、各地の講習会を通じても卓球を教えています。',
       record: [
         ['1999年・2001年', '世界卓球選手権に日本代表として出場'],
+        ['2023年 全日本クラブ選手権 男子最優秀選手', '決勝のシングルスで勝利し、リトルキングスの優勝に貢献'],
         ['全日本マスターズ 計7回優勝', '男子サーティ（2011〜2013年）、男子フォーティ（2021年、2022年、2024年、2025年）'],
         ['1998年度 全日本優勝', '全日本卓球選手権大会 ジュニア男子優勝']
       ],
-      sources: ['バタフライ選手プロフィール', '2025年全日本マスターズ結果（日本卓球協会）'],
+      sources: ['バタフライ選手プロフィール', '2025年全日本マスターズ結果（日本卓球協会）', '2023年最優秀選手（日本卓球協会）'],
       reading: [
         ['著書・2024年', '卓球入門 初心者もぐんぐんレベルアップ', '中学デビューシリーズ。基本技術、フットワーク、サーブ・レシーブ、練習法を初心者向けに解説。ベースボール・マガジン社刊。', '出版社の書籍紹介'],
         ['技術連載・記事', '卓球レポートでの指導', 'ビギナー向けの「三田村宗明の強くなる10のレッスン」のほか、バタフライの卓球レポートで対談や大会記事も読めます。', '強くなる10のレッスン', '三田村宗明の記事一覧']
@@ -177,12 +184,17 @@ const content = {
       ['青木 優佳', 'Yuka Aoki', '女子ホープス日本代表コーチ。リトルキングス出身で、中国電力、日本ペイントグループでプレー。']
     ],
     players: ['選手紹介', '練習試合では、さまざまなレベルのジュニアと一般の選手が一緒に練習します。選手プロフィールや写真は掲載許可を得たものから紹介する予定です。'],
-    results: ['05 / 全国大会の実績', '全日本クラブ選手権 男子一般6連覇', '全日本クラブ卓球選手権大会の男子一般の部で、リトルキングスはA・Bチーム合わせて6大会連続優勝を果たしました。'],
+    results: ['05 / 全国大会の実績', '全日本クラブ選手権 男子一般6連覇', 'リトルキングスは2019年から2026年にかけて、全日本クラブ卓球選手権大会の男子一般で6大会連続優勝を果たしました。'],
     teamResults: [
       ['2026年・第45回', 'リトルキングス（B）優勝', '郡山での決勝でT.O.M＆卓球三昧に3–2で勝利。', '2026年公式結果（日本卓球協会）'],
       ['2025年・第44回', 'リトルキングス（A）優勝', 'リトルキングス（B）も3位に入賞。', '2025年公式結果（日本卓球協会）'],
-      ['2024年・第43回', 'リトルキングス（B）優勝', 'A・B同士の決勝となり、リトルキングス（A）は準優勝。', '2024年公式結果（日本卓球協会）']
+      ['2024年・第43回', 'リトルキングス（B）優勝', 'A・B同士の決勝となり、リトルキングス（A）は準優勝。', '2024年公式結果（日本卓球協会）'],
+      ['2023年・第42回', 'リトルキングス優勝', '決勝でInfinityに3–1で勝利。三田村宗明が男子最優秀選手に選出。', '2023年公式結果（日本卓球協会）'],
+      ['2022年・第41回', 'リトルキングス優勝', '決勝でTEAM ZEROに3–2で勝利。', '2022年公式結果（日本卓球協会）'],
+      ['2019年・第38回', 'リトルキングス（A）優勝', '男子一般の部1部の決勝で神戸TCに3–0で勝利。', '2019年結果（卓球レポート）']
     ],
+    editionNote: '2020年と2021年は大会が中止されたため、開催された6大会での連続優勝です。',
+    editionSource: '日本卓球協会の大会ガイド',
     streakSource: '卓球レポート：男子一般6連覇',
     matchInsights: ['練習試合の記録', 'クラブ内の練習試合も記録しています。公開用の集計は、個人を特定できないクラブ全体の試合数や接戦率などを、確認のうえ掲載する予定です。'],
     contact: ['06 / お問い合わせ', '訪問のご相談はこちら', '合同練習を希望する木曜または日曜の日程、競技レベル、取り組みたい課題をお知らせください。チームの場合は人数とレベルもお知らせください。'],
@@ -226,7 +238,15 @@ const sources = {
     `https://tts-takahashi.com/wp-content/uploads/2026/09/${encodeURIComponent('第6回三田村宗明選手講習会要項-1.pdf')}`,
     'https://iwatatta.web.fc2.com/pdf/2026/1128/info.pdf'
   ],
-  teamResults: ['https://jtta.or.jp/news/39226', 'https://jtta.or.jp/news/32119', 'https://jtta.or.jp/news/26446'],
+  teamResults: [
+    'https://jtta.or.jp/news/39226',
+    'https://jtta.or.jp/news/32119',
+    'https://jtta.or.jp/news/26446',
+    'https://jtta.or.jp/news/14888',
+    'https://jtta.or.jp/news/8932',
+    'https://www.butterfly.co.jp/takurepo/tournament/detail/013349.html'
+  ],
+  editionGuide: 'https://jtta.or.jp/news/8651',
   streak: 'https://www.butterfly.co.jp/takurepo/tournament/detail/029164.html'
 };
 const site = document.querySelector('#site');
@@ -254,7 +274,7 @@ function featuredCoach(text, otherLanguage) {
         <span class="secondary-name" lang="${otherLanguage}">${coach.secondName}</span>
         <p class="coach-role">${text.coaches[2]}</p>
         <p>${coach.bio}</p>
-        <div class="source-links">${sourceLink(sources.profile, coach.sources[0])}${sourceLink(sources.masters, coach.sources[1])}</div>
+        <div class="source-links">${sourceLink(sources.profile, coach.sources[0])}${sourceLink(sources.masters, coach.sources[1])}${sourceLink(sources.teamResults[3], coach.sources[2])}</div>
       </div>
       <dl class="coach-record">${coach.record.map(([label, detail]) => `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
     </div>
@@ -335,6 +355,7 @@ function render(language) {
       <section class="section insights" id="results"><div class="wrap">
         ${intro(text.results)}
         <div class="schedule-grid">${text.teamResults.map(([date, title, detail, label], index) => `<article class="card"><span class="badge">${date}</span><h3>${title}</h3><p>${detail}</p>${sourceLink(sources.teamResults[index], label)}</article>`).join('')}</div>
+        <p class="note edition-note">${text.editionNote} ${sourceLink(sources.editionGuide, text.editionSource)}</p>
         <p class="streak-source">${sourceLink(sources.streak, text.streakSource)}</p>
         <div class="players"><h3>${text.matchInsights[0]}</h3><p>${text.matchInsights[1]}</p></div>
       </div></section>
