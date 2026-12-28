@@ -22,7 +22,7 @@ const content = {
         ['Adult men', 'Six consecutive titles in the men’s general division of the All Japan Club Table Tennis Championships.'],
         ['Junior boys & girls', 'Both teams have competed at the All Japan Club Championships. Individual juniors also compete at All Japan age-group events.']
       ],
-      photo: ['Little Kings A, 2025 All Japan club champions in the men’s general division', '2025 All Japan Club Championships · Little Kings (A)', 'https://ritokin.gosyuugi.com/'],
+      photo: ['Little Kings A, 2025 All Japan club champions in the men’s general division', '2025 All Japan Club Championships · Little Kings (A)'],
       resultsLink: 'See the competition record'
     },
     eligibility: [
@@ -30,27 +30,27 @@ const content = {
       ['Playing level', 'Competing in a local league or tournament'],
       ['Junior visitors', 'A parent or guardian may be needed depending on age']
     ],
-    events: ['06 / Plan your visit', 'When and where we train', 'International joint training is arranged for Thursdays and Sundays. Our regular club practice runs Sunday through Thursday and on Saturdays, 18:30–21:30 Japan time.'],
-    schedule: [
-      ['Weekly practice', 'Sunday–Thursday & Saturday', '18:30–21:30 JST'],
-      ['Ebina venue', 'Ebina Junior High School', 'Ebina, Kanagawa · 海老名中学校'],
-      ['Atsugi venue', 'Mutsuai Higashi Junior High School', 'Atsugi, Kanagawa · 睦合東中学校']
+    events: ['06 / Plan your visit', 'Getting to Ebina', 'Join us by arrangement on Thursday or Sunday at a school gymnasium in Ebina, Kanagawa. Regular practice runs Sunday through Thursday and on Saturday, 18:30–21:30 Japan time.'],
+    travel: [
+      ['From Tokyo Station', 'About 65–75 min by train', 'Travel via Shinjuku and take an Odakyu Rapid Express that stops at Ebina. From Shinjuku itself, allow about 45 minutes.'],
+      ['From Yokohama Station', 'About 26–30 min by train', 'Take a direct Sotetsu Main Line Limited Express bound for Ebina.'],
+      ['From Ebina Station', 'About 10 min on foot', 'We’ll share the gym entrance and meeting instructions once your visit is confirmed.']
     ],
-    venueNote: 'Please arrange your visit in advance. We’ll confirm the venue and access details for your session.',
+    venueNote: 'Train estimates are station to station and vary by service and connection. Allow extra time for the walk and check the timetable for your visit.',
     method: ['02 / Inside match night', 'Thursday & Sunday match nights', 'The junior boys and girls are the core of every match night. Different players from the men’s team join and support them depending on who is available.'],
     steps: [
       ['Coach-assigned matches', 'Coaches choose the matchups based on what players need to work on.'],
       ['Play across ages and levels', 'Coaches mix juniors and adults when it suits the players and their training goals.'],
       ['Doubles and team matches when needed', 'Coaches may add either format to prepare for an upcoming tournament or meet a specific training objective.']
     ],
-    practicePhoto: ['Players practising across multiple tables in the Ebina Junior High School gym', 'Little Kings practice in Ebina', 'https://ritokin.gosyuugi.com/'],
+    practicePhoto: ['Players practising across multiple tables in a school gymnasium in Ebina', 'Little Kings practice in Ebina'],
     matchNightStats: {
       eyebrow: 'Thursday & Sunday · Club training records',
       title: 'Match night, by the numbers',
-      period: '17 May–8 November 2026',
+      period: '1 June–8 November 2026 · Interim snapshot',
       figures: [
-        ['2,236', 'Singles matches recorded'],
-        ['48', 'Recorded match nights'],
+        ['2,011', 'Singles matches recorded'],
+        ['43', 'Recorded match nights'],
         ['1 in 5', 'Completed matches went to a fifth game']
       ],
       comparison: 'A typical recorded match night',
@@ -60,7 +60,13 @@ const content = {
       ],
       matches: 'singles matches',
       players: 'players in recorded matches',
-      note: 'Club training records. Of 2,069 completed matches, 421 ended 3–2. Typical figures are medians per recorded night; player counts cover singles participants only.'
+      participationTitle: 'Who’s at the table?',
+      participationNote: 'Share of 1,027 player-nights. Each person counts once per night they play a recorded singles match. Categories use current profiles; unrecorded values are shown separately.',
+      participation: [
+        ['By recorded gender', [['Male', 71], ['Female', 24], ['Not recorded', 5]]],
+        ['By school or adult category', [['Elementary school', 13], ['Junior high school', 37], ['High school', 18], ['Adult', 27], ['Not recorded', 5]]]
+      ],
+      note: 'Club training records. Of 1,854 completed matches, 379 ended 3–2. Typical figures are medians per recorded night. The planned reporting window runs through 31 December 2026.'
     },
     offers: ['03 / International visits', 'Choose how to visit', 'Join a Thursday or Sunday session by arrangement. Tell us where you compete so our coaches can plan suitable matches.'],
     programs: [
@@ -80,16 +86,15 @@ const content = {
         ['7 national titles', 'All Japan Masters: men’s 30+ (2011–2013) and 40+ (2021, 2022, 2024, 2025)'],
         ['1998 championship', 'Won the All Japan junior boys’ title in the 1998 season']
       ],
-      sources: ['Butterfly player profile', '2025 Masters results (JTTA)', '2023 MVP report (JTTA)'],
       reading: [
-        ['Book · 2024', 'Introduction to Table Tennis', 'A beginner’s guide (卓球入門 初心者もぐんぐんレベルアップ) covering the basics, footwork, serve and receive, and practice drills. Published by Baseball Magazine Sha.', 'Publisher’s book page'],
-        ['Articles & lessons', 'Teaching in Table Tennis Report', 'Read his 10-lesson series for beginners and browse Butterfly’s collection of his articles, interviews and tournament coverage.', '10 lessons for beginners', 'All Mitamura articles']
+        ['Book · 2024', 'Introduction to Table Tennis', 'A beginner’s guide (卓球入門 初心者もぐんぐんレベルアップ) covering the basics, footwork, serve and receive, and practice drills. Published by Baseball Magazine Sha.'],
+        ['Articles & lessons', 'Teaching in Table Tennis Report', 'Mitamura’s 10-lesson series for beginners covers the fundamentals. Butterfly’s magazine also features his interviews and tournament coverage.']
       ],
       clinics: ['Selected clinics in Japan', 'These are examples from event listings, separate from the Little Kings international programme.'],
       clinicEvents: [
-        ['23 Jun 2026 · Hachioji, Tokyo', 'Match-ready serves', 'Short backspin and no-spin serves, disguising spin, and taking the initiative from the serve.', 'Rallys event listing'],
-        ['27 Sep 2026 · Kobe, Hyogo', 'Sixth Muneaki Mitamura clinic', 'Footwork and attacking with quick weight transfer, at Butterfly Table Tennis School Seishin-Minami.', 'Organizer flyer (PDF)'],
-        ['28 Nov 2026 · Iwata, Shizuoka', 'Iwata Table Tennis Association clinic', 'A development and performance clinic at Lalina.', 'Association notice (PDF)']
+        ['23 Jun 2026 · Hachioji, Tokyo', 'Match-ready serves', 'Short backspin and no-spin serves, disguising spin, and taking the initiative from the serve.'],
+        ['27 Sep 2026 · Kobe, Hyogo', 'Sixth Muneaki Mitamura clinic', 'Footwork and attacking with quick weight transfer, at Butterfly Table Tennis School Seishin-Minami.'],
+        ['28 Nov 2026 · Iwata, Shizuoka', 'Iwata Table Tennis Association clinic', 'A development and performance clinic at Lalina.']
       ],
       otherCoaches: 'More Little Kings coaches',
       clinicNote: 'Coaching assignments for international clinics are subject to availability.'
@@ -98,36 +103,36 @@ const content = {
       ['Ryu Hiruta', '蛭田 龍', 'Japan Girls’ Hopes national team coach. All Japan Cadet doubles champion, with playing experience in Spain and Germany.'],
       ['Yuka Aoki', '青木 優佳', 'Japan Girls’ Hopes national team coach. Developed through Little Kings and went on to compete for Chugoku Electric Power and Nippon Paint Group.']
     ],
-    results: ['05 / Competition record', 'From Kanagawa to national competition', 'Little Kings’ men’s team won six consecutive editions of the All Japan Club Table Tennis Championships. The junior boys and girls have competed there in team events, and Little Kings players also compete in individual national championships and major opens.'],
+    results: ['05 / Competition record', 'The All Japan stage', 'National club champions, boys’ and girls’ teams in national competition, and players from Kanagawa competing in singles and doubles around Japan.'],
+    titleHighlight: ['6', 'Consecutive national club titles', 'All Japan Club Table Tennis Championships · Men’s general division'],
+    juniorRecords: [
+      ['All Japan · Club team events', 'Boys and girls at nationals', 'Both junior teams competed in 2023 and 2024. The boys’ team returned in 2025.'],
+      ['All Japan · Individual events', 'Kanagawa representation', 'Little Kings players have competed in All Japan Junior, Cadet and Hopes singles. A Kanagawa entrant from the club won his first-stage group at the 2026 All Japan Hopes Championships.']
+    ],
+    openTitle: 'Across Japan’s major opens',
+    opens: [
+      ['Tokyo Open', 'Men’s 40+ champion · 2026', 'Mitamura took the title. Little Kings also had a player in the boys’ Cadet field.'],
+      ['Nagoya Open', 'Goto Cup · Junior singles', 'Little Kings entries in boys’ Cadet and Hopes and girls’ Hopes in January 2026.'],
+      ['Osaka Open', 'Men’s singles · 2017', 'A Little Kings player competed in the Osaka International Invitational Championships.']
+    ],
+    alumni: {
+      title: 'From Little Kings to the next level',
+      note: 'Featured alumni · To be confirmed with Little Kings',
+      people: [
+        ['Yuka Aoki', '2022 Big Tournament doubles champion', 'A Little Kings junior who went on to play in the Japan Table Tennis League and win doubles at its Big Tournament.'],
+        ['Koki Machida', 'From club player to elite coach', 'A former Kokugakuin University head coach who has coached serving for Kasumi Ishikawa and Miu Hirano.']
+      ]
+    },
     teamResults: [
-      ['2026 · 45th edition', 'Little Kings (B) · Champions', 'Beat T.O.M & 卓球三昧 3–2 in the final in Koriyama.', 'Official 2026 results (JTTA)'],
-      ['2025 · 44th edition', 'Little Kings (A) · Champions', 'Little Kings (B) also finished joint third.', 'Official 2025 results (JTTA)'],
-      ['2024 · 43rd edition', 'Little Kings (B) · Champions', 'Little Kings (A) finished runners-up in an all-Little Kings final.', 'Official 2024 results (JTTA)'],
-      ['2023 · 42nd edition', 'Little Kings · Champions', 'Beat Infinity 3–1 in the final. Muneaki Mitamura was named men’s MVP.', 'Official 2023 results (JTTA)'],
-      ['2022 · 41st edition', 'Little Kings · Champions', 'Beat TEAM ZERO 3–2 in the final.', 'Official 2022 results (JTTA)'],
-      ['2019 · 38th edition', 'Little Kings (A) · Champions', 'Beat Kobe TC 3–0 in the men’s general Division 1 final.', '2019 results (Table Tennis Report)']
+      ['2026 · 45th edition', 'Little Kings (B) · Champions', 'Beat T.O.M & 卓球三昧 3–2 in the final in Koriyama.'],
+      ['2025 · 44th edition', 'Little Kings (A) · Champions', 'Little Kings (B) also finished joint third.'],
+      ['2024 · 43rd edition', 'Little Kings (B) · Champions', 'Little Kings (A) finished runners-up in an all-Little Kings final.'],
+      ['2023 · 42nd edition', 'Little Kings · Champions', 'Beat Infinity 3–1 in the final. Muneaki Mitamura was named men’s MVP.'],
+      ['2022 · 41st edition', 'Little Kings · Champions', 'Beat TEAM ZERO 3–2 in the final.'],
+      ['2019 · 38th edition', 'Little Kings (A) · Champions', 'Beat Kobe TC 3–0 in the men’s general Division 1 final.']
     ],
     editionNote: 'The 2020 and 2021 editions were cancelled, so the streak covers six editions played.',
-    editionSource: 'JTTA tournament guide',
-    streakSource: 'Table Tennis Report: the six-title streak',
     resultDetails: 'See all six men’s club titles',
-    competition: [
-      ['All Japan junior team events', 'Little Kings entered both the boys’ and girls’ divisions of the All Japan Club Championships in 2023 and 2024, and the boys’ division again in 2025.', [
-        ['https://jtta.or.jp/tour/11836', '2023 results'],
-        ['https://jtta.or.jp/tour/24749', '2024 results'],
-        ['https://jtta.or.jp/tour/30174', '2025 results']
-      ]],
-      ['All Japan individual events', 'Club juniors competed in girls’ singles at the 2021 All Japan Junior Championships and in boys’ singles at the 2026 All Japan Hopes Championships.', [
-        ['https://www.butterfly.co.jp/takurepo/tournament/detail/016227.html', '2021 Junior results'],
-        ['https://jtta.or.jp/tournament/result?cd=10053&convention_event_id=1897&league_id=9', '2026 Hopes results']
-      ]],
-      ['Tokyo, Nagoya & Osaka Opens', 'Little Kings has documented adult and junior entries at Tokyo Open, junior singles entries at the Goto Cup (Nagoya Open), and a men’s singles entry at Osaka Open.', [
-        ['https://www.butterfly.co.jp/takurepo/tournament/detail/027956.html', 'Tokyo Open: adult results'],
-        ['https://tttf.jp/TOKYO_OPEN/2026/CB.pdf', 'Tokyo Open: junior draw (PDF)'],
-        [`https://attf.jp/attf_wp/wp-content/uploads/2026/01/${encodeURIComponent('第55回後藤杯（結果）.pdf')}`, 'Nagoya Open: junior results (PDF)'],
-        ['http://wasedatt.jp/2017/02/56-.html', 'Osaka Open: 2017 match report']
-      ]]
-    ],
     contact: ['07 / Get in touch', 'Tell us about your visit', 'Share your preferred Thursday or Sunday, where you compete, and what you want to work on. If you’re bringing a team, tell us the group size and playing levels.'],
     channels: [['International email', 'Address to confirm'], ['Little Kings International on Instagram', 'Handle to confirm']],
     contactNote: 'This is a demo. It does not send messages or save your entries.',
@@ -148,7 +153,7 @@ const content = {
       items: [
         'Confirm the age criteria for when juniors need an accompanying adult.',
         'Confirm the first Thursday/Sunday dates and venues for visitors, group size, fees, language support, and availability for follow-on clinics.',
-        'Approve the English page and source photos for publication, including any required permissions for identifiable juniors, before adapting the Japanese page.',
+        'Confirm the alumni profiles and competition wording, and approve the source photos before adapting the Japanese page.',
         'Confirm the international email, Instagram handle, and who will respond to enquiries.'
       ]
     },
@@ -305,7 +310,7 @@ function sourceLink(url, label) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`;
 }
 
-function featuredCoach(text, otherLanguage) {
+function featuredCoach(text, otherLanguage, showSources) {
   const coach = text.featuredCoach;
   const [book, media] = coach.reading;
   return `
@@ -316,18 +321,18 @@ function featuredCoach(text, otherLanguage) {
         <span class="secondary-name" lang="${otherLanguage}">${coach.secondName}</span>
         <p class="coach-role">${text.coaches[2]}</p>
         <p>${coach.bio}</p>
-        <div class="source-links">${sourceLink(sources.profile, coach.sources[0])}${sourceLink(sources.masters, coach.sources[1])}${sourceLink(sources.teamResults[3], coach.sources[2])}</div>
+        ${showSources ? `<div class="source-links">${sourceLink(sources.profile, coach.sources[0])}${sourceLink(sources.masters, coach.sources[1])}${sourceLink(sources.teamResults[3], coach.sources[2])}</div>` : ''}
       </div>
       <dl class="coach-record">${coach.record.map(([label, detail]) => `<div><dt>${label}</dt><dd>${detail}</dd></div>`).join('')}</dl>
     </div>
     <div class="reading-grid">
-      <article class="card"><span class="badge">${book[0]}</span><h3>${book[1]}</h3><p>${book[2]}</p>${sourceLink(sources.book, book[3])}</article>
-      <article class="card"><span class="badge">${media[0]}</span><h3>${media[1]}</h3><p>${media[2]}</p><div class="source-links">${sourceLink(sources.lessons, media[3])}${sourceLink(sources.articles, media[4])}</div></article>
+      <article class="card"><span class="badge">${book[0]}</span><h3>${book[1]}</h3><p>${book[2]}</p>${showSources ? sourceLink(sources.book, book[3]) : ''}</article>
+      <article class="card"><span class="badge">${media[0]}</span><h3>${media[1]}</h3><p>${media[2]}</p>${showSources ? `<div class="source-links">${sourceLink(sources.lessons, media[3])}${sourceLink(sources.articles, media[4])}</div>` : ''}</article>
     </div>
     <div class="coach-group">
       <h3>${coach.clinics[0]}</h3>
       <p class="intro">${coach.clinics[1]}</p>
-      <ul class="clinic-list">${coach.clinicEvents.map(([date, title, detail, label], index) => `<li><div><b>${title}</b><p class="clinic-date">${date}</p></div><p>${detail}</p>${sourceLink(sources.clinics[index], label)}</li>`).join('')}</ul>
+      <ul class="clinic-list${showSources ? '' : ' clinic-list-compact'}">${coach.clinicEvents.map(([date, title, detail, label], index) => `<li><div><b>${title}</b><p class="clinic-date">${date}</p></div><p>${detail}</p>${showSources ? sourceLink(sources.clinics[index], label) : ''}</li>`).join('')}</ul>
     </div>`;
 }
 
@@ -360,7 +365,7 @@ function englishHero(text) {
       </div>
       <figure class="hero-visual">
         <img src="photos/mitamura-action.webp" width="1100" height="1100" fetchpriority="high" alt="Muneaki Mitamura following through on a shot in his Little Kings shirt">
-        <figcaption>${text.visualLabel} · ${sourceLink(sources.profile, 'Butterfly')}</figcaption>
+        <figcaption>${text.visualLabel} · Photo: Butterfly</figcaption>
       </figure>
     </div></section>`;
 }
@@ -380,10 +385,10 @@ function japaneseHero(text) {
       <div class="facts"><div class="wrap facts-grid">${text.facts.map(([label, value]) => `<div><b>${label}</b><span>${value}</span></div>`).join('')}</div></div>`;
 }
 
-function editorialPhoto(filename, width, height, [alt, caption, url]) {
+function editorialPhoto(filename, width, height, [alt, caption]) {
   return `<figure class="editorial-photo">
     <img src="photos/${filename}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async">
-    <figcaption>${caption} · ${sourceLink(url, 'Little Kings')}</figcaption>
+    <figcaption>${caption} · Photo: Little Kings</figcaption>
   </figure>`;
 }
 
@@ -405,16 +410,48 @@ function matchNightStats(stats) {
         </div>`).join('')}
       </dl>
       <p class="match-stats-note">${stats.note}</p>
+      <div class="participation">
+        <h4>${stats.participationTitle}</h4>
+        <div class="participation-grid">
+          ${stats.participation.map(([title, categories]) => `<div><h5>${title}</h5>
+            <dl>${categories.map(([label, percent]) => `<div>
+              <dt>${label}</dt><dd><b>${percent}%</b><span class="participation-track" aria-hidden="true"><span style="width:${percent}%"></span></span></dd>
+            </div>`).join('')}</dl></div>`).join('')}
+        </div>
+        <p class="match-stats-note">${stats.participationNote}</p>
+      </div>
     </section>`;
+}
+
+function competitionHighlights(text, titleRecord) {
+  const [total, achievement, division] = text.titleHighlight;
+  return `
+    <div class="results-feature">
+      <div class="title-streak"><b>${total}</b><div><h3>${achievement}</h3><p>${division}</p></div></div>
+      <div class="results-juniors">${text.juniorRecords.map(([event, title, detail]) =>
+        `<article><span class="eyebrow">${event}</span><h3>${title}</h3><p>${detail}</p></article>`).join('')}</div>
+    </div>
+    <details class="championship-history" id="club-titles"><summary>${text.resultDetails}</summary>${titleRecord}</details>
+    <div class="opens-showcase">
+      <h3>${text.openTitle}</h3>
+      <div class="schedule-grid">${text.opens.map(([event, highlight, detail]) =>
+        `<article class="card open-event"><h4>${event}</h4><b>${highlight}</b><p>${detail}</p></article>`).join('')}</div>
+    </div>
+    <div class="alumni-showcase">
+      <h3>${text.alumni.title}</h3><p>${text.alumni.note}</p>
+      <div class="reading-grid">${text.alumni.people.map(([name, highlight, detail]) =>
+        `<article class="card"><span class="badge">TBC</span><h4>${name}</h4><b>${highlight}</b><p>${detail}</p></article>`).join('')}</div>
+    </div>`;
 }
 
 function homeSections(text, otherLanguage, english) {
   const eligibility = `<dl class="eligibility">${text.eligibility.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+  const visitCards = english ? text.travel : text.schedule;
   const schedule = `
       <section class="section" id="schedule"><div class="wrap">
         ${intro(text.events)}
         ${english ? eligibility : ''}
-        <div class="schedule-grid">${text.schedule.map(([state, name, detail]) => `<article class="card"><span class="badge">${state}</span><h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
+        <div class="schedule-grid">${visitCards.map(([state, name, detail]) => `<article class="card"><span class="badge">${state}</span><h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
         <p class="note">${text.venueNote}</p>
       </div></section>`;
   const steps = `<ol class="steps">${text.steps.map(([name, detail], index) => `<li><span class="number" aria-hidden="true">0${index + 1}</span><div><b>${name}</b><p>${detail}</p></div></li>`).join('')}</ol>`;
@@ -441,7 +478,7 @@ function homeSections(text, otherLanguage, english) {
       </div></section>`;
   const coaches = `
       <section class="section" id="coaches"><div class="wrap">
-        ${featuredCoach(text, otherLanguage)}
+        ${featuredCoach(text, otherLanguage, !english)}
         <div class="coach-group">
           <h3>${text.featuredCoach.otherCoaches}</h3>
           <div class="reading-grid">${text.people.map(([name, secondName, bio]) => `<article class="card"><b>${name}</b><span class="secondary-name" lang="${otherLanguage}">${secondName}</span><p>${bio}</p></article>`).join('')}</div>
@@ -450,17 +487,13 @@ function homeSections(text, otherLanguage, english) {
         ${english ? '' : `<div class="players"><h3>${text.players[0]}</h3><p>${text.players[1]}</p></div>`}
       </div></section>`;
   const titleRecord = `
-      <div class="schedule-grid">${text.teamResults.map(([date, title, detail, label], index) => `<article class="card"><span class="badge">${date}</span><h3>${title}</h3><p>${detail}</p>${sourceLink(sources.teamResults[index], label)}</article>`).join('')}</div>
-      <p class="note edition-note">${text.editionNote} ${sourceLink(sources.editionGuide, text.editionSource)}</p>
-      <p class="streak-source">${sourceLink(sources.streak, text.streakSource)}</p>`;
+      <div class="schedule-grid">${text.teamResults.map(([date, title, detail, label], index) => `<article class="card"><span class="badge">${date}</span><h3>${title}</h3><p>${detail}</p>${english ? '' : sourceLink(sources.teamResults[index], label)}</article>`).join('')}</div>
+      <p class="note edition-note">${text.editionNote}${english ? '' : ` ${sourceLink(sources.editionGuide, text.editionSource)}`}</p>
+      ${english ? '' : `<p class="streak-source">${sourceLink(sources.streak, text.streakSource)}</p>`}`;
   const results = `
       <section class="section insights" id="results"><div class="wrap">
         ${intro(text.results)}
-        ${english ? `
-          <div class="schedule-grid competition-grid">
-            ${text.competition.map(([title, detail, links]) => `<article class="card"><h3>${title}</h3><p>${detail}</p><div class="source-links">${links.map(([url, label]) => sourceLink(url, label)).join('')}</div></article>`).join('')}
-          </div>
-          <details class="championship-history" id="club-titles"><summary>${text.resultDetails}</summary>${titleRecord}</details>` : `
+        ${english ? competitionHighlights(text, titleRecord) : `
           ${titleRecord}
           <div class="players"><h3>${text.matchInsights[0]}</h3><p>${text.matchInsights[1]}</p></div>`}
       </div></section>`;
