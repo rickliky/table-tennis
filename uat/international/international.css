@@ -50,6 +50,8 @@ h1 em { color: var(--gold); font-style: normal; display: block; }
 h2 { font-size: clamp(2rem, 4.25vw, 4.1rem); letter-spacing: -.058em; margin-bottom: 16px; }
 h3 { font-size: clamp(1.16rem, 2vw, 1.52rem); letter-spacing: -.027em; margin-bottom: 10px; }
 .hero-copy > p:not(.eyebrow) { color: #dddfd2; font-size: clamp(1rem, 1.6vw, 1.19rem); max-width: 43ch; margin-bottom: 26px; }
+.hero-credentials { display: flex; flex-wrap: wrap; gap: 7px 18px; margin-top: 22px; color: #f5e1a8; font-size: .83rem; font-weight: 680; }
+.hero-credentials a, .source-links a, .clinic-list a, .streak-source a { text-underline-offset: 4px; }
 .hero-visual { margin: 0; min-width: 0; position: relative; display: grid; isolation: isolate; }
 .hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: 65% 52%; position: absolute; inset: 0; z-index: -1; }
 .hero-visual figcaption { align-self: end; margin: 0 0 19px 19px; width: fit-content; background: #191c18; color: #f5e1a8; padding: 7px 10px; font-size: .67rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
@@ -68,8 +70,9 @@ h3 { font-size: clamp(1.16rem, 2vw, 1.52rem); letter-spacing: -.027em; margin-bo
 .section + .section { border-top: 1px solid var(--line); }
 .section-intro { margin-bottom: 27px; }
 .section-intro > p:last-child, .intro { max-width: 66ch; color: var(--muted); margin-bottom: 0; }
-.program-grid, .team-grid, .schedule-grid { display: grid; gap: 15px; }
-.program-grid, .team-grid, .schedule-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.program-grid, .reading-grid, .schedule-grid { display: grid; gap: 15px; }
+.program-grid, .schedule-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reading-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card { background: var(--white); padding: clamp(16px, 2.5vw, 28px); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
 .program { display: flex; flex-direction: column; align-items: flex-start; }
 .eligibility { display: flex; flex-wrap: wrap; gap: 9px 22px; margin: 0 0 20px; font-size: .84rem; }
@@ -89,13 +92,29 @@ h3 { font-size: clamp(1.16rem, 2vw, 1.52rem); letter-spacing: -.027em; margin-bo
 .steps .number { align-self: start; margin: 0; }
 .steps b { display: block; }
 .steps p { margin: 3px 0 0; color: var(--muted); font-size: .89rem; }
-.name-ja { display: block; font-size: .8rem; color: #675f4c; font-weight: 620; margin-bottom: 9px; }
+.coach-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(18px, 4vw, 54px); border-top: 4px solid #b38d32; margin-bottom: 15px; }
+.coach-feature h2 { margin-bottom: 6px; }
+.secondary-name { display: block; font-size: .85rem; color: #675f4c; font-weight: 620; margin-bottom: 9px; }
+.coach-feature .coach-role { font-weight: 800; color: var(--ink); }
+.coach-record { margin: 0; }
+.coach-record > div { padding-block: 12px; border-top: 1px solid var(--line); }
+.coach-record dt { font-weight: 820; }
+.coach-record dd { margin: 2px 0 0; font-size: .89rem; color: var(--muted); }
+.source-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.coach-group { margin-top: 29px; }
+.clinic-list { margin: 14px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.clinic-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .68fr); gap: 10px 22px; align-items: baseline; border-top: 1px solid var(--line); padding-block: 12px; }
+.clinic-list p { margin: 0; color: var(--muted); font-size: .89rem; }
+.clinic-list .clinic-date { font-size: .79rem; margin-top: 3px; }
+.clinic-list a { font-size: .86rem; font-weight: 750; }
 .players { margin-top: 19px; border-left: 3px solid #b38d32; padding: 8px 0 8px 15px; }
 .players p { margin-bottom: 0; color: var(--muted); max-width: 70ch; }
 .badge { display: inline-block; border: 1px solid #c9ba8e; border-radius: 4px; background: #f8efd7; color: #554211; font-size: .7rem; font-weight: 800; padding: 3px 7px; margin-bottom: 12px; }
 .insights { background: #202720; color: var(--white); }
-.insights .intro { color: #d5dbce; }
-.achievement { color: var(--ink); }
+.insights .section-intro > p:last-child, .insights .players p { color: #d5dbce; }
+.insights .card { color: var(--ink); }
+.insights .card :focus-visible { outline-color: #825500; }
+.streak-source { margin: 16px 0 25px; font-size: .89rem; font-weight: 740; color: #f5e1a8; }
 .contact { background: #edeade; }
 .channels { margin: 20px 0; }
 .channels div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 11px 0; border-top: 1px solid #d5cfbb; }
@@ -124,7 +143,7 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
   .nav a { display: inline-flex; min-height: 39px; align-items: center; }
 }
 @media (max-width: 670px) {
-  .hero-grid, .split, .program-grid, .team-grid, .schedule-grid { grid-template-columns: 1fr; }
+  .hero-grid, .split, .program-grid, .reading-grid, .schedule-grid, .coach-feature, .clinic-list li { grid-template-columns: 1fr; }
   .hero-copy { padding-right: 0; }
   .hero-visual { min-height: clamp(170px, 52vw, 295px); margin-inline: calc(-1 * var(--gutter)); }
   .hero-visual img { object-position: 62% 48%; }
