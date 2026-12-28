@@ -22,8 +22,8 @@ button, select, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid #825500; outline-offset: 4px; }
 [id] { scroll-margin-top: 25px; }
 .wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
-.skip { position: fixed; top: 0; left: 10px; z-index: 5; padding: 12px; background: var(--gold); transform: translateY(-120%); }
-.skip:focus { transform: translateY(0); }
+.skip { position: fixed; top: 0; left: 10px; z-index: 5; padding: 12px; background: var(--gold); clip-path: inset(50%); }
+.skip:focus { clip-path: none; }
 .preview { background: #eae6d9; }
 .preview .wrap { min-height: 37px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .75rem; }
 .preview b { letter-spacing: .1em; text-transform: uppercase; }

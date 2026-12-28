@@ -266,6 +266,8 @@ function render(language) {
     document.querySelector('#draft-label').hidden = false;
     copy.hidden = false;
     draft.focus();
+    draft.setSelectionRange(0, 0);
+    draft.scrollTop = 0;
   });
   copy.addEventListener('click', async () => {
     try {
