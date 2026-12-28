@@ -188,6 +188,14 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .english-preview .program:target { border-color: #a68127; box-shadow: 0 0 0 2px #e8d7a2; }
 #visit-clinic { display: block; grid-column: 1 / -1; background: #eeeade; }
 #visit-clinic p { margin-bottom: 5px; }
+.visit-history { margin: 22px 0; padding-left: 16px; border-left: 3px solid #b38d32; }
+.visit-history h3 { margin-bottom: 6px; }
+.visit-history p { margin: 0; max-width: 76ch; color: var(--muted); }
+.visit-plan { margin-top: 26px; }
+.visit-plan ol { list-style: none; padding: 0; margin: 0; }
+.visit-plan li { border-top: 3px solid #b38d32; }
+.visit-plan h4 { margin: 0; font-size: 1.03rem; line-height: 1.25; }
+.visit-plan li p { margin: 5px 0 0; }
 .clinic-list-compact li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 
 .language-welcome {

@@ -31,7 +31,7 @@ const content = {
       ['Playing level', 'Competing in a local league or tournament'],
       ['Junior visitors', 'A parent or guardian may be needed depending on age']
     ],
-    events: ['06 / Plan your visit', 'Getting to Ebina', 'Join us by arrangement on Thursday or Sunday at a school gymnasium in Ebina, Kanagawa. Regular practice runs Sunday through Thursday and on Saturday, 18:30–21:30 Japan time.'],
+    events: ['06 / Plan your visit', 'Getting to Ebina', 'We arrange visits for Thursday and Sunday match nights at a school gymnasium in Ebina, Kanagawa. Regular practice runs Sunday through Thursday and on Saturday, 18:30–21:30 Japan time.'],
     travel: [
       ['From Tokyo Station', 'Around 60 min by train'],
       ['From Yokohama Station', 'Around 25 min by train'],
@@ -81,19 +81,31 @@ const content = {
       ],
       note: 'Club training records. Of 2,445 completed matches, 527 ended 3–2 (21.6%). Typical figures are medians per recorded night. The reporting window runs through 31 December 2026.'
     },
-    offers: ['03 / International visits', 'Choose how to visit', 'Join a Thursday or Sunday session by arrangement. Tell us where you compete so our coaches can plan suitable matches.'],
+    offers: ['03 / International visits', 'Choose how to visit', 'Train with us on Thursday, Sunday or both. We arrange visits in advance so our coaches can plan matches for your level.'],
     languageWelcome: {
       label: 'Japanese & English at the table',
       title: 'Japanese club training. Coaching you can follow in English.',
-      description: 'You don’t need to speak Japanese to join in. Muneaki Mitamura and Ryu Hiruta can coach in English. You’ll train in a mix of Japanese and English with juniors from international schools who speak English and men’s team players who work at global companies. Come on your own or bring your team and experience a Japanese club match night from the inside.'
+      description: 'You don’t need to speak Japanese to join in. Muneaki Mitamura and Ryu Hiruta can coach in English. You’ll train alongside English-speaking juniors from international schools, Japanese-speaking juniors from local schools, and players from our men’s and women’s teams who speak both languages and work for global companies. Come on your own or bring your team and experience a Japanese club match night from the inside.'
     },
+    visitHistory: [
+      'Who’s trained with us',
+      'We’ve welcomed English-speaking players and teams from North America, South America, Europe and Asia for joint training. Our guests have included youth national teams, individual members of youth national teams, semi-professional table tennis players and racketlon players who have ranked in the world’s top 30.'
+    ],
     englishCoaching: 'Coaches in English',
     nationalCoach: 'Japan Girls’ Hopes national team coach',
     programs: [
-      ['Joint training for individuals', 'Join a Thursday or Sunday match day by arrangement. Tell us where you compete and what you’d like to work on.', 'Enquire as a player', 'Thursday or Sunday'],
-      ['Joint training for teams', 'Bring your squad on a Thursday or Sunday. Share your group size and playing levels so the coaches can plan suitable matchups and formats.', 'Plan a team visit', 'Thursday or Sunday'],
-      ['1-on-1 coaching clinic', 'A follow-on option, subject to coach availability. Tell us if you’d like to work on serve and receive, your first attack, footwork, or match tactics.', 'Ask about a clinic', 'Follow-on · Subject to availability']
+      ['Joint training for individuals', 'Join a Thursday or Sunday match night, or come to both, by arrangement. Tell us where you compete and what you’d like to work on.', 'Enquire as a player', 'Thursday, Sunday or both'],
+      ['Joint training for teams', 'Bring your squad on Thursday, Sunday or both. Share your group size and playing levels so our coaches can plan suitable matchups and formats.', 'Plan a team visit', 'Thursday, Sunday or both'],
+      ['1-on-1 Table Tennis Clinic', 'Ask about a private clinic after joint training. Your coach can build the session around what they observed in your matches and what you’d like to improve: serve and receive, your first attack, footwork or match tactics.', 'Ask about a clinic', 'Follow-on · Subject to coach availability']
     ],
+    visitPlan: {
+      title: 'Recommended training plan',
+      days: [
+        ['Thursday', 'Joint training'],
+        ['Friday or Saturday', '1-on-1 Table Tennis Clinic', 'Subject to coach availability'],
+        ['Sunday', 'Joint training']
+      ]
+    },
     offerNote: 'Capacity, fees and coaching assignments are confirmed when arranging your visit. Clinic dates depend on coach availability.',
     planningLink: 'See the schedule, travel and eligibility',
     coaches: ['04 / Head coach', 'Meet Muneaki Mitamura', 'Little Kings club representative and head coach'],
@@ -153,15 +165,15 @@ const content = {
     ],
     editionNote: 'The 2020 and 2021 editions were cancelled, so the streak covers six editions played.',
     resultDetails: 'Six titles, edition by edition',
-    contact: ['07 / Get in touch', 'Tell us about your visit', 'Share your preferred Thursday or Sunday, where you compete, and what you want to work on. If you’re bringing a team, tell us the group size and playing levels.'],
+    contact: ['07 / Get in touch', 'Tell us about your visit', 'Tell us which dates you’d like to train, where you compete and what you want to work on. If you’re bringing a team, include the group size and playing levels.'],
     channels: [['International email', 'Address to confirm'], ['Little Kings International on Instagram', 'Handle to confirm']],
     contactNote: 'This is a demo. It does not send messages or save your entries.',
     form: {
-      title: 'Try the enquiry draft', program: 'Training interest', date: 'Preferred date or travel window (optional)', dateHint: 'e.g. a Sunday in April',
+      title: 'Try the enquiry draft', program: 'Training interest', date: 'Preferred dates or travel window (optional)', dateHint: 'e.g. Thursday and Sunday in April',
       group: 'Number of players (optional)', groupHint: 'e.g. 6', generate: 'Preview message', copy: 'Copy draft', draft: 'Message draft',
       copied: 'Draft copied.', manual: 'Select and copy the draft manually.',
       message: (program, when, group) => [
-        'Hello Little Kings International,', '', `I’d like to enquire about ${program}.`,
+        'Hello Little Kings International,', '', 'I’d like to visit Little Kings for training.', `Training interest: ${program}`,
         when ? `Preferred dates: ${when}` : null, group ? `Number of players: ${group}` : null,
         'Playing level or recent competition: [add details]', 'What I’d like to work on: [add goals]',
         '', 'Could you share availability, fees, and any participation requirements?', 'Thank you!'
@@ -531,11 +543,23 @@ function homeSections(text, otherLanguage, english) {
           <h3 id="training-language-title">${text.languageWelcome.title}</h3>
           <p>${text.languageWelcome.description}</p>
         </aside>` : eligibility}
+        ${english ? `<div class="visit-history">
+          <h3>${text.visitHistory[0]}</h3>
+          <p>${text.visitHistory[1]}</p>
+        </div>` : ''}
         <div class="program-grid">${text.programs.map(([name, description, action, timing], index) => {
           const program = programIds[index];
           const cardId = english ? ` id="visit-${program}"` : '';
           return `<article class="card program"${cardId}><span class="badge">${timing}</span><h3>${name}</h3><p>${description}</p><a href="#contact" data-program="${program}">${action} ↗</a></article>`;
         }).join('')}</div>
+        ${english ? `<section class="visit-plan" id="recommended-training-plan" aria-labelledby="visit-plan-title">
+          <h3 id="visit-plan-title">${text.visitPlan.title}</h3>
+          <ol class="schedule-grid">
+            ${text.visitPlan.days.map(([day, session, note]) => `<li class="card">
+              <span class="badge">${day}</span><h4>${session}</h4>${note ? `<p>${note}</p>` : ''}
+            </li>`).join('')}
+          </ol>
+        </section>` : ''}
         <p class="note">${text.offerNote}</p>
         ${english ? `<p class="note"><a class="editorial-link" href="#schedule">${text.planningLink} ↓</a></p>` : ''}
       </div></section>`;
