@@ -5,55 +5,57 @@ const content = {
     preview: 'Director preview',
     previewLink: 'Review notes',
     navigation: 'Main navigation',
-    nav: ['Training', 'Coaches', 'Schedule', 'Results'],
+    nav: ['Schedule', 'Match Days', 'Train With Us', 'Coaches'],
     ask: 'Enquire',
     location: 'Kanagawa, Japan · Table tennis',
     headline: ['Train with', 'Little Kings.'],
-    hero: 'Join competitive practice in Japan, work with a coach one-to-one, or bring your club for a joint training visit.',
-    heroButtons: ['Train as a player', 'Plan a team visit'],
+    hero: 'Six evenings a week in Kanagawa. Our coaches arrange club training matches every Thursday and Sunday—the starting point for joint training with visiting players and teams.',
+    heroButtons: ['See our weekly schedule', 'Explore joint training'],
     visualLabel: '01 / The training table',
     facts: [
+      ['Practice days', 'Sunday–Thursday & Saturday'],
+      ['Evening practice', '18:30–21:30 · Japan time'],
+      ['Match days', 'Thursday & Sunday']
+    ],
+    eligibility: [
       ['Who can join', 'Players of all ages'],
       ['Playing level', 'Competing in a local league or tournament'],
       ['Junior visitors', 'A parent or guardian may be needed depending on age']
     ],
-    offers: ['01 / Training options', 'Four ways to train.', 'For competitive players visiting Japan and coaches planning a trip with their club.'],
-    programs: [
-      ['Join a club practice', 'Train alongside Little Kings players. Tell us where you compete and what you want to work on so we can discuss a suitable group.', 'Ask about a practice'],
-      ['1-on-1 coaching clinic', 'Focus on something specific: serve and receive, first attack, footwork, or match tactics. Bring a goal or a situation you struggle with.', 'Ask about a clinic'],
-      ['Joint training for teams', 'Plan a visit with your squad. A session could include shared drills, paired practice matches, and a discussion between coaches.', 'Plan a team visit'],
-      ['Training camps', 'Spend several days on the table in a structured camp. Ask about future dates and places for individual players or teams.', 'Ask about future camps']
+    events: ['01 / Current club schedule', 'When and where we train', 'Regular Little Kings practice runs Sunday through Thursday and on Saturdays, 18:30–21:30 Japan time.'],
+    schedule: [
+      ['Weekly practice', 'Sunday–Thursday & Saturday', '18:30–21:30 JST'],
+      ['Ebina venue', 'Ebina Junior High School', 'Ebina, Kanagawa · 海老名中学校'],
+      ['Atsugi venue', 'Mutsuai Higashi Junior High School', 'Atsugi, Kanagawa · 睦合東中学校']
     ],
-    offerNote: 'Coaches, language support, session length, fees, and availability are to be confirmed for international visits.',
-    method: ['02 / On the table', 'What a practice can look like', 'A sample session for discussion. The format can be adapted to visiting players’ levels and goals.'],
+    venueNote: 'These are our regular club venues. Confirm the venue and your participation with Little Kings before visiting.',
+    method: ['02 / Current club training', 'Thursday & Sunday match days', 'These are Little Kings’ internal training matches. Coaches assign the pairings across junior and adult players at different levels.'],
     steps: [
-      ['Warm up and find rhythm', 'Footwork and consistency drills.'],
-      ['Work on a specific pattern', 'For example, serve, receive, and the first attack.'],
-      ['Apply it in matches', 'Practice games with a clear tactical goal.'],
-      ['Review one thing to take away', 'Discuss what worked and what to practise next.']
+      ['Coach-assigned matches', 'Coaches choose the matchups based on what players need to work on.'],
+      ['Juniors and adults across levels', 'Players get experience against opponents from different age groups and levels.'],
+      ['Doubles and team matches when needed', 'Coaches may add either format to prepare for an upcoming tournament or meet a specific training objective.']
     ],
-    coaches: ['03 / People', 'Meet the coaches', 'Featured from Little Kings’ December 2026 camp. Coaching assignments for international visits are to be confirmed.'],
+    offers: ['03 / International visits', 'Start with joint training', 'Individuals and teams can enquire about arranged joint training on a Thursday or Sunday. Visits are by arrangement with the club.'],
+    programs: [
+      ['Joint training for individuals', 'Join a Thursday or Sunday match day by arrangement. Tell us where you compete and what you’d like to work on.', 'Enquire as a player', 'Thursday or Sunday'],
+      ['Joint training for teams', 'Bring your squad on a Thursday or Sunday. Share your group size and playing levels so the coaches can plan suitable matchups and formats.', 'Plan a team visit', 'Thursday or Sunday'],
+      ['1-on-1 coaching clinic', 'A follow-on option, subject to coach availability. Tell us if you’d like to work on serve and receive, your first attack, footwork, or match tactics.', 'Ask about a clinic', 'Follow-on · Subject to availability']
+    ],
+    offerNote: 'Visitor capacity, fees, and language support are to be confirmed. Clinic dates and coaching assignments depend on availability.',
+    coaches: ['04 / People', 'Meet the coaches', 'Meet three coaches from the Little Kings training programme. International clinic assignments are to be confirmed.'],
     people: [
       ['Muneaki Mitamura', '三田村 宗明', 'Little Kings club representative. Represented Japan at the 1999 and 2001 World Championships.'],
       ['Ryu Hiruta', '蛭田 龍', 'Japan Girls’ Hopes national team coach. All Japan Cadet doubles champion, with playing experience in Spain and Germany.'],
       ['Yuka Aoki', '青木 優佳', 'Japan Girls’ Hopes national team coach. Developed through Little Kings and went on to compete for Chugoku Electric Power and Nippon Paint Group.']
     ],
-    players: ['Meet the squad', 'The launch feature can introduce junior and senior players through approved photos and short stories about training and competition.'],
-    events: ['04 / Plan your trip', 'Schedule & camps', 'Start with your travel window and whether you’re coming alone or as a team. Times and venues for international visitors will be confirmed before booking.'],
-    schedule: [
-      ['TBD', 'Regular club practice', 'Visitor-friendly days, practice times in Japan time, and venues will be listed here.'],
-      ['By arrangement · TBD', 'Clinics and team visits', 'Coaches, session formats, group sizes, fees, and language support to be confirmed.'],
-      ['Club camp example', 'December 28–30, 2026', 'A Little Kings camp at Goka Training Center. Future international camp dates and entry details are TBD.']
-    ],
-    results: ['05 / Results & learning', 'What match days tell us', 'Match records can show how often players compete and how often matches go the distance. Publish club-level summaries with the period, match count, and definitions so visitors know what they’re seeing.'],
-    chart: ['Illustrative data only', 'Example: recorded matches by month', ['October', 'November', 'December'], 'Sample period: October–December · 165 fictional matches. Counts include completed and incomplete matches.'],
-    privacy: 'Combine results across the club. Publish no names, persistent aliases, individual scores, or small groups that could identify a player.',
-    trophies: ['Achievements', 'Verified results will appear here with the event, year, division, and exact finish. Feature team results and approved player and coach milestones.'],
-    contact: ['06 / Get in touch', 'Start planning a visit.', 'Send a short note about your playing level, preferred dates, and what you’d like to work on. Team organizers can include the size and level of their squad.'],
+    players: ['Our players', 'Juniors and adults across playing levels train together on match days. Player profiles and photos are planned once approved for public use.'],
+    results: ['05 / Results & learning', 'Match-day insights', 'The club records internal training matches. Approved club-level summaries can show match volume and close-match rates without identifying individual players.'],
+    trophies: ['Achievements', 'Coach milestones are shown above. Verified team and player results can be added with the event, year, division, and finish once approved for publication.'],
+    contact: ['06 / Get in touch', 'Plan a visit.', 'For joint training, tell us which Thursday or Sunday you’re interested in, your competitive level, and what you’d like to work on. Team organizers can include squad size and levels.'],
     channels: [['International email', 'Address to confirm'], ['Little Kings International on Instagram', 'Handle to confirm']],
     contactNote: 'This is a demo. It does not send messages or save your entries.',
     form: {
-      title: 'Try the enquiry draft', program: 'Training interest', date: 'Travel window (optional)', dateHint: 'e.g. April 2027',
+      title: 'Try the enquiry draft', program: 'Training interest', date: 'Preferred date or travel window (optional)', dateHint: 'e.g. a Sunday in April',
       group: 'Number of players (optional)', groupHint: 'e.g. 6', generate: 'Preview message', copy: 'Copy draft', draft: 'Message draft',
       copied: 'Draft copied.', manual: 'Select and copy the draft manually.',
       message: (program, when, group) => [
@@ -68,7 +70,7 @@ const content = {
       intro: 'The prototype reflects the proposed visitor policy: any age, active competition in a local league or tournament, and junior accompaniment based on age.',
       items: [
         'Confirm the age criteria for when juniors need an accompanying adult.',
-        'Choose which training offers to launch first and confirm staffing, fees, schedule, and language support.',
+        'Confirm the first Thursday/Sunday dates and venues for visitors, group size, fees, language support, and availability for follow-on clinics.',
         'Approve the photos, public profiles, results, and the first club-level statistics.',
         'Confirm the international email, Instagram handle, and who will respond to enquiries.'
       ]
@@ -81,55 +83,57 @@ const content = {
     preview: '代表者向けプレビュー',
     previewLink: '確認事項',
     navigation: 'メインナビゲーション',
-    nav: ['練習', 'コーチ', '日程', '実績'],
+    nav: ['日程', '練習試合', '参加方法', 'コーチ'],
     ask: 'お問い合わせ',
     location: '日本・神奈川の卓球クラブ',
     headline: ['リトルキングスで', '一緒に練習しよう。'],
-    hero: '日本でのクラブ練習、マンツーマン指導、チームでの合同練習。目的に合った参加方法をご相談ください。',
-    heroButtons: ['個人で参加する', 'チームで訪問する'],
+    hero: '神奈川で週6日の夜間練習。毎週木曜・日曜は、コーチが対戦を組むクラブ内練習試合の日です。まずはこの2日を中心に、個人・チームとの合同練習を調整します。',
+    heroButtons: ['週間スケジュールを見る', '合同練習について'],
     visualLabel: '01 / 練習の舞台',
     facts: [
+      ['活動日', '日曜日〜木曜日、土曜日'],
+      ['活動時間', '18:30〜21:30（日本時間）'],
+      ['練習試合', '毎週木曜日・日曜日']
+    ],
+    eligibility: [
       ['対象年齢', '年齢制限なし'],
       ['競技レベル', '地域のリーグ戦や大会に出場している選手'],
       ['ジュニアの参加', '年齢によって保護者などの同伴が必要な場合があります']
     ],
-    offers: ['01 / 参加方法', '4つの練習プラン', '日本を訪れる競技選手や、クラブでの遠征を計画している指導者向けのプランです。'],
-    programs: [
-      ['クラブ練習に参加', 'リトルキングスの選手と一緒に練習します。普段の大会や練習の目標をお聞きし、合うグループをご相談します。', 'クラブ練習について相談'],
-      ['マンツーマン指導', 'サーブ・レシーブ、先手の攻撃、フットワーク、試合での戦術など、取り組みたいテーマをご相談ください。', '個人レッスンについて相談'],
-      ['チーム合同練習', 'チーム単位で練習を計画します。合同ドリルや練習試合に加え、指導者同士の意見交換も検討できます。', 'チーム訪問について相談'],
-      ['練習合宿', '数日間の集中練習です。今後の日程や、個人・チームでの参加枠についてお問い合わせください。', '今後の合宿について相談']
+    events: ['01 / 現在のクラブ活動', '活動日・時間・会場', '通常の練習は日曜日から木曜日までと土曜日、18時30分から21時30分（日本時間）に行っています。'],
+    schedule: [
+      ['通常の練習', '日曜日〜木曜日、土曜日', '18:30〜21:30（日本時間）'],
+      ['海老名の会場', '海老名中学校', '神奈川県海老名市'],
+      ['厚木の会場', '睦合東中学校', '神奈川県厚木市']
     ],
-    offerNote: '国際交流プログラムの担当コーチ、対応言語、時間、料金、空き状況は確認中です。',
-    method: ['02 / 練習内容', '練習の流れ（例）', '練習メニューは一例です。参加選手のレベルや課題に合わせて調整します。'],
+    venueNote: '上記はクラブの通常の練習会場です。訪問前に、当日の会場と参加可否をクラブにご確認ください。',
+    method: ['02 / 現在の練習内容', '木曜・日曜の練習試合', '毎週木曜と日曜はリトルキングスのクラブ内練習試合。ジュニアから一般まで、さまざまなレベルの選手の対戦をコーチが組みます。'],
     steps: [
-      ['ウォームアップ', 'フットワークと安定したラリーの練習。'],
-      ['テーマを決めて反復', '例えば、サーブ、レシーブからの先手の攻撃。'],
-      ['練習試合で試す', '戦術のテーマを決めて実戦で試します。'],
-      ['次の練習につなげる', 'できたことと今後の課題を振り返ります。']
+      ['コーチが対戦を組む', '選手ごとの課題や練習の狙いに合わせて対戦相手を決めます。'],
+      ['世代やレベルを越えて対戦', 'ジュニアから一般まで、普段とは異なる相手との試合を経験できます。'],
+      ['必要に応じてダブルスや団体戦', '大会に向けた準備やコーチの練習目標に合わせ、ダブルスや団体戦を取り入れる場合があります。']
     ],
-    coaches: ['03 / チーム紹介', 'コーチ紹介', '2026年12月のリトルキングス合宿の指導陣から紹介します。国際交流プログラムの担当は未定です。'],
+    offers: ['03 / 国際交流', 'まずは合同練習から', '個人・チームとも、木曜または日曜の合同練習についてご相談いただけます。参加はクラブとの事前調整が必要です。'],
+    programs: [
+      ['個人で合同練習に参加', '事前に調整のうえ、木曜または日曜の練習試合に参加します。普段出場する大会や、取り組みたい課題をお知らせください。', '個人参加について相談', '木曜または日曜'],
+      ['チームで合同練習に参加', '木曜または日曜にチームで参加できます。人数と競技レベルをお知らせいただければ、コーチが対戦や試合形式を検討します。', 'チーム訪問について相談', '木曜または日曜'],
+      ['マンツーマン指導', '合同練習に続く選択肢として、コーチの空き状況に応じて調整します。サーブ・レシーブ、先手の攻撃、フットワーク、戦術などの課題をご相談ください。', '個人レッスンについて相談', '今後の選択肢・空き状況による']
+    ],
+    offerNote: '受け入れ人数、料金、対応言語は確認中です。個人レッスンの日時・担当はコーチの空き状況により調整します。',
+    coaches: ['04 / チーム紹介', 'コーチ紹介', 'リトルキングスの練習を支えるコーチを3名紹介します。国際交流向け個人レッスンの担当は未定です。'],
     people: [
       ['三田村 宗明', 'Muneaki Mitamura', 'リトルキングス代表。1999年、2001年の世界卓球選手権に日本代表として出場。'],
       ['蛭田 龍', 'Ryu Hiruta', '女子ホープス日本代表コーチ。全日本カデットのダブルス優勝。スペイン、ドイツでのプレー経験があります。'],
       ['青木 優佳', 'Yuka Aoki', '女子ホープス日本代表コーチ。リトルキングス出身で、中国電力、日本ペイントグループでプレー。']
     ],
-    players: ['選手紹介', '正式公開時は、掲載許可を得た写真や短いエピソードを通じて、ジュニアや一般の選手の練習・大会での取り組みを紹介します。'],
-    events: ['04 / 訪問を計画', '練習日程・合宿', '希望時期と、個人・チームのどちらで参加するかをお知らせください。参加可能な日時と会場は、予約前に確認します。'],
-    schedule: [
-      ['未定', '通常のクラブ練習', '参加可能な曜日、練習時間（日本時間）、会場を掲載予定です。'],
-      ['個別調整・未定', '個人レッスン・チーム訪問', '担当コーチ、練習形式、人数、料金、対応言語は確認中です。'],
-      ['クラブ合宿の実例', '2026年12月28日〜30日', '五霞トレーニングセンターでのクラブ合宿。今後の国際合宿の日程や募集要項は未定です。']
-    ],
-    results: ['05 / 実績と練習分析', '練習試合から見えること', '試合記録から練習量や接戦の割合を確認できます。公開するクラブ集計には、対象期間、試合数、集計方法を明記します。'],
-    chart: ['表示例・架空データ', '例：月別の記録試合数', ['10月', '11月', '12月'], '例：10〜12月、架空の165試合。完了・未完了の試合を含みます。'],
-    privacy: 'クラブ全体で集計します。氏名、継続して使う仮名、個々のスコア、選手を特定できる少人数の集計は公開しません。',
-    trophies: ['大会実績', '確認済みの大会名、年度、種目、成績を掲載予定です。チーム実績に加え、掲載許可を得た選手・コーチの実績を紹介します。'],
-    contact: ['06 / お問い合わせ', '訪問のご相談はこちら', '競技レベル、希望日程、練習したい内容をお知らせください。チームの場合は、参加人数とチームのレベルもお知らせください。'],
+    players: ['選手紹介', '練習試合では、さまざまなレベルのジュニアと一般の選手が一緒に練習します。選手プロフィールや写真は掲載許可を得たものから紹介する予定です。'],
+    results: ['05 / 実績と練習分析', '練習試合の記録', 'クラブ内の練習試合を記録しています。公開用の集計は、個人を特定できないクラブ全体の試合数や接戦率などを、確認のうえ掲載する予定です。'],
+    trophies: ['大会実績', 'コーチの主な実績は上の紹介をご覧ください。チーム・選手の実績は、掲載許可を得たものから大会名、年度、種目、成績とともに紹介する予定です。'],
+    contact: ['06 / お問い合わせ', '訪問のご相談はこちら', '合同練習を希望する木曜または日曜の日程、競技レベル、取り組みたい課題をお知らせください。チームの場合は人数とレベルもお知らせください。'],
     channels: [['国際交流窓口メール', 'アドレス確認中'], ['Instagram（国際交流用）', 'アカウント名確認中']],
     contactNote: '試作版です。メッセージの送信や入力内容の保存は行いません。',
     form: {
-      title: '問い合わせ文を試す', program: '希望する練習', date: '希望時期（任意）', dateHint: '例：2027年4月',
+      title: '問い合わせ文を試す', program: '希望する練習', date: '希望日・滞在時期（任意）', dateHint: '例：4月の日曜日',
       group: '参加人数（任意）', groupHint: '例：6', generate: '下書きを表示', copy: '下書きをコピー', draft: '問い合わせの下書き',
       copied: '下書きをコピーしました。', manual: '下書きを選択してコピーしてください。',
       message: (program, when, group) => [
@@ -144,7 +148,7 @@ const content = {
       intro: '対象は年齢を問わず、地域のリーグ戦や大会に出場している選手とし、ジュニアの同伴は年齢によって判断する想定です。',
       items: [
         'ジュニアの同伴が必要となる年齢の基準を決める。',
-        '最初に公開するプランと、担当コーチ、料金、日程、対応言語を決める。',
+        '木曜・日曜の初回受け入れ日と会場、人数、料金、対応言語、個人レッスンの空き状況を確認する。',
         '掲載する写真、プロフィール、実績、クラブ全体の集計を確認する。',
         '国際交流用のメールアドレス、Instagramのアカウント名、問い合わせ担当者を確認する。'
       ]
@@ -153,9 +157,8 @@ const content = {
   }
 };
 
-const programIds = ['practice', 'clinic', 'team', 'camp'];
-const navIds = ['training', 'coaches', 'schedule', 'results'];
-const stats = [42, 55, 68];
+const programIds = ['individual', 'team', 'clinic'];
+const navIds = ['schedule', 'match-days', 'training', 'coaches'];
 const site = document.querySelector('#site');
 
 function intro([number, title, description]) {
@@ -199,33 +202,35 @@ function render(language) {
           <p class="eyebrow">${text.location}</p>
           <h1>${text.headline[0]}<em>${text.headline[1]}</em></h1>
           <p>${text.hero}</p>
-          <div class="buttons"><a class="button" href="#training">${text.heroButtons[0]} ↓</a><a class="button button-secondary" href="#contact" data-program="team">${text.heroButtons[1]} ↗</a></div>
+          <div class="buttons"><a class="button" href="#schedule">${text.heroButtons[0]} ↓</a><a class="button button-secondary" href="#training">${text.heroButtons[1]} ↓</a></div>
         </div>
         <figure class="hero-visual"><img src="table.svg" width="840" height="690" alt=""><figcaption>${text.visualLabel}</figcaption></figure>
       </div></section>
       <div class="facts"><div class="wrap facts-grid">${text.facts.map(([label, value]) => `<div><b>${label}</b><span>${value}</span></div>`).join('')}</div></div>
-      <section class="section" id="training"><div class="wrap">
-        ${intro(text.offers)}
-        <div class="program-grid">${text.programs.map(([name, description, action], index) => `<article class="card program"><span class="number" aria-hidden="true">0${index + 1}</span><h3>${name}</h3><p>${description}</p><a href="#contact" data-program="${programIds[index]}">${action} ↗</a></article>`).join('')}</div>
-        <p class="note">${text.offerNote}</p>
+      <section class="section" id="schedule"><div class="wrap">
+        ${intro(text.events)}
+        <div class="schedule-grid">${text.schedule.map(([state, name, detail]) => `<article class="card"><span class="badge">${state}</span><h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
+        <p class="note">${text.venueNote}</p>
       </div></section>
-      <section class="section method"><div class="wrap split">
+      <section class="section method" id="match-days"><div class="wrap split">
         ${intro(text.method)}
         <ol class="steps">${text.steps.map(([name, detail], index) => `<li><span class="number" aria-hidden="true">0${index + 1}</span><div><b>${name}</b><p>${detail}</p></div></li>`).join('')}</ol>
+      </div></section>
+      <section class="section" id="training"><div class="wrap">
+        ${intro(text.offers)}
+        <dl class="eligibility">${text.eligibility.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+        <div class="program-grid">${text.programs.map(([name, description, action, timing], index) => `<article class="card program"><span class="badge">${timing}</span><h3>${name}</h3><p>${description}</p><a href="#contact" data-program="${programIds[index]}">${action} ↗</a></article>`).join('')}</div>
+        <p class="note">${text.offerNote}</p>
       </div></section>
       <section class="section" id="coaches"><div class="wrap">
         ${intro(text.coaches)}
         <div class="team-grid">${text.people.map(([name, secondName, bio]) => `<article class="card"><h3>${name}</h3><span class="name-ja" lang="${otherLanguage}">${secondName}</span><p>${bio}</p></article>`).join('')}</div>
         <div class="players"><h3>${text.players[0]}</h3><p>${text.players[1]}</p></div>
       </div></section>
-      <section class="section" id="schedule"><div class="wrap">
-        ${intro(text.events)}
-        <div class="schedule-grid">${text.schedule.map(([state, name, detail]) => `<article class="card"><span class="badge">${state}</span><h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
-      </div></section>
       <section class="section insights" id="results"><div class="wrap split">
-        <div><p class="eyebrow">${text.results[0]}</p><h2>${text.results[1]}</h2><p class="intro">${text.results[2]}</p><p class="note">${text.privacy}</p></div>
-        <div class="chart"><span class="badge">${text.chart[0]}</span><h3>${text.chart[1]}</h3><ul class="bars">${stats.map((count, index) => `<li><span>${text.chart[2][index]}</span><span class="bar" aria-hidden="true"><i style="width:${count}%"></i></span><b>${count}</b></li>`).join('')}</ul><p>${text.chart[3]}</p></div>
-      </div><div class="wrap achievement"><div class="card"><h3>${text.trophies[0]}</h3><p>${text.trophies[1]}</p></div></div></section>
+        <div><p class="eyebrow">${text.results[0]}</p><h2>${text.results[1]}</h2><p class="intro">${text.results[2]}</p></div>
+        <div class="card achievement"><h3>${text.trophies[0]}</h3><p>${text.trophies[1]}</p></div>
+      </div></section>
       <section class="section contact" id="contact"><div class="wrap split">
         <div>${intro(text.contact)}<dl class="channels">${text.channels.map(([name, state]) => `<div><dt>${name}</dt><dd>${state}</dd></div>`).join('')}</dl><p class="note">${text.contactNote}</p></div>
         ${enquiryForm(text.form, text.programs)}
