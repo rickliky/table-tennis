@@ -322,7 +322,7 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .match-stats-note { margin: 13px 0 0; max-width: 74ch; font-size: .78rem; color: #c5cbbe; }
 .participation { border-top: 1px solid #56604e; margin-top: 22px; padding-top: 19px; }
 .participation h4 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); margin: 0 0 12px; }
-.participation-grid, .results-juniors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.participation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .participation-card {
   --slice-1: #efc45d;
   --slice-2: #87cbbb;
@@ -352,13 +352,14 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
   border-radius: 6px;
 }
 .title-streak > b { color: var(--gold); font-size: clamp(5rem, 13vw, 10rem); line-height: .8; letter-spacing: -.08em; font-weight: 880; }
-.title-streak h3 { font-size: clamp(1.45rem, 4.2vw, 3.7rem); margin-bottom: 8px; }
-.title-streak p, .results-juniors p, .alumni-showcase > p { margin: 0; color: #d7ded2; }
-.championship-history, .results-juniors { margin-top: clamp(23px, 3.5vw, 44px); }
+.title-streak strong { display: block; font-size: clamp(1.45rem, 4.2vw, 3.7rem); line-height: 1.1; margin-bottom: 8px; }
+.title-streak p, .competition-records p, .alumni-showcase > p { margin: 0; color: #d7ded2; }
+.championship-history, .championship-history + .competition-records { margin-top: clamp(23px, 3.5vw, 44px); }
+.championship-history > h4 { margin: 0 0 14px; font-size: 1.1rem; }
 .title-card { border-top: 3px solid #b38d32; }
 .title-card-podium { background: #fbf0d1; border-color: #c9992b; }
 .title-card-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 10px; margin-bottom: 13px; }
-.title-card-heading h4 { margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1; letter-spacing: -.05em; }
+.title-card-heading h5 { margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1; letter-spacing: -.05em; }
 .title-card-heading span { font-size: .76rem; font-weight: 740; color: #6b5217; }
 .title-card .podium-callout { margin: 0 0 9px; color: #654a0b; font-size: .77rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
 .title-placements { list-style: none; padding: 0; margin: 0 0 12px; border-top: 1px solid #cbbd98; }
@@ -366,13 +367,16 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
 .title-placements span { display: block; color: var(--muted); font-size: .76rem; }
 .title-place { padding: 4px 6px; border-radius: 3px; background: #e6decb; color: #473a21; text-align: center; font-size: .72rem; }
 .title-place-gold { background: var(--gold); color: #332503; }
-.results-juniors article { padding: clamp(15px, 2.4vw, 28px); border: 1px solid #526050; border-radius: 5px; background: #293229; }
-.results-juniors .eyebrow { display: block; margin-bottom: 9px; }
-.results-juniors p { font-size: .9rem; }
-.opens-showcase, .alumni-showcase { margin-top: clamp(23px, 3.5vw, 44px); }
+.competition-records article { padding: clamp(15px, 2.4vw, 28px); border: 1px solid #526050; border-radius: 5px; background: #293229; }
+.competition-records .eyebrow { display: block; margin-bottom: 9px; }
+.competition-records h4 { margin: 0 0 7px; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.18; }
+.competition-records p { font-size: .9rem; }
+.competition-division + .competition-division, .opens-showcase, .alumni-showcase { margin-top: clamp(23px, 3.5vw, 44px); }
 .alumni-showcase > p { margin-bottom: 12px; font-size: .88rem; }
+.open-group > h4 { margin: 0 0 10px; color: var(--gold); }
 .open-event { border-top: 3px solid #b38d32; }
-.open-event h4, .alumni-showcase h4 { margin: 0 0 6px; font-size: 1.19rem; line-height: 1.16; }
+.open-event + .open-event { margin-top: 12px; }
+.open-event h5, .alumni-showcase h4 { margin: 0 0 6px; font-size: 1.19rem; line-height: 1.16; }
 .open-event b, .alumni-showcase .card b { display: block; margin-bottom: 7px; font-size: .83rem; color: #675019; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -406,5 +410,5 @@ html[lang="ja"] h1 { font-size: clamp(2.05rem, 5.4vw, 4.6rem); }
   .match-stats-nights dd { flex-direction: column; }
   .match-routine ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .career-grid { grid-template-columns: 1fr; }
-  .participation-grid, .results-juniors, .clinic-list-compact li { grid-template-columns: 1fr; }
+  .participation-grid, .clinic-list-compact li { grid-template-columns: 1fr; }
 }
