@@ -5,45 +5,54 @@ const content = {
     preview: 'Director preview',
     previewLink: 'Review notes',
     navigation: 'Main navigation',
-    nav: ['Schedule', 'Match Days', 'Train With Us', 'Coaches', 'Club Results'],
+    nav: ['The Club', 'Match Night', 'Visit', 'Coaches', 'Results'],
     ask: 'Enquire',
     location: 'Kanagawa, Japan · Table tennis',
-    headline: ['Train with', 'Little Kings.'],
-    hero: 'Six evenings a week in Kanagawa. Our coaches arrange club training matches every Thursday and Sunday—the starting point for joint training with visiting players and teams.',
-    heroButtons: ['See our weekly schedule', 'Explore joint training'],
-    heroCredentials: ['Muneaki Mitamura · Former Japan representative', 'Six straight men’s general club titles'],
-    visualLabel: '01 / The training table',
-    facts: [
-      ['Practice days', 'Sunday–Thursday & Saturday'],
-      ['Evening practice', '18:30–21:30 · Japan time'],
-      ['Match days', 'Thursday & Sunday']
+    headline: ['Train with', 'Little Kings', 'in Japan.'],
+    hero: 'Step inside a coach-arranged match night in Kanagawa. Visiting competitive players and teams can arrange joint training on Thursdays and Sundays.',
+    heroButtons: ['Visit as a Player', 'Bring Your Team'],
+    heroCredentials: [
+      ['6 straight national club titles', 'Men’s general division'],
+      ['Muneaki Mitamura', 'Head coach · Represented Japan at two World Championships']
     ],
+    visualLabel: 'Muneaki Mitamura in action',
+    club: {
+      intro: ['01 / The club', 'National champions. The next generation. One club.', 'Little Kings brings an adult men’s competition team and junior teams for boys and girls together in one training programme.'],
+      teams: [
+        ['Adult men', 'Six consecutive titles in the men’s general division of the All Japan Club Table Tennis Championships.'],
+        ['Junior boys & girls', 'Both teams have competed at the All Japan Club Championships. Individual juniors also compete at All Japan age-group events.']
+      ],
+      photo: ['Little Kings A, 2025 All Japan club champions in the men’s general division', '2025 All Japan Club Championships · Little Kings (A)', 'https://ritokin.gosyuugi.com/'],
+      resultsLink: 'See the competition record'
+    },
     eligibility: [
       ['Who can join', 'Players of all ages'],
       ['Playing level', 'Competing in a local league or tournament'],
       ['Junior visitors', 'A parent or guardian may be needed depending on age']
     ],
-    events: ['01 / Current club schedule', 'When and where we train', 'Regular Little Kings practice runs Sunday through Thursday and on Saturdays, 18:30–21:30 Japan time.'],
+    events: ['06 / Plan your visit', 'When and where we train', 'International joint training is arranged for Thursdays and Sundays. Our regular club practice runs Sunday through Thursday and on Saturdays, 18:30–21:30 Japan time.'],
     schedule: [
       ['Weekly practice', 'Sunday–Thursday & Saturday', '18:30–21:30 JST'],
       ['Ebina venue', 'Ebina Junior High School', 'Ebina, Kanagawa · 海老名中学校'],
       ['Atsugi venue', 'Mutsuai Higashi Junior High School', 'Atsugi, Kanagawa · 睦合東中学校']
     ],
-    venueNote: 'These are our regular club venues. Confirm the venue and your participation with Little Kings before visiting.',
-    method: ['02 / Current club training', 'Thursday & Sunday match days', 'These are Little Kings’ internal training matches. Coaches assign the pairings across junior and adult players at different levels.'],
+    venueNote: 'Please arrange your visit in advance. We’ll confirm the venue and access details for your session.',
+    method: ['02 / Inside match night', 'Thursday & Sunday match nights', 'The junior boys and girls are the core of every match night. Different players from the men’s team join and support them depending on who is available.'],
     steps: [
       ['Coach-assigned matches', 'Coaches choose the matchups based on what players need to work on.'],
-      ['Juniors and adults across levels', 'Players get experience against opponents from different age groups and levels.'],
+      ['Play across ages and levels', 'Coaches mix juniors and adults when it suits the players and their training goals.'],
       ['Doubles and team matches when needed', 'Coaches may add either format to prepare for an upcoming tournament or meet a specific training objective.']
     ],
-    offers: ['03 / International visits', 'Start with joint training', 'Individuals and teams can enquire about arranged joint training on a Thursday or Sunday. Visits are by arrangement with the club.'],
+    practicePhoto: ['Players practising across multiple tables in the Ebina Junior High School gym', 'Little Kings practice in Ebina', 'https://ritokin.gosyuugi.com/'],
+    offers: ['03 / International visits', 'Choose how to visit', 'Join a Thursday or Sunday session by arrangement. Tell us where you compete so our coaches can plan suitable matches.'],
     programs: [
       ['Joint training for individuals', 'Join a Thursday or Sunday match day by arrangement. Tell us where you compete and what you’d like to work on.', 'Enquire as a player', 'Thursday or Sunday'],
       ['Joint training for teams', 'Bring your squad on a Thursday or Sunday. Share your group size and playing levels so the coaches can plan suitable matchups and formats.', 'Plan a team visit', 'Thursday or Sunday'],
       ['1-on-1 coaching clinic', 'A follow-on option, subject to coach availability. Tell us if you’d like to work on serve and receive, your first attack, footwork, or match tactics.', 'Ask about a clinic', 'Follow-on · Subject to availability']
     ],
-    offerNote: 'Visitor capacity, fees, and language support are to be confirmed. Clinic dates and coaching assignments depend on availability.',
-    coaches: ['04 / Coaching', 'Meet Muneaki Mitamura', 'Little Kings club representative and head coach'],
+    offerNote: 'Capacity, fees, and language support are to be confirmed. Clinic dates and coaching assignments depend on availability.',
+    planningLink: 'See the schedule, venues and eligibility',
+    coaches: ['04 / Head coach', 'Meet Muneaki Mitamura', 'Little Kings club representative and head coach'],
     featuredCoach: {
       secondName: '三田村 宗明',
       bio: 'A former Japan international and a Butterfly advisory staff member, Mitamura leads coaching at Little Kings. He teaches through his book, published lessons and clinics across Japan.',
@@ -71,8 +80,7 @@ const content = {
       ['Ryu Hiruta', '蛭田 龍', 'Japan Girls’ Hopes national team coach. All Japan Cadet doubles champion, with playing experience in Spain and Germany.'],
       ['Yuka Aoki', '青木 優佳', 'Japan Girls’ Hopes national team coach. Developed through Little Kings and went on to compete for Chugoku Electric Power and Nippon Paint Group.']
     ],
-    players: ['Our players', 'Juniors and adults across playing levels train together on match days. Player profiles and photos are planned once approved for public use.'],
-    results: ['05 / National club results', 'Six consecutive national club titles', 'Little Kings won the top men’s general division at six consecutive editions of the All Japan Club Table Tennis Championships, from 2019 through 2026.'],
+    results: ['05 / Competition record', 'From Kanagawa to national competition', 'Little Kings’ men’s team won six consecutive editions of the All Japan Club Table Tennis Championships. The junior boys and girls have competed there in team events, and Little Kings players also compete in individual national championships and major opens.'],
     teamResults: [
       ['2026 · 45th edition', 'Little Kings (B) · Champions', 'Beat T.O.M & 卓球三昧 3–2 in the final in Koriyama.', 'Official 2026 results (JTTA)'],
       ['2025 · 44th edition', 'Little Kings (A) · Champions', 'Little Kings (B) also finished joint third.', 'Official 2025 results (JTTA)'],
@@ -84,8 +92,25 @@ const content = {
     editionNote: 'The 2020 and 2021 editions were cancelled, so the streak covers six editions played.',
     editionSource: 'JTTA tournament guide',
     streakSource: 'Table Tennis Report: the six-title streak',
-    matchInsights: ['Inside our match days', 'The club also records internal training matches. Approved club-level summaries can show match volume and close-match rates without identifying individual players.'],
-    contact: ['06 / Get in touch', 'Plan a visit.', 'For joint training, tell us which Thursday or Sunday you’re interested in, your competitive level, and what you’d like to work on. Team organizers can include squad size and levels.'],
+    resultDetails: 'See all six men’s club titles',
+    competition: [
+      ['All Japan junior team events', 'Little Kings entered both the boys’ and girls’ divisions of the All Japan Club Championships in 2023 and 2024, and the boys’ division again in 2025.', [
+        ['https://jtta.or.jp/tour/11836', '2023 results'],
+        ['https://jtta.or.jp/tour/24749', '2024 results'],
+        ['https://jtta.or.jp/tour/30174', '2025 results']
+      ]],
+      ['All Japan individual events', 'Club juniors competed in girls’ singles at the 2021 All Japan Junior Championships and in boys’ singles at the 2026 All Japan Hopes Championships.', [
+        ['https://www.butterfly.co.jp/takurepo/tournament/detail/016227.html', '2021 Junior results'],
+        ['https://jtta.or.jp/tournament/result?cd=10053&convention_event_id=1897&league_id=9', '2026 Hopes results']
+      ]],
+      ['Tokyo, Nagoya & Osaka Opens', 'Little Kings has documented adult and junior entries at Tokyo Open, junior singles entries at the Goto Cup (Nagoya Open), and a men’s singles entry at Osaka Open.', [
+        ['https://www.butterfly.co.jp/takurepo/tournament/detail/027956.html', 'Tokyo Open: adult results'],
+        ['https://tttf.jp/TOKYO_OPEN/2026/CB.pdf', 'Tokyo Open: junior draw (PDF)'],
+        [`https://attf.jp/attf_wp/wp-content/uploads/2026/01/${encodeURIComponent('第55回後藤杯（結果）.pdf')}`, 'Nagoya Open: junior results (PDF)'],
+        ['http://wasedatt.jp/2017/02/56-.html', 'Osaka Open: 2017 match report']
+      ]]
+    ],
+    contact: ['07 / Get in touch', 'Tell us about your visit', 'Share your preferred Thursday or Sunday, where you compete, and what you want to work on. If you’re bringing a team, tell us the group size and playing levels.'],
     channels: [['International email', 'Address to confirm'], ['Little Kings International on Instagram', 'Handle to confirm']],
     contactNote: 'This is a demo. It does not send messages or save your entries.',
     form: {
@@ -105,7 +130,7 @@ const content = {
       items: [
         'Confirm the age criteria for when juniors need an accompanying adult.',
         'Confirm the first Thursday/Sunday dates and venues for visitors, group size, fees, language support, and availability for follow-on clinics.',
-        'Approve the photos, public profiles, results, and the first club-level statistics.',
+        'Approve the English page and source photos for publication, including any required permissions for identifiable juniors, before adapting the Japanese page.',
         'Confirm the international email, Instagram handle, and who will respond to enquiries.'
       ]
     },
@@ -226,7 +251,6 @@ const content = {
 };
 
 const programIds = ['individual', 'team', 'clinic'];
-const navIds = ['schedule', 'match-days', 'training', 'coaches', 'results'];
 const sources = {
   profile: 'https://www.butterfly.co.jp/players/detail/mitamura-muneaki.html',
   masters: 'https://jtta.or.jp/news/33850',
@@ -303,20 +327,28 @@ function enquiryForm(forms, programs) {
   </div>`;
 }
 
-function render(language) {
-  const text = content[language];
-  const otherLanguage = language === 'en' ? 'ja' : 'en';
-  document.documentElement.lang = language;
-  document.title = text.title;
-  site.innerHTML = `
-    <a class="skip" href="#main">${text.skip}</a>
-    <div class="preview" id="top"><div class="wrap"><b>${text.preview}</b><a href="#director">${text.previewLink} ↓</a></div></div>
-    <header class="header"><div class="wrap">
-      ${brand()}
-      <nav class="nav" aria-label="${text.navigation}">${text.nav.map((label, index) => `<a href="#${navIds[index]}">${label}</a>`).join('')}</nav>
-      <div class="header-actions"><a href="#contact">${text.ask} ↗</a><button id="language" class="language" type="button" lang="${otherLanguage}">${language === 'en' ? '日本語' : 'English'}</button></div>
-    </div></header>
-    <main id="main">
+function englishHero(text) {
+  return `
+    <section class="hero editorial-hero"><div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">${text.location}</p>
+        <h1>${text.headline[0]} <em>${text.headline[1]}</em> <span>${text.headline[2]}</span></h1>
+        <p>${text.hero}</p>
+        <div class="buttons"><a class="button" href="#visit-individual">${text.heroButtons[0]} ↓</a><a class="button button-secondary" href="#visit-team">${text.heroButtons[1]} ↓</a></div>
+        <ul class="hero-proof">
+          <li><a href="#club-titles"><b>${text.heroCredentials[0][0]}</b><span>${text.heroCredentials[0][1]}</span></a></li>
+          <li><a href="#coaches"><b>${text.heroCredentials[1][0]}</b><span>${text.heroCredentials[1][1]}</span></a></li>
+        </ul>
+      </div>
+      <figure class="hero-visual">
+        <img src="photos/mitamura-action.webp" width="1100" height="1100" fetchpriority="high" alt="Muneaki Mitamura following through on a shot in his Little Kings shirt">
+        <figcaption>${text.visualLabel} · ${sourceLink(sources.profile, 'Butterfly')}</figcaption>
+      </figure>
+    </div></section>`;
+}
+
+function japaneseHero(text) {
+  return `
       <section class="hero"><div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">${text.location}</p>
@@ -327,22 +359,45 @@ function render(language) {
         </div>
         <figure class="hero-visual"><img src="table.svg" width="840" height="690" alt=""><figcaption>${text.visualLabel}</figcaption></figure>
       </div></section>
-      <div class="facts"><div class="wrap facts-grid">${text.facts.map(([label, value]) => `<div><b>${label}</b><span>${value}</span></div>`).join('')}</div></div>
+      <div class="facts"><div class="wrap facts-grid">${text.facts.map(([label, value]) => `<div><b>${label}</b><span>${value}</span></div>`).join('')}</div></div>`;
+}
+
+function editorialPhoto(filename, width, height, [alt, caption, url]) {
+  return `<figure class="editorial-photo">
+    <img src="photos/${filename}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async">
+    <figcaption>${caption} · ${sourceLink(url, 'Little Kings')}</figcaption>
+  </figure>`;
+}
+
+function homeSections(text, otherLanguage, english) {
+  const eligibility = `<dl class="eligibility">${text.eligibility.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+  const schedule = `
       <section class="section" id="schedule"><div class="wrap">
         ${intro(text.events)}
+        ${english ? eligibility : ''}
         <div class="schedule-grid">${text.schedule.map(([state, name, detail]) => `<article class="card"><span class="badge">${state}</span><h3>${name}</h3><p>${detail}</p></article>`).join('')}</div>
         <p class="note">${text.venueNote}</p>
-      </div></section>
+      </div></section>`;
+  const steps = `<ol class="steps">${text.steps.map(([name, detail], index) => `<li><span class="number" aria-hidden="true">0${index + 1}</span><div><b>${name}</b><p>${detail}</p></div></li>`).join('')}</ol>`;
+  const matchDays = english ? `
       <section class="section method" id="match-days"><div class="wrap split">
-        ${intro(text.method)}
-        <ol class="steps">${text.steps.map(([name, detail], index) => `<li><span class="number" aria-hidden="true">0${index + 1}</span><div><b>${name}</b><p>${detail}</p></div></li>`).join('')}</ol>
-      </div></section>
+        <div>${intro(text.method)}${steps}</div>
+        ${editorialPhoto('ebina-practice.webp', 1080, 810, text.practicePhoto)}
+      </div></section>` : `
+      <section class="section method" id="match-days"><div class="wrap split">${intro(text.method)}${steps}</div></section>`;
+  const training = `
       <section class="section" id="training"><div class="wrap">
         ${intro(text.offers)}
-        <dl class="eligibility">${text.eligibility.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-        <div class="program-grid">${text.programs.map(([name, description, action, timing], index) => `<article class="card program"><span class="badge">${timing}</span><h3>${name}</h3><p>${description}</p><a href="#contact" data-program="${programIds[index]}">${action} ↗</a></article>`).join('')}</div>
+        ${english ? '' : eligibility}
+        <div class="program-grid">${text.programs.map(([name, description, action, timing], index) => {
+          const program = programIds[index];
+          const cardId = english ? ` id="visit-${program}"` : '';
+          return `<article class="card program"${cardId}><span class="badge">${timing}</span><h3>${name}</h3><p>${description}</p><a href="#contact" data-program="${program}">${action} ↗</a></article>`;
+        }).join('')}</div>
         <p class="note">${text.offerNote}</p>
-      </div></section>
+        ${english ? `<p class="note"><a class="editorial-link" href="#schedule">${text.planningLink} ↓</a></p>` : ''}
+      </div></section>`;
+  const coaches = `
       <section class="section" id="coaches"><div class="wrap">
         ${featuredCoach(text, otherLanguage)}
         <div class="coach-group">
@@ -350,15 +405,54 @@ function render(language) {
           <div class="reading-grid">${text.people.map(([name, secondName, bio]) => `<article class="card"><b>${name}</b><span class="secondary-name" lang="${otherLanguage}">${secondName}</span><p>${bio}</p></article>`).join('')}</div>
           <p class="note">${text.featuredCoach.clinicNote}</p>
         </div>
-        <div class="players"><h3>${text.players[0]}</h3><p>${text.players[1]}</p></div>
-      </div></section>
+        ${english ? '' : `<div class="players"><h3>${text.players[0]}</h3><p>${text.players[1]}</p></div>`}
+      </div></section>`;
+  const titleRecord = `
+      <div class="schedule-grid">${text.teamResults.map(([date, title, detail, label], index) => `<article class="card"><span class="badge">${date}</span><h3>${title}</h3><p>${detail}</p>${sourceLink(sources.teamResults[index], label)}</article>`).join('')}</div>
+      <p class="note edition-note">${text.editionNote} ${sourceLink(sources.editionGuide, text.editionSource)}</p>
+      <p class="streak-source">${sourceLink(sources.streak, text.streakSource)}</p>`;
+  const results = `
       <section class="section insights" id="results"><div class="wrap">
         ${intro(text.results)}
-        <div class="schedule-grid">${text.teamResults.map(([date, title, detail, label], index) => `<article class="card"><span class="badge">${date}</span><h3>${title}</h3><p>${detail}</p>${sourceLink(sources.teamResults[index], label)}</article>`).join('')}</div>
-        <p class="note edition-note">${text.editionNote} ${sourceLink(sources.editionGuide, text.editionSource)}</p>
-        <p class="streak-source">${sourceLink(sources.streak, text.streakSource)}</p>
-        <div class="players"><h3>${text.matchInsights[0]}</h3><p>${text.matchInsights[1]}</p></div>
-      </div></section>
+        ${english ? `
+          <div class="schedule-grid competition-grid">
+            ${text.competition.map(([title, detail, links]) => `<article class="card"><h3>${title}</h3><p>${detail}</p><div class="source-links">${links.map(([url, label]) => sourceLink(url, label)).join('')}</div></article>`).join('')}
+          </div>
+          <details class="championship-history" id="club-titles"><summary>${text.resultDetails}</summary>${titleRecord}</details>` : `
+          ${titleRecord}
+          <div class="players"><h3>${text.matchInsights[0]}</h3><p>${text.matchInsights[1]}</p></div>`}
+      </div></section>`;
+
+  if (!english) return [japaneseHero(text), schedule, matchDays, training, coaches, results].join('');
+
+  const club = `
+    <section class="section club-story" id="club"><div class="wrap split">
+      <div>${intro(text.club.intro)}
+        <dl class="club-teams">${text.club.teams.map(([title, detail]) => `<div><dt>${title}</dt><dd>${detail}</dd></div>`).join('')}</dl>
+        <a class="editorial-link" href="#results">${text.club.resultsLink} ↓</a>
+      </div>
+      ${editorialPhoto('club-champions-2025.webp', 1182, 420, text.club.photo)}
+    </div></section>`;
+  return [englishHero(text), club, matchDays, training, coaches, results, schedule].join('');
+}
+
+function render(language) {
+  const text = content[language];
+  const english = language === 'en';
+  const otherLanguage = english ? 'ja' : 'en';
+  const navIds = english ? ['club', 'match-days', 'training', 'coaches', 'results'] : ['schedule', 'match-days', 'training', 'coaches', 'results'];
+  document.documentElement.lang = language;
+  document.title = text.title;
+  site.innerHTML = `
+    <a class="skip" href="#main">${text.skip}</a>
+    <div class="preview" id="top"><div class="wrap"><b>${text.preview}</b><a href="#director">${text.previewLink} ↓</a></div></div>
+    <header class="header"><div class="wrap">
+      ${brand()}
+      <nav class="nav" aria-label="${text.navigation}">${text.nav.map((label, index) => `<a href="#${navIds[index]}">${label}</a>`).join('')}</nav>
+      <div class="header-actions"><a href="#contact">${text.ask} ↗</a><button id="language" class="language" type="button" lang="${otherLanguage}">${english ? '日本語' : 'English'}</button></div>
+    </div></header>
+    <main id="main"${english ? ' class="english-preview"' : ''}>
+      ${homeSections(text, otherLanguage, english)}
       <section class="section contact" id="contact"><div class="wrap split">
         <div>${intro(text.contact)}<dl class="channels">${text.channels.map(([name, state]) => `<div><dt>${name}</dt><dd>${state}</dd></div>`).join('')}</dl><p class="note">${text.contactNote}</p></div>
         ${enquiryForm(text.form, text.programs)}
@@ -386,6 +480,13 @@ function render(language) {
   document.querySelector('a[href="#director"]').addEventListener('click', () => {
     document.querySelector('#director details').open = true;
   });
+  if (english) {
+    const clubTitles = document.querySelector('#club-titles');
+    if (location.hash === '#club-titles') clubTitles.open = true;
+    document.querySelector('.hero-proof a[href="#club-titles"]').addEventListener('click', () => {
+      clubTitles.open = true;
+    });
+  }
   function clearDraft() {
     document.querySelector('#draft-label').hidden = true;
     copy.hidden = true;
